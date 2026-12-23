@@ -164,6 +164,19 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
         bank: o.provider, card: o.instrument.replace(/ (Kotak )?credit card.*/, ''), benefit: benefit(o), image: o.image ?? null })) };
     },
 
+    // Card savings on a price the visitor read on the booking app.
+    async cards({ price, count = '2', date = today() }) {
+      const each = Number(price), n = Number(count);
+      if (!(each >= 1 && each <= 10000)) throw new UserError('Enter the price of one ticket, from ₹1 to ₹10,000.');
+      if (!Number.isInteger(n) || n < 1 || n > 10) throw new UserError('Choose 1 to 10 tickets.');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) throw new UserError('Pick the date of the show.');
+      const prices = Array(n).fill(each), total = Math.round(each * n * 100) / 100;
+      return { total, cards: liveOffers(OFFERS, today()).map(o => {
+        const { saving, reason } = judge(o, { platform: o.platform, prices, date, today: today() });
+        return { id: o.id, saving, reason, pay: Math.round((total - (saving ?? 0)) * 100) / 100 };
+      }) };
+    },
+
     // Either seats (ids from the seat map) or picks ("code:count" per District section).
     async price(p) {
       const city = citySlug(p.city), id = movieId(p.movie);

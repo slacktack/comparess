@@ -299,3 +299,14 @@ test('every live offer has a short line for its card, with no missing figures', 
 test('card pictures come from a bank page over https', () => {
   for (const { id, image } of OFFERS) if (image) assert.ok([image.url, image.page].every(u => new URL(u).protocol === 'https:'), id);
 });
+
+test('card savings on a typed price', async () => {
+  const { cards } = createRoutes({});
+  const r = await cards({ price: '250', count: '2', date: '2026-12-26' });
+  assert.equal(r.total, 500);
+  const best = r.cards.find(c => c.id === 'axis-myzone');
+  assert.deepEqual([best.saving, best.pay], [200, 300]);
+  await assert.rejects(cards({ price: '0' }), /price of one ticket/);
+  await assert.rejects(cards({ price: '250', count: '11' }), /1 to 10/);
+  await assert.rejects(cards({ price: '250', date: 'x' }), /date/);
+});

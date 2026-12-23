@@ -23,34 +23,84 @@ const missing = list => (list?.length ? list.map(u => notice(`${u.name}: ${u.rea
 
 api('tickets/cities').then(({ cities }) => find.elements.city.insertAdjacentHTML('beforeend',
   cities.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join(''))).catch(() => {});
-api('tickets/offers').then(d => { state.offers = d.offers; drawBlocked(); if (panel.isConnected) drawSide(); }).catch(() => {});
+api('tickets/offers').then(d => { state.offers = d.offers; drawBlocked(); if (panel.isConnected) drawSide(); if ($('#quick')) quick(); }).catch(() => {});
 
 // The location box is optional once a city is picked.
 find.elements.city.onchange = () => { $('#q').required = !find.elements.city.value; };
 
-find.onsubmit = e => {
+find.onsubmit = async e => {
   e.preventDefault();
   const form = Object.fromEntries(new FormData(find));
   shows.innerHTML = '';
   closePanel();
-  run(movies, 'Finding movies', async () => {
+  await run(movies, 'Finding movies', async () => {
     const data = await api('tickets/movies', form);
     Object.assign(state, { city: data.city, cityName: data.city_name, point: data.point, from: data.from, pins: [] });
     return `<h2>Movies in ${esc(data.city_name ?? '')}</h2>${data.movies.length > 3 ? '<label>Filter movies<input type="search" name="filter" autocomplete="off"></label>' : ''}
       <ul class="posters">${data.movies.map(m => `<li data-title="${esc(m.name.toLowerCase())}"><button type="button" aria-pressed="false" data-movie="${esc(m.id)}">${poster(m)}<b>${esc(m.name)}</b><small>${
         esc([m.languages.join(', '), m.certificate, mins(m.minutes)].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>
-      <p class="none" hidden>No movie matches that name.</p>${missing(data.unavailable)}`;
+      <p class="none" hidden>No movie matches that name.</p>${data.movies.length ? missing(data.unavailable) : browseView(data.unavailable)}`;
   });
+  if ($('#quick')) quick();
 };
 
 movies.oninput = e => {
+  if (e.target.closest('#quick')) return;
   const want = e.target.value.trim().toLowerCase();
   let left = 0;
   for (const li of movies.querySelectorAll('[data-title]')) left += !(li.hidden = !li.dataset.title.includes(want));
   $('.none', movies).hidden = left > 0;
 };
 
+// District answers visitors but not every server, so its own page is shown and the price is typed.
+function browseView(unavailable) {
+  const u = unavailable.find(x => x.name === 'District');
+  if (!u) return missing(unavailable);
+  const today = new Date().toLocaleDateString('en-CA');
+  return `<div class="cols browse"><div><h3>1. Pick your show and seats</h3><p>This is District's own page. ${link(u.url, 'Open it full size')}</p>
+      <div class="live"><iframe src="${esc(u.url)}" title="Movies on District" referrerpolicy="no-referrer"></iframe></div></div>
+    <form id="quick"><h3>2. See what your card saves</h3>
+      <div class="pair"><label>Ticket price (₹)<input name="price" type="number" inputmode="decimal" min="1" max="10000" step="0.01" value="250"></label>
+      <label>Show date<input name="date" type="date" min="${today}" value="${today}"></label></div>
+      <div class="count" role="group" aria-label="Tickets"><b>Tickets</b><button type="button" class="quiet" data-step="-1" aria-label="One ticket fewer">−</button><output>${state.count}</output><button type="button" class="quiet" data-step="1" aria-label="One ticket more">+</button></div>
+      <p id="quickout" role="status"></p><div class="deck"></div></form></div>`;
+}
+
+async function quick() {
+  const form = $('#quick'), out = $('#quickout'), mine = state.quick = {};
+  if (!form) return;
+  try {
+    const { total, cards } = await api('tickets/cards', { price: form.price.value, count: state.count, date: form.date.value });
+    if (mine !== state.quick) return;
+    const rows = cards.map(c => ({ ...c, offer: state.offers.find(o => o.id === c.id) })).filter(c => c.offer).sort((a, b) => (b.saving ?? 0) - (a.saving ?? 0));
+    const best = rows.find(c => c.saving && state.cards.has(c.id));
+    out.innerHTML = best ? `<b>${rupees(best.pay)}</b> with your ${esc(`${best.offer.bank} ${best.offer.card}`)} on ${esc(best.offer.platform)}, instead of ${rupees(total)}. Booking fee is extra.`
+      : `<b>${rupees(total)}</b> for ${state.count} without a card offer. Booking fee is extra. Tick the cards you hold.`;
+    $('.deck', form).innerHTML = rows.map(c => bankCard(c.offer)).join('');
+    for (const c of rows) {
+      const card = form.querySelector(`[data-offer="${CSS.escape(c.id)}"]`);
+      card.classList.toggle('none', !c.saving);
+      $('[data-saves]', card).textContent = `On ${c.offer.platform}. ${c.saving ? `Saves ${rupees(c.saving)}, you pay ${rupees(c.pay)}` : c.reason}`;
+    }
+  } catch (err) { if (mine === state.quick) out.textContent = err.message; }
+}
+movies.onsubmit = e => e.preventDefault();
+movies.onchange = e => {
+  const { name, value, checked } = e.target;
+  if (!e.target.closest('#quick')) return;
+  if (name === 'card') { state.cards[checked ? 'add' : 'delete'](value); remember(); }
+  quick();
+};
+
 movies.onclick = async e => {
+  const step = e.target.closest('[data-step]');
+  if (step) {
+    state.count = Math.min(10, Math.max(1, state.count + Number(step.dataset.step)));
+    $('#quick output').textContent = state.count;
+    remember();
+    quick();
+    return;
+  }
   const b = e.target.closest('[data-movie]');
   if (!b) return;
   for (const x of movies.querySelectorAll('[data-movie]')) x.setAttribute('aria-pressed', x === b);
@@ -239,7 +289,7 @@ const bankCard = o => `<label class="bankcard" data-offer="${esc(o.id)}" style="
   o.image ? `<img src="${esc(o.image.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="scale:${Number(o.image.zoom ?? 1)};transform-origin:${esc(o.image.at ?? 'center')}">` : drawnCard(o)}</span>
   <span class="deal"><input type="checkbox" name="card" value="${esc(o.id)}"${state.cards.has(o.id) ? ' checked' : ''}><span><b>${esc(`${o.bank} ${o.card}`)}</b>${esc(o.benefit)}<small data-saves></small></span></span></label>`;
 // The banks host these pictures; if one stops loading, draw the card instead.
-shows.addEventListener('error', e => {
+document.addEventListener('error', e => {
   if (e.target.matches?.('.face > img')) e.target.parentNode.innerHTML = drawnCard(state.offers.find(o => o.id === e.target.closest('[data-offer]').dataset.offer));
 }, true);
 

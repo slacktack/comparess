@@ -281,6 +281,10 @@ Nothing about the user is stored on the server. The browser keeps ticked cards a
 
 After a fix, add the case to `tickets.test.mjs`.
 
+## When District refuses the server
+
+District answers 403 to data-centre addresses such as Vercel's, and 200 to a home connection. We do not go around that with proxies or changed headers. `tickets/movies` then returns no movies, and the page shows District's own city page in a frame (the visitor's browser loads it) beside a calculator. `tickets/cards?price=250&count=2&date=2026-12-26` returns what each card saves on that price. To get the full seat and price view on a public site, ask District for partner access or host the server on a connection it accepts.
+
 ## Card pictures
 
 Each offer in `data/offers.json` has `image`: `url` (the bank's own file), `page` (where we found it), and optional `zoom` and `at` to crop to the card. The browser loads them from the bank; we store no copies. If a file moves, the page draws a plain card instead: open `page`, copy the new address into `url`.
