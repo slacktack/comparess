@@ -150,7 +150,7 @@ async function detail(s, box) {
     box.innerHTML = `${head}<p>${t.length ? `Published ${esc(s.brand)} rates: ${t.map(x => `₹${x.rate} plus GST (${esc(x.name)})`).join('; ')}.` : 'No published tariff for this charger.'} Session and idle fees are not published.</p>`;
     return;
   }
-  const c = s.cost, unit = fuel() === 'cng' ? 'kg' : 'litre';
+  const c = s.cost, unit = unitName();
   if (!c) { box.innerHTML = `${head}<p>${esc(s.price?.label ?? 'Electric vehicles are not priced at pumps.')}</p>`; return; }
   box.innerHTML = `${head}${reportedKind(s) && s.price.note ? `<p>${esc(s.price.note)}</p>` : ''}<p>${c.quantity.toFixed(2)} ${unit === 'kg' ? 'kg' : 'litres'}: pay ${rupees(c.net + c.saving)} at the pump${c.saving ? `, ${rupees(c.saving)} comes back with ${esc(names(c.card))}` : ''}. ${
     c.detour == null ? 'Add your mileage to count the fuel used getting there.' : `Going there and back burns about ${rupees(c.detour)}, from straight-line distance.`} <strong>${rupees(c.total)}</strong> in all, ${rupees(c.perUnit)} a ${unit}.</p>
@@ -199,6 +199,8 @@ async function drawMap(points) {
   }
 }
 
+// The list follows what you need, even when the vehicle below runs on something else.
+const TYPES = { petrol: 'fuel', diesel: 'fuel', cng: 'cng', electric: 'charger' };
 const unitName = () => (data.fuel === 'cng' ? 'kg' : 'litre');
 const reportedKind = s => s.price?.kind === 'reported' || s.price?.kind === 'estimate';
 const dearer = s => (s.price.gap ? `${rupees(Math.abs(s.price.gap))} a ${unitName()} ${s.price.gap > 0 ? 'above' : 'below'} state-run pumps here` : '');
@@ -210,28 +212,33 @@ const stationRow = s => {
   if (reportedKind(s)) {
     amount = `<b>${s.price.kind === 'estimate' ? 'about ' : ''}${rupees(s.price.price)}</b><small>a ${unitName()}, ${s.price.kind === 'estimate' ? 'our estimate' : 'reported'}</small>`;
     more = `<small>${esc([s.price.label, dearer(s)].filter(Boolean).join('. '))}.</small>`;
-  } else if (c && Math.abs(c.total - c.amount) >= 0.01) amount = `<b>${rupees(c.total)}</b><small>all in, ${rupees(c.perUnit)} a ${unitName()}</small>`;
-  else if (!c && fuelPump && s.price) more = `<small>${esc(s.price.label)}</small>`;
+  } else if (s.price?.price) {
+    amount = `<b>${rupees(s.price.price)}</b><small>a ${unitName()}</small>`;
+    if (c && Math.abs(c.total - c.amount) >= 0.01) more = `<small>${rupees(c.total)} for this fill, counting cards and the drive</small>`;
+  } else if (fuelPump && s.price) more = `<small>${esc(s.price.label)}</small>`;
+  else if (!fuelPump) {
+    const t = options.tariffs.filter(x => x.brand === s.brand).map(x => x.rate);
+    amount = t.length ? `<b>${t.length > 1 ? 'from ' : ''}${rupees(Math.min(...t))}</b><small>a unit, before GST</small>` : '<small>No published rate</small>';
+  }
   return `<li class="option${s.id === data.best ? ' best' : ''}" data-id="${esc(s.id)}">
     <div>${known ? badge(s.brand) : ''}<button type="button" class="quiet name" aria-expanded="false">${esc(s.name)}</button>
     <span class="facts">${esc(facts)}</span>${more}</div>
     <div class="amount">${amount}</div><div class="detail"></div></li>`;
 };
 
-const groupBlock = (title, note, rows, open) => `<li class="group"><h3>${title}</h3>${note ? `<small>${note}</small>` : ''}
-  <details${open ? ' open' : ''}><summary>Show all ${rows.length}</summary><ul class="options">${rows.map(stationRow).join('')}</ul></details></li>`;
+const groupBlock = (title, note, rows) => `<li class="group"><h3>${title}</h3>${note ? `<small>${note}</small>` : ''}
+  <ul class="options">${rows.slice(0, 3).map(stationRow).join('')}</ul>
+  ${rows.length > 3 ? `<details><summary>Show ${rows.length - 3} more</summary><ul class="options">${rows.slice(3).map(stationRow).join('')}</ul></details>` : ''}</li>`;
 
 function groupedList(all) {
   const { area, own, other } = groupStations(all);
   const blocks = area.map(g => {
     const first = g.rows[0];
     return groupBlock(`${rupees(g.price)} a ${unitName()} at ${g.rows.length} ${esc(g.brands.join(', '))} pump${g.rows.length > 1 ? 's' : ''}`,
-      `${esc(first.price.label)}. Nearest of the best: ${esc(first.name)}, ${first.km} km. ${source(first.price)}`, g.rows, g.rows.length <= 3);
+      `${esc(first.price.label)}. ${source(first.price)}`, g.rows);
   });
-  if (own.length) blocks.splice(Math.min(1, blocks.length), 0, `<li class="group"><h3>Sets its own price: ${esc(brandCounts(own).map(([b, n]) => `${b} ${n}`).join(', '))}</h3>
-    <small>Not the state-run price, and never picked as cheapest because nothing here is live.</small><ul class="options">${own.slice(0, 3).map(stationRow).join('')}</ul>
-    ${own.length > 3 ? `<details><summary>Show ${own.length - 3} more</summary><ul class="options">${own.slice(3).map(stationRow).join('')}</ul></details>` : ''}</li>`);
-  if (other.length) blocks.push(groupBlock(other.some(s => s.kind === 'charger') ? 'Chargers and pumps without a price' : 'Pumps without a price', '', other, !area.length && !own.length));
+  if (own.length) blocks.splice(Math.min(1, blocks.length), 0, groupBlock(`Private pumps: ${esc(brandCounts(own).map(([b, n]) => `${b} ${n}`).join(', '))}`, 'They set their own price. These are the latest reported figures, not live ones.', own));
+  if (other.length) blocks.push(groupBlock(other.some(s => s.kind === 'charger') ? 'Chargers and pumps without a price' : 'Pumps without a price', '', other));
   return blocks.join('');
 }
 
@@ -257,7 +264,7 @@ function changes() {
 
 function renderList() {
   if (!data) return;
-  const typed = filterStations(data.stations, { type: $('#ftype').value });
+  const typed = filterStations(data.stations, { type: TYPES[data.fuel] });
   if (brand && !typed.some(s => s.brand === brand)) brand = '';
   $('#brands').innerHTML = [['', typed.length], ...brandCounts(typed)].map(([name, n]) =>
     `<button type="button" data-brand="${esc(name)}" aria-pressed="${name === brand}">${name && name !== 'Not listed' ? badge(name) : ''}${esc(name === '' ? 'All brands' : name === 'Not listed' ? 'Brand not known' : name)} ${n}</button>`).join('');
@@ -268,8 +275,7 @@ function renderList() {
   const page = grouped ? all : all.slice(0, shown);
   if (!page.some(s => s.id === picked)) picked = null;
   $('#count').textContent = all.length ? `${all.length} found within ${data.radius} km.` : 'Nothing matches. Widen the radius or change a filter.';
-  $('#verdict').textContent = !call.best ? '' : call.close ? `Go to the nearest good one: ${call.best.name}, ${call.best.km} km, ${rupees(call.best.cost.total)} for this fill. The next pumps differ by less than ₹5, too small to drive for.`
-    : `Cheapest for you: ${call.best.name}, ${call.best.km} km away, ${rupees(call.best.cost.total)} for this fill.`;
+  $('#verdict').textContent = !call.best ? '' : `Fill at ${call.best.name}, ${call.best.km} km away: ${rupees(call.best.price.price)} a ${unitName()}.${call.close ? ' Other state-run pumps here cost about the same, so do not drive further.' : ''}`;
   $('#changes').innerHTML = changes();
   list.innerHTML = grouped ? groupedList(all) : page.map(stationRow).join('');
   $('#more').hidden = page.length >= all.length;
@@ -281,7 +287,7 @@ function renderList() {
   if (picked) pick(picked);
 }
 
-const nearParams = () => ({ ...fillParams(), ...Object.fromEntries(new FormData($('#near'))) });
+const nearParams = () => ({ ...($('#need').value === fuel() ? fillParams() : { v: 'custom', fuel: $('#need').value, mode: 'rupees', amount: 2000, cards: ticked().join(',') }), ...Object.fromEntries(new FormData($('#near'))) });
 
 // Station prices and costs are worked out on the server, so ask again when the vehicle, amount or cards change.
 function reprice() {
@@ -345,14 +351,13 @@ function regionTable(r) {
 
 $('#near').onsubmit = async event => {
   event.preventDefault();
-  const params = Object.fromEntries(new FormData(event.target));
   $('#found').hidden = true;
   $('#regionout').innerHTML = '';
   clearTimeout(repriceTimer);
   priceRun++;
   data = null;
   await run($('#nearout'), 'Looking around you', async () => {
-    data = await api('fuel/near', { ...fillParams(), ...params });
+    data = await api('fuel/near', nearParams());
     shown = PAGE; picked = null; charger = null; brand = '';
     for (const f of ['petrol', 'diesel', 'cng']) $(`#p_${f}`).value = data.prices[f]?.price ?? '';
     $('#price').dataset.auto = '1';
@@ -370,8 +375,8 @@ $('#near').onsubmit = async event => {
   });
   if (data) { $('#found').hidden = false; renderList(); }
 };
-$('#radius').onchange = () => data && $('#near').requestSubmit();
-$('#order').onchange = $('#ftype').onchange = () => { shown = PAGE; renderList(); };
+$('#radius').onchange = $('#need').onchange = () => data && $('#near').requestSubmit();
+$('#order').onchange = () => { shown = PAGE; renderList(); };
 $('#brands').onclick = ({ target }) => {
   const chip = target.closest('button');
   if (!chip) return;
@@ -388,6 +393,7 @@ fill.onsubmit = event => { event.preventDefault(); workOut(); };
 $('#vtype').onchange = () => { fillMakes(); save(); };
 $('#make').onchange = () => { fillModels(); save(); };
 $('#v').onchange = $('#cfuel').onchange = () => { vehicleChanged(); save(); };
+for (const id of ['#vtype', '#make', '#v', '#cfuel']) $(id).addEventListener('change', () => { $('#need').value = fuel(); });
 $('#mode').onchange = () => { $('#amount').value = $('#mode').value === 'rupees' ? '2000' : '20'; modeChanged(); };
 $('#where').onchange = $('#evmode').onchange = $('#plan').onchange = $('#tariff').onchange = evChanged;
 $('#price').oninput = () => { $('#price').dataset.auto = ''; $('#pricesource').textContent = 'Your own price.'; };
@@ -421,7 +427,7 @@ try {
   const mine = options.vehicles.find(v => v.id === saved.v);
   if (mine) $('#vtype').value = mine.type;
   fillMakes();
-  if (mine) { $('#make').value = mine.make; fillModels(); $('#v').value = mine.id; vehicleChanged(); }
+  if (mine) { $('#make').value = mine.make; fillModels(); $('#v').value = mine.id; vehicleChanged(); $('#need').value = fuel(); }
   tariffs();
   modeChanged();
 } catch (err) { $('#fillout').innerHTML = notice(err.message, 'error'); }

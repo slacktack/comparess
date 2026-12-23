@@ -45,7 +45,7 @@ export async function showMap(host, you, points, onPick = () => {}, { line } = {
   const map = draw(host, gl, {
     cooperativeGestures: true, pitch: line ? 0 : 35,
     bounds: [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
-    fitBoundsOptions: { padding: 50, maxZoom: 15.5, pitch: line ? 0 : 35 },
+    fitBoundsOptions: { padding: line ? { top: 60, bottom: 60, left: 50, right: 90 } : 50, maxZoom: 15.5, pitch: line ? 0 : 35 },
   });
   if (line) map.on('load', () => {
     map.addSource('route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } } });

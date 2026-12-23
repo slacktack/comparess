@@ -16,24 +16,24 @@
 <h2>Near you</h2>
 <form class="ask" id="near">
   <div data-location></div>
+  <div><label for="need">What do you need?</label><select id="need"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="cng">CNG</option><option value="electric">EV charging</option></select></div>
   <div><label for="radius">Within</label><select id="radius" name="radius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></div>
-  <button>Find pumps and chargers</button>
+  <button>Find the cheapest</button>
 </form>
 <div id="nearout" aria-live="polite"></div>
 <div id="regionout"></div>
 <div id="found" hidden>
   <div class="filters">
     <div><label for="order">Order</label><select id="order"><option value="cheap">Cheapest for you</option><option value="near">Nearest</option></select></div>
-    <div><label for="ftype">Show</label><select id="ftype"><option value="all">Everything</option><option value="fuel">Fuel pumps</option><option value="cng">Pumps marked as selling CNG</option><option value="charger">EV chargers</option></select></div>
   </div>
-  <div class="chips" id="brands" role="group" aria-label="Show one brand or operator"></div>
-  <div id="changes"></div>
-  <p id="count" role="status"></p>
   <p id="verdict" role="status"></p>
+  <div class="chips" id="brands" role="group" aria-label="Show one brand or operator"></div>
+  <p id="count" role="status"></p>
   <div class="split">
     <div id="maphost"></div>
     <div><ul class="options" id="list"></ul><button type="button" class="quiet" id="more">Show more</button></div>
   </div>
+  <div id="changes"></div>
   <small>Station data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). District borders from geoBoundaries (DataMeet, CC BY 2.5 IN; Pathways Data, ODbL). City prices from The Core’s India Energy Tracker (CC BY 4.0).</small>
 </div>
 
