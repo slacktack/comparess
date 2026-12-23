@@ -1,0 +1,97 @@
+{
+ "city": "bangalore",
+ "plans": [
+  {
+   "id": "plan-0",
+   "name": "Starter",
+   "speed": 200,
+   "type": "wifi",
+   "label": "Wi-Fi + live TV",
+   "vibes": [],
+   "pick": false,
+   "note": "",
+   "image": 14737,
+   "prices": {
+    "12": [
+     499,
+     5988,
+     2400
+    ],
+    "9": [
+     569,
+     5121,
+     1170
+    ],
+    "6": [
+     599,
+     3594,
+     600
+    ],
+    "3": [
+     699,
+     2097,
+     0
+    ]
+   },
+   "launch": "starter",
+   "brand": [
+    999,
+    "for 150 Mbps (nearest plan)",
+    6000
+   ],
+   "crm": {
+    "12": "Excitel Fiber Promo 200 12M 5988",
+    "9": "Excitel Fiber Promo 200 9M 5121",
+    "6": "Excitel Fiber Promo 200 6M 3594",
+    "3": "Excitel Fiber Promo 200 3M 2097"
+   }
+  },
+  {
+   "id": "plan-1",
+   "name": "Turbo OTT Pro",
+   "speed": 300,
+   "type": "ott",
+   "label": "Wi-Fi + OTT Pro",
+   "vibes": [
+    "hustle"
+   ],
+   "pick": false,
+   "note": "",
+   "image": 14735,
+   "prices": {
+    "12": [
+     559,
+     6708,
+     2880
+    ],
+    "9": [
+     619,
+     5571,
+     1620
+    ],
+    "6": [
+     669,
+     4014,
+     780
+    ],
+    "3": [
+     799,
+     2397,
+     0
+    ]
+   },
+   "launch": "turbo-pro",
+   "brand": [
+    1499,
+    "for 300 Mbps",
+    11280
+   ],
+   "crm": {
+    "12": "Excitel Fiber Promo Cable Cutter 300 12M 6708",
+    "9": "Excitel Fiber Promo Cable Cutter 300 9M 5571",
+    "6": "Excitel Fiber Promo Cable Cutter 300 6M 4014",
+    "3": "Excitel Fiber Promo Cable Cutter 300 3M 2397"
+   }
+  }
+ ]
+}

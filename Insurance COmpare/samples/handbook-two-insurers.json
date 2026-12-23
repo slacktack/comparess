@@ -1,0 +1,84 @@
+[
+ {
+  "name": "Star Health & Allied Insurance Co. Ltd.",
+  "type": "general_health",
+  "solvency_ratio": {
+   "as_at": "2025-03-31",
+   "value": 2.21,
+   "table": 49
+  },
+  "claims_all_lines": {
+   "fy": "2024-25",
+   "opening": 201662,
+   "intimated": 2374200,
+   "paid": 2022177,
+   "repudiated": 317661.0,
+   "closed": 0.0,
+   "closing": 236024.0,
+   "paid_share_pct": 78.5,
+   "paid_share_basis": "estimated: paid / (opening + intimated)",
+   "paid_within_3_months_pct_of_paid": 99.81,
+   "table": 53
+  },
+  "grievances": {
+   "fy": "2024-25",
+   "opening": 331.0,
+   "reported_including_opening": 20527.0,
+   "attended": 20071.0,
+   "closing": 456.0,
+   "table": 56
+  },
+  "incurred_claim_ratio_pct": {
+   "fy": "2024-25",
+   "motor": null,
+   "health": 70.3,
+   "all": 70.3,
+   "table": 44
+  },
+  "health_incurred_claim_ratio_pct": {
+   "fy": "2024-25",
+   "group": 90.36,
+   "individual_floater": 68.25,
+   "individual_non_floater": 76.23,
+   "total": 70.53,
+   "table": 62
+  },
+  "personal_accident_incurred_claim_ratio_pct": {
+   "fy": "2024-25",
+   "value": 49.71,
+   "table": 63
+  },
+  "overseas_travel_incurred_claim_ratio_pct": {
+   "fy": "2024-25",
+   "value": 26.43,
+   "table": 64
+  }
+ },
+ {
+  "name": "LIC",
+  "type": "life",
+  "individual_death_claims": {
+   "fy": "2024-25",
+   "claims": 869086,
+   "paid": 848145,
+   "repudiated": 9137.0,
+   "rejected": 6827.0,
+   "pending": 4790.0,
+   "settlement_ratio_pct": 97.59,
+   "table": 15
+  },
+  "solvency_ratio": {
+   "as_at": "2025-03-31",
+   "value": 2.11,
+   "table": 23
+  },
+  "grievances": {
+   "fy": "2024-25",
+   "opening": 0.0,
+   "reported": 74104.0,
+   "resolved": 74104.0,
+   "closing": 0.0,
+   "table": 37
+  }
+ }
+]

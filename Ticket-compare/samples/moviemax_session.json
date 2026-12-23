@@ -1,0 +1,37 @@
+{
+ "source_url": "https://moviemax.co.in/api/v1.0/webapp/session/{Film_strCode}/{date}",
+ "checked_on": "2026-12-23",
+ "data": {
+  "sessionsArr": [
+   {
+    "sessionDetails": [
+     {
+      "id": "CL01",
+      "name": "MovieMax: Andheri (E)",
+      "address": "MovieMax, Andheri - Kurla Rd, behind Gurunanak Petrol Pump, Gundavali, Andheri East, Mumbai, Maharashtra 400059",
+      "timing": [
+       {
+        "time": "2026-12-24 07:15:00.000",
+        "id": 9911,
+        "seats_available_for_sale": 359,
+        "total_seats_available": 362
+       },
+       {
+        "time": "2026-12-24 11:00:00.000",
+        "id": 9892,
+        "seats_available_for_sale": 0,
+        "total_seats_available": 362
+       },
+       {
+        "time": "2026-12-24 14:45:00.000",
+        "id": 9893,
+        "seats_available_for_sale": 335,
+        "total_seats_available": 362
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "note": "Saral Suraksha Bima (standard product). Annual premium = rate per mille * sum insured / 1000.",
+ "plans": [
+  {
+   "insurer": "Universal Sompo",
+   "plan": "Saral Suraksha Bima",
+   "uin": "UNIPAIP21630V012021",
+   "base_rate_per_mille": {
+    "normal": 0.82,
+    "heavy": 1.21,
+    "very_heavy": 1.89
+   },
+   "ttd_rate_per_mille": {
+    "normal": 0.62,
+    "heavy": 0.84,
+    "very_heavy": 1.68
+   },
+   "source_url": "https://universalsompo.com/assets/file/saral-suraksha-bima/saral-suraksha-bima-premium-chart.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "insurer": "Bajaj General",
+   "plan": "Saral Suraksha Bima",
+   "uin": "BAJPAIP21609V012021",
+   "base_rate_per_mille": {
+    "risk_class_1": 0.45,
+    "risk_class_2": 1.06,
+    "risk_class_3": 1.59
+   },
+   "source_url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/Saral-Suraksha-Bima/Saral-Suraksha-Bima-Premium-Chart.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  }
+ ]
+}

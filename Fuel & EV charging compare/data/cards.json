@@ -1,0 +1,210 @@
+{
+ "surcharge_model": {
+  "rate_percent": 1,
+  "gst_on_surcharge_percent": 18,
+  "basis": "estimated",
+  "formula": "surcharge = 1% of amount; GST = 18% of surcharge (not reversed); waiver = min(surcharge, cap) only inside the txn band",
+  "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+  "checked_on": "2026-12-23",
+  "note": "Actual surcharge rate depends on the pump acquirer; confirm per card."
+ },
+ "cards": [
+  {
+   "id": "hdfc-indianoil",
+   "name": "IndianOil HDFC Bank",
+   "fuel_brand": "IndianOil",
+   "reward": {
+    "percent_points": 5,
+    "point_value_inr": 0.96,
+    "redeem": "as XTRAREWARDS points for fuel (0.20 as cashback)",
+    "cap_points_per_month": 150,
+    "cap_points_first_6_months": 250
+   },
+   "surcharge_waiver": {
+    "percent": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": null,
+    "cap_inr_per_cycle": 250,
+    "scope": "all fuel stations",
+    "gst_on_surcharge_refunded": null
+   },
+   "annual_fee_inr_excl_gst": 500,
+   "source_url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Fee waived on Rs 50,000 first-year spend."
+  },
+  {
+   "id": "sbi-bpcl",
+   "name": "BPCL SBI Card",
+   "fuel_brand": "BPCL",
+   "reward": {
+    "points_per_100": 13,
+    "point_value_inr": 0.25,
+    "cap_points_per_month": 1300
+   },
+   "surcharge_waiver": {
+    "percent": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": 4000,
+    "cap_inr_per_cycle": 100,
+    "scope": "BPCL pumps",
+    "gst_on_surcharge_refunded": null
+   },
+   "annual_fee_inr_excl_gst": null,
+   "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/travel/bpcl-tnc.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "id": "sbi-bpcl-octane",
+   "name": "BPCL SBI Card OCTANE",
+   "fuel_brand": "BPCL",
+   "reward": {
+    "points_per_100": 25,
+    "point_value_inr": 0.25,
+    "cap_points_per_month": 2500
+   },
+   "surcharge_waiver": {
+    "percent": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": 4000,
+    "cap_inr_per_cycle": 100,
+    "scope": "BPCL pumps",
+    "gst_on_surcharge_refunded": null
+   },
+   "annual_fee_inr_excl_gst": 1499,
+   "source_url": "https://www.bharatpetroleum.in/blog/bpcl-sbi-octane-card",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Rs 100 waiver cap and UPI (RuPay) exclusion were read from a search excerpt of sbicard.com, not a direct fetch. Fee waived at Rs 2 lakh."
+  },
+  {
+   "id": "icici-hpcl-super-saver",
+   "name": "ICICI HPCL Super Saver",
+   "fuel_brand": "HPCL",
+   "reward": {
+    "percent_cashback": 2.5,
+    "cap_inr_per_month": 100
+   },
+   "surcharge_waiver": {
+    "percent": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000,
+    "cap_inr_per_cycle": null,
+    "scope": "HPCL pumps",
+    "gst_on_surcharge_refunded": null
+   },
+   "annual_fee_inr_excl_gst": 500,
+   "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Fee waived at Rs 1.5 lakh.",
+   "conflict": "ICICI pages disagree: 4% cashback capped at Rs 200, or 2.5% capped at Rs 100. The lower one is used."
+  },
+  {
+   "id": "idfc-power",
+   "name": "IDFC FIRST HPCL Power",
+   "fuel_brand": "HPCL",
+   "reward": {
+    "points_per_150": 21,
+    "point_value_inr": null,
+    "point_value_reason": "not stated on the fetched page",
+    "cap_points_per_month": null
+   },
+   "surcharge_waiver": null,
+   "annual_fee_inr_excl_gst": 199,
+   "source_url": "https://www.idfcfirst.bank.in/credit-card/hpcl-power-fuel-credit-card",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "No surcharge waiver per bank FAQ."
+  },
+  {
+   "id": "idfc-power-plus",
+   "name": "IDFC FIRST HPCL Power+",
+   "fuel_brand": "HPCL",
+   "reward": {
+    "points_per_150": 30,
+    "point_value_inr": null,
+    "point_value_reason": "not stated on the fetched page",
+    "cap_points_per_month": null
+   },
+   "surcharge_waiver": null,
+   "annual_fee_inr_excl_gst": 499,
+   "source_url": "https://www.idfcfirst.bank.in/credit-card/hpcl-power-fuel-credit-card",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "No surcharge waiver per bank FAQ."
+  },
+  {
+   "id": "rbl-indianoil-xtra",
+   "name": "IndianOil RBL Bank XTRA",
+   "fuel_brand": "IndianOil",
+   "reward": {
+    "points_per_100": 15,
+    "point_value_inr": 0.5,
+    "cap_points_per_month": 2000
+   },
+   "surcharge_waiver": {
+    "percent": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 4000,
+    "cap_inr_per_cycle": 200,
+    "scope": "fuel purchases",
+    "gst_on_surcharge_refunded": false,
+    "cap_source_url": "https://www.rbl.bank.in/personal-banking/cards/credit-cards/indianoil-rbl-bank-xtra-credit-card"
+   },
+   "annual_fee_inr_excl_gst": 1500,
+   "source_url": "https://webassets.rbl.bank.in/document/credit-cards/tnc-indianoil-rbl-bank-extra-credit-card.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Rs 200 cap read from a search excerpt of the RBL T&C/product page. Fee waived at Rs 2.75 lakh."
+  },
+  {
+   "id": "axis-indianoil",
+   "name": "IndianOil Axis Bank",
+   "fuel_brand": "IndianOil",
+   "reward": {
+    "points_per_100": 20,
+    "point_value_inr": 0.2,
+    "max_eligible_spend_inr_per_month": 5000,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000
+   },
+   "surcharge_waiver": {
+    "percent": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000,
+    "cap_inr_per_cycle": 50,
+    "scope": "fuel MCC",
+    "gst_on_surcharge_refunded": false
+   },
+   "annual_fee_inr_excl_gst": 500,
+   "source_url": "https://www.axis.bank.in/cards/credit-card/indianoil-axis-bank-credit-card",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Min/max apply to amount + surcharge + GST. Fee waived at Rs 3.5 lakh."
+  }
+ ],
+ "loyalty": [
+  {
+   "id": "xrp",
+   "name": "IndianOil XTRAREWARDS",
+   "point_value_inr": 0.3,
+   "source_url": "https://webassets.rbl.bank.in/document/credit-cards/tnc-indianoil-rbl-bank-extra-credit-card.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "HDFC page implies Rs 0.32."
+  },
+  {
+   "id": "hppay",
+   "name": "HP Pay Happy Coins",
+   "percent": 1.5,
+   "source_url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  }
+ ],
+ "upi_offers": [],
+ "upi_offers_reason": "No official standing UPI fuel offer found."
+}

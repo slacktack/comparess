@@ -1,0 +1,2890 @@
+{
+ "source_url": "https://irdai.gov.in/documents/37343/825690/Handbook+on+Indian+Insurance+Statistics+2024-25.zip/c754826c-a24f-6adf-65d9-bba0e1bb8d2a?version=1.1&t=1770357151427&download=true",
+ "source": "IRDAI Handbook on Indian Insurance Statistics 2024-25 (xlsx inside zip)",
+ "checked_on": "2026-12-23",
+ "basis": "published",
+ "note": "Ratios with paid_share or settlement_ratio are computed from published counts. Missing field = not filed or not matched; treat as unknown.",
+ "insurers": [
+  {
+   "name": "Acko General Insurance Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.3,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 18338,
+    "intimated": 430277,
+    "paid": 397545,
+    "repudiated": 8565.0,
+    "closed": 21605.0,
+    "closing": 20900.0,
+    "paid_share_pct": 88.62,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 99.98,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 140.0,
+    "reported_including_opening": 1441.0,
+    "attended": 985.0,
+    "closing": 456.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 82.08,
+    "health": 57.82,
+    "all": 69.95,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 55.76,
+    "individual_floater": 86.4,
+    "individual_non_floater": 86.4,
+    "total": 58.48,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 80.93,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 43.68,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 25.15,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 451,
+    "tripartite_via_tpa_rohini_registered": 9429,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Aditya Birla Health insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.84,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 15197,
+    "intimated": 2412454,
+    "paid": 2284121,
+    "repudiated": 96675.0,
+    "closed": 0.0,
+    "closing": 46855.0,
+    "paid_share_pct": 94.09,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 100.0,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 38.0,
+    "reported_including_opening": 5329.0,
+    "attended": 5275.0,
+    "closing": 54.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": 71.5,
+    "all": 71.5,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 79.31,
+    "individual_floater": 66.88,
+    "individual_non_floater": 60.79,
+    "total": 75.97,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 15.95,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 62.4,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 4.16,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 12631,
+    "tripartite_via_tpa_rohini_registered": 59926,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Agriculture Insurance Company of India Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 4.07,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 20715017,
+    "intimated": 29461923,
+    "paid": 11292102,
+    "repudiated": 303.0,
+    "closed": 11554817.0,
+    "closing": 27329718.0,
+    "paid_share_pct": 22.5,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 90.52,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 82.0,
+    "reported_including_opening": 1098.0,
+    "attended": 1056.0,
+    "closing": 42.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": null,
+    "all": 80.43,
+    "table": 44
+   }
+  },
+  {
+   "name": "Bajaj Allianz General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.25,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 216587,
+    "intimated": 6764768,
+    "paid": 6392549,
+    "repudiated": 125165.0,
+    "closed": 262581.0,
+    "closing": 201060.0,
+    "paid_share_pct": 91.57,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 98.56,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 1.0,
+    "reported_including_opening": 3807.0,
+    "attended": 3807.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 68.54,
+    "health": 87.31,
+    "all": 74.59,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 92.93,
+    "individual_floater": 83.39,
+    "individual_non_floater": 66.77,
+    "total": 90.01,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 52.18,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 23.17,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 1.52,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 9228,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Bharti AXA General Insurance Co. Ltd.",
+   "type": "general_health",
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 1.0,
+    "attended": 0.0,
+    "closing": 1.0,
+    "table": 56
+   }
+  },
+  {
+   "name": "Care Health Insurance Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.68,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 22223,
+    "intimated": 1486706,
+    "paid": 1436282,
+    "repudiated": 46710.0,
+    "closed": 0.0,
+    "closing": 25937.0,
+    "paid_share_pct": 95.19,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 99.95,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 10281.0,
+    "attended": 10281.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": 64.53,
+    "all": 64.53,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 55.27,
+    "individual_floater": 74.57,
+    "individual_non_floater": 60.99,
+    "total": 65.1,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 25.28,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 30.92,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": -455.52,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 11506,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Cholamandalam MS General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.18,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 88848,
+    "intimated": 638076,
+    "paid": 541403,
+    "repudiated": 41861.0,
+    "closed": 38470.0,
+    "closing": 105190.0,
+    "paid_share_pct": 74.48,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 93.63,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 13.0,
+    "reported_including_opening": 3467.0,
+    "attended": 3461.0,
+    "closing": 6.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 72.65,
+    "health": 73.04,
+    "all": 73.33,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 83.81,
+    "individual_floater": 138.95,
+    "individual_non_floater": 0.69,
+    "total": 86.63,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 23.02,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 11.85,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 12180,
+    "tripartite_via_tpa_rohini_registered": 12180,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "ECGC Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 57.13,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 145,
+    "intimated": 1064,
+    "paid": 471,
+    "repudiated": 502.0,
+    "closed": 0.0,
+    "closing": 236.0,
+    "paid_share_pct": 38.96,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 79.41,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 73.0,
+    "reported_including_opening": 220.0,
+    "attended": 168.0,
+    "closing": 52.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": null,
+    "all": -54.69,
+    "table": 44
+   }
+  },
+  {
+   "name": "Future Generali India Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.96,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 39618,
+    "intimated": 732654,
+    "paid": 681513,
+    "repudiated": 24131.0,
+    "closed": 25184.0,
+    "closing": 41444.0,
+    "paid_share_pct": 88.25,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 96.86,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 11.0,
+    "reported_including_opening": 1211.0,
+    "attended": 1208.0,
+    "closing": 3.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 67.89,
+    "health": 95.29,
+    "all": 78.88,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 101.43,
+    "individual_floater": 88.39,
+    "individual_non_floater": 87.1,
+    "total": 99.45,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 54.22,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": -65.77,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 419.87,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 10189,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Galaxy Health and Allied Insurance Company Limited",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 4.7,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 0,
+    "intimated": 75,
+    "paid": 50,
+    "repudiated": 13.0,
+    "closed": 0.0,
+    "closing": 12.0,
+    "paid_share_pct": 66.67,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 100.0,
+    "table": 53
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 8.7,
+    "individual_floater": 0.0,
+    "individual_non_floater": 32.07,
+    "total": 8.33,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 4.14,
+    "table": 63
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 3182,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "General Insurance Corporation of India",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.7,
+    "table": 49
+   }
+  },
+  {
+   "name": "Go Digit General Insurance Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.24,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 32754,
+    "intimated": 976903,
+    "paid": 915678,
+    "repudiated": 29943.0,
+    "closed": 25695.0,
+    "closing": 38341.0,
+    "paid_share_pct": 90.69,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 96.91,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 2362.0,
+    "attended": 2362.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 67.04,
+    "health": 83.78,
+    "all": 72.82,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 90.6,
+    "individual_floater": 70.94,
+    "individual_non_floater": null,
+    "total": 90.06,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 41.49,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 25.96,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 32.64,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 8980,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "HDFC ERGO General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.0,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 147411,
+    "intimated": 3247926,
+    "paid": 3174917,
+    "repudiated": 54002.0,
+    "closed": 31612.0,
+    "closing": 134806.0,
+    "paid_share_pct": 93.51,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 98.85,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 7326.0,
+    "attended": 7326.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 101.8,
+    "health": 84.85,
+    "all": 89.47,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 81.48,
+    "individual_floater": 92.18,
+    "individual_non_floater": 84.54,
+    "total": 87.04,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 63.03,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 42.96,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 9751,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "HDFC ERGO Health Insurance Co. Ltd.",
+   "type": "general_health",
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 0.0,
+    "attended": 0.0,
+    "closing": 0.0,
+    "table": 56
+   }
+  },
+  {
+   "name": "ICICI Lombard General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.69,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 202203,
+    "intimated": 3266131,
+    "paid": 2808584,
+    "repudiated": 287150.0,
+    "closed": 177075.0,
+    "closing": 195525.0,
+    "paid_share_pct": 80.98,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 98.45,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 150.0,
+    "reported_including_opening": 7782.0,
+    "attended": 7585.0,
+    "closing": 197.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 64.21,
+    "health": 82.24,
+    "all": 70.64,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 89.27,
+    "individual_floater": 69.12,
+    "individual_non_floater": 66.8,
+    "total": 85.53,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 53.5,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 50.16,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 3.82,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 10378,
+    "tripartite_via_tpa_rohini_registered": 23441,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "IFFCO Tokio General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.85,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 136734,
+    "intimated": 799784,
+    "paid": 768176,
+    "repudiated": 28620.0,
+    "closed": 55126.0,
+    "closing": 84596.0,
+    "paid_share_pct": 82.02,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 85.27,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 68.0,
+    "reported_including_opening": 3697.0,
+    "attended": 3612.0,
+    "closing": 85.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 89.72,
+    "health": 83.74,
+    "all": 88.31,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 82.89,
+    "individual_floater": 94.47,
+    "individual_non_floater": 102.6,
+    "total": 85.31,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 73.13,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 89.44,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 3116,
+    "tripartite_via_tpa_rohini_registered": 108061,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Kshema General Insurance Limited",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.53,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 156702,
+    "intimated": 278280,
+    "paid": 149643,
+    "repudiated": 229425.0,
+    "closed": 0.0,
+    "closing": 55914.0,
+    "paid_share_pct": 34.4,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 26.88,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 276.0,
+    "attended": 238.0,
+    "closing": 38.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 79.83,
+    "health": 40.03,
+    "all": 65.72,
+    "table": 44
+   }
+  },
+  {
+   "name": "Liberty General Insurance Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.75,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 18796,
+    "intimated": 340868,
+    "paid": 315011,
+    "repudiated": 11004.0,
+    "closed": 14299.0,
+    "closing": 19350.0,
+    "paid_share_pct": 87.58,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 97.91,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 609.0,
+    "attended": 609.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 78.33,
+    "health": 92.99,
+    "all": 80.54,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 85.62,
+    "individual_floater": 120.79,
+    "individual_non_floater": 42.94,
+    "total": 85.66,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 59.65,
+    "table": 63
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 80.32,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 6497,
+    "tripartite_via_tpa_rohini_registered": 6496,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Magma General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.02,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 31709,
+    "intimated": 308618,
+    "paid": 271389,
+    "repudiated": 13313.0,
+    "closed": 19000.0,
+    "closing": 36625.0,
+    "paid_share_pct": 79.74,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 97.04,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 2.0,
+    "reported_including_opening": 673.0,
+    "attended": 671.0,
+    "closing": 2.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 78.96,
+    "health": 85.54,
+    "all": 79.8,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 87.21,
+    "individual_floater": 76.85,
+    "individual_non_floater": 56.39,
+    "total": 86.23,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 58.8,
+    "table": 63
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 1043,
+    "tripartite_via_tpa_rohini_registered": 7642,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "ManipalCigna Health Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.76,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 4330,
+    "intimated": 488416,
+    "paid": 458566,
+    "repudiated": 30771.0,
+    "closed": 0.0,
+    "closing": 3409.0,
+    "paid_share_pct": 93.06,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 99.88,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 2041.0,
+    "attended": 2041.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": 74.81,
+    "all": 74.81,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 72.34,
+    "individual_floater": 74.43,
+    "individual_non_floater": null,
+    "total": 73.31,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 41.33,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 32.44,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 50.11,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 7193,
+    "tripartite_via_tpa_rohini_registered": 8042,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Narayana Health Insurance Co. Ltd",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.61,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 0,
+    "intimated": 12,
+    "paid": 11,
+    "repudiated": 0.0,
+    "closed": 0.0,
+    "closing": 1.0,
+    "paid_share_pct": 91.67,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 100.0,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 3.0,
+    "attended": 3.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 55.13,
+    "individual_floater": 58.32,
+    "individual_non_floater": 55.13,
+    "total": 57.06,
+    "table": 62
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 21,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "National Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": -0.67,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 393734,
+    "intimated": 2695475,
+    "paid": 2373803,
+    "repudiated": 144651.0,
+    "closed": 134269.0,
+    "closing": 436486.0,
+    "paid_share_pct": 76.84,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 91.79,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 3596.0,
+    "reported_including_opening": 12858.0,
+    "attended": 6637.0,
+    "closing": 6221.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 118.74,
+    "health": 96.05,
+    "all": 100.22,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 98.52,
+    "individual_floater": 99.21,
+    "individual_non_floater": 85.17,
+    "total": 95.77,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 99.37,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 59.16,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 697.93,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 4151,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Navi General Insurance Limited",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 4.56,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 958,
+    "intimated": 9469,
+    "paid": 7544,
+    "repudiated": 1787.0,
+    "closed": 59.0,
+    "closing": 1037.0,
+    "paid_share_pct": 72.35,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 96.86,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 57.0,
+    "reported_including_opening": 367.0,
+    "attended": 366.0,
+    "closing": 1.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 79.06,
+    "health": 101.89,
+    "all": 91.85,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 25.32,
+    "individual_floater": 120.68,
+    "individual_non_floater": 120.68,
+    "total": 106.07,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": -8.0,
+    "table": 63
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 9691,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Niva Bupa Health Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.03,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 15127,
+    "intimated": 1024782,
+    "paid": 942543,
+    "repudiated": 75892.0,
+    "closed": 0.0,
+    "closing": 21474.0,
+    "paid_share_pct": 90.64,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 100.0,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 7970.0,
+    "attended": 7970.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": 61.22,
+    "all": 61.22,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 50.35,
+    "individual_floater": 67.08,
+    "individual_non_floater": 77.79,
+    "total": 61.63,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 32.74,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 132.01,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 10413,
+    "tripartite_via_tpa_rohini_registered": 0,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Raheja QBE General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.72,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 2803,
+    "intimated": 30962,
+    "paid": 26249,
+    "repudiated": 922.0,
+    "closed": 3518.0,
+    "closing": 3076.0,
+    "paid_share_pct": 77.74,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 94.21,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 11.0,
+    "reported_including_opening": 273.0,
+    "attended": 268.0,
+    "closing": 5.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 86.96,
+    "health": 105.12,
+    "all": 89.47,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 116.11,
+    "individual_floater": 76.83,
+    "individual_non_floater": 80.9,
+    "total": 112.41,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 100.64,
+    "table": 63
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 22561,
+    "tripartite_via_tpa_rohini_registered": 9749,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Reliance General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.59,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 279994,
+    "intimated": 4288356,
+    "paid": 4129912,
+    "repudiated": 96396.0,
+    "closed": 74218.0,
+    "closing": 267824.0,
+    "paid_share_pct": 90.4,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 99.32,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 75.0,
+    "reported_including_opening": 3396.0,
+    "attended": 3340.0,
+    "closing": 56.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 82.8,
+    "health": 87.34,
+    "all": 82.63,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 96.41,
+    "individual_floater": 82.19,
+    "individual_non_floater": 82.19,
+    "total": 97.1,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 50.73,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 44.7,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 4.31,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 10942,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Reliance Health Insurance Ltd.",
+   "type": "general_health",
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 18,
+    "intimated": 0,
+    "paid": 11,
+    "repudiated": 0.0,
+    "closed": 0.0,
+    "closing": 7.0,
+    "paid_share_pct": 61.11,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 0.0,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 0.0,
+    "attended": 0.0,
+    "closing": 0.0,
+    "table": 56
+   }
+  },
+  {
+   "name": "Royal Sundaram General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.2,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 37689,
+    "intimated": 370951,
+    "paid": 335657,
+    "repudiated": 20565.0,
+    "closed": 15703.0,
+    "closing": 36715.0,
+    "paid_share_pct": 82.14,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 95.82,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 11.0,
+    "reported_including_opening": 1052.0,
+    "attended": 1043.0,
+    "closing": 9.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 75.86,
+    "health": 95.56,
+    "all": 79.25,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 100.94,
+    "individual_floater": 84.72,
+    "individual_non_floater": 90.17,
+    "total": 97.2,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 79.76,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 57.71,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 13343,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "SBI General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.03,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 68842,
+    "intimated": 1608226,
+    "paid": 1477063,
+    "repudiated": 23529.0,
+    "closed": 102495.0,
+    "closing": 73981.0,
+    "paid_share_pct": 88.07,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 97.51,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 34.0,
+    "reported_including_opening": 4503.0,
+    "attended": 4493.0,
+    "closing": 10.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 84.2,
+    "health": 82.19,
+    "all": 82.41,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 90.53,
+    "individual_floater": 126.05,
+    "individual_non_floater": 76.28,
+    "total": 94.2,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 44.92,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 90.89,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 18238,
+    "tripartite_via_tpa_rohini_registered": 18016,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Shriram General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.51,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 47060,
+    "intimated": 216407,
+    "paid": 189152,
+    "repudiated": 9308.0,
+    "closed": 17706.0,
+    "closing": 47301.0,
+    "paid_share_pct": 71.79,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 89.32,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 3733.0,
+    "attended": 3733.0,
+    "closing": 0.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 67.05,
+    "health": 74.55,
+    "all": 67.65,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 1959.0,
+    "individual_floater": 0.0,
+    "individual_non_floater": 18.12,
+    "total": 23.76,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 43.68,
+    "table": 63
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 13589,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Star Health & Allied Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.21,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 201662,
+    "intimated": 2374200,
+    "paid": 2022177,
+    "repudiated": 317661.0,
+    "closed": 0.0,
+    "closing": 236024.0,
+    "paid_share_pct": 78.5,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 99.81,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 331.0,
+    "reported_including_opening": 20527.0,
+    "attended": 20071.0,
+    "closing": 456.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": null,
+    "health": 70.3,
+    "all": 70.3,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 90.36,
+    "individual_floater": 68.25,
+    "individual_non_floater": 76.23,
+    "total": 70.53,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 49.71,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 26.43,
+    "table": 64
+   }
+  },
+  {
+   "name": "Tata AIG General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.81,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 122018,
+    "intimated": 2313146,
+    "paid": 1953412,
+    "repudiated": 68197.0,
+    "closed": 301996.0,
+    "closing": 111559.0,
+    "paid_share_pct": 80.22,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 94.14,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 13.0,
+    "reported_including_opening": 3577.0,
+    "attended": 3555.0,
+    "closing": 22.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 75.83,
+    "health": 76.24,
+    "all": 77.3,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 84.08,
+    "individual_floater": 240.4,
+    "individual_non_floater": 24.0,
+    "total": 80.65,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 66.38,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 56.33,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 24.71,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 4262,
+    "tripartite_via_tpa_rohini_registered": 4262,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "The New India Assurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.91,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 854774,
+    "intimated": 12605383,
+    "paid": 12821714,
+    "repudiated": 203735.0,
+    "closed": 0.0,
+    "closing": 663113.0,
+    "paid_share_pct": 95.26,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 91.75,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 3.0,
+    "reported_including_opening": 7768.0,
+    "attended": 7741.0,
+    "closing": 27.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 106.4,
+    "health": 100.98,
+    "all": 96.61,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 105.06,
+    "individual_floater": 92.3,
+    "individual_non_floater": 86.51,
+    "total": 101.28,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 78.27,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 49.54,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 15240,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "The Oriental Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": -1.03,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 245063,
+    "intimated": 2313521,
+    "paid": 2188200,
+    "repudiated": 8656.0,
+    "closed": 147681.0,
+    "closing": 214047.0,
+    "paid_share_pct": 85.52,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 90.17,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 302.0,
+    "reported_including_opening": 6854.0,
+    "attended": 5265.0,
+    "closing": 1589.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 113.34,
+    "health": 102.58,
+    "all": 100.75,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 102.78,
+    "individual_floater": 107.3,
+    "individual_non_floater": 104.23,
+    "total": 103.77,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 89.05,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 60.77,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 1154,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "United India Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": -0.65,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 801849,
+    "intimated": 3937220,
+    "paid": 4024151,
+    "repudiated": 187645.0,
+    "closed": 19178.0,
+    "closing": 508095.0,
+    "paid_share_pct": 84.91,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 95.26,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 45.0,
+    "reported_including_opening": 10126.0,
+    "attended": 9856.0,
+    "closing": 270.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 99.49,
+    "health": 97.51,
+    "all": 92.93,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 106.04,
+    "individual_floater": 109.89,
+    "individual_non_floater": 89.74,
+    "total": 100.09,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 44.24,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 238.79,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 4151,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Universal Sompo General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.97,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 165062,
+    "intimated": 1666066,
+    "paid": 1672244,
+    "repudiated": 32239.0,
+    "closed": 68302.0,
+    "closing": 58343.0,
+    "paid_share_pct": 91.32,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 94.42,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 1259.0,
+    "attended": 1258.0,
+    "closing": 1.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 58.91,
+    "health": 97.12,
+    "all": 77.15,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 83.94,
+    "individual_floater": 150.82,
+    "individual_non_floater": 150.82,
+    "total": 96.41,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 170.43,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": -42.63,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": -1.9,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 15592,
+    "tripartite_via_tpa_rohini_registered": 526,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Zuno General Insurance Co. Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.58,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 6632,
+    "intimated": 120929,
+    "paid": 108246,
+    "repudiated": 9681.0,
+    "closed": 3141.0,
+    "closing": 6493.0,
+    "paid_share_pct": 84.86,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 98.13,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 491.0,
+    "attended": 490.0,
+    "closing": 1.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 69.61,
+    "health": 90.12,
+    "all": 79.78,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 96.66,
+    "individual_floater": 82.03,
+    "individual_non_floater": 73.24,
+    "total": 96.15,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 72.91,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 5.95,
+    "table": 64
+   },
+   "domestic_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": -1617.44,
+    "table": 65
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 0,
+    "tripartite_via_tpa_rohini_registered": 13509,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Zurich Kotak General Insurance Co. (India) Ltd.",
+   "type": "general_health",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 5.73,
+    "table": 49
+   },
+   "claims_all_lines": {
+    "fy": "2024-25",
+    "opening": 8261,
+    "intimated": 259395,
+    "paid": 218905,
+    "repudiated": 10141.0,
+    "closed": 28265.0,
+    "closing": 10345.0,
+    "paid_share_pct": 81.79,
+    "paid_share_basis": "estimated: paid / (opening + intimated)",
+    "paid_within_3_months_pct_of_paid": 98.12,
+    "table": 53
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported_including_opening": 547.0,
+    "attended": 545.0,
+    "closing": 2.0,
+    "table": 56
+   },
+   "incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "motor": 77.88,
+    "health": 70.69,
+    "all": 74.6,
+    "table": 44
+   },
+   "health_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "group": 51.51,
+    "individual_floater": 78.49,
+    "individual_non_floater": 74.03,
+    "total": 55.16,
+    "table": 62
+   },
+   "personal_accident_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 22.98,
+    "table": 63
+   },
+   "overseas_travel_incurred_claim_ratio_pct": {
+    "fy": "2024-25",
+    "value": 38.42,
+    "table": 64
+   },
+   "network_providers": {
+    "fy": "2024-25",
+    "direct_rohini_registered": 42,
+    "tripartite_via_tpa_rohini_registered": 36623,
+    "note": "as filed by insurer; the two columns overlap, do not add",
+    "table": 80
+   }
+  },
+  {
+   "name": "Acko Life Insurance Limited",
+   "type": "life",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.96,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 213.0,
+    "resolved": 213.0,
+    "closing": 0.0,
+    "table": 37
+   }
+  },
+  {
+   "name": "Aditya Birla Sun Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 6361,
+    "paid": 6275,
+    "repudiated": 80.0,
+    "rejected": 0.0,
+    "pending": 6.0,
+    "settlement_ratio_pct": 98.65,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.88,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 1494.0,
+    "resolved": 1494.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.98,
+    "table": 18
+   }
+  },
+  {
+   "name": "Ageas Federal",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 1145,
+    "paid": 1128,
+    "repudiated": 14.0,
+    "rejected": 0.0,
+    "pending": 3.0,
+    "settlement_ratio_pct": 98.52,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.7,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 407.0,
+    "resolved": 407.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.91,
+    "table": 18
+   }
+  },
+  {
+   "name": "Aviva",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 754,
+    "paid": 747,
+    "repudiated": 7.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.07,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.93,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 684.0,
+    "resolved": 683.0,
+    "closing": 1.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 98.8,
+    "table": 18
+   }
+  },
+  {
+   "name": "Axis Max Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 20225,
+    "paid": 20165,
+    "repudiated": 60.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.7,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.01,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 5165.0,
+    "resolved": 5165.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 98.96,
+    "table": 18
+   }
+  },
+  {
+   "name": "Bajaj Allianz",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 14094,
+    "paid": 13994,
+    "repudiated": 96.0,
+    "rejected": 0.0,
+    "pending": 4.0,
+    "settlement_ratio_pct": 99.29,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.59,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 3827.0,
+    "resolved": 3827.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.89,
+    "table": 18
+   }
+  },
+  {
+   "name": "Bandhan",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 365,
+    "paid": 364,
+    "repudiated": 1.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.73,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.69,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 309.0,
+    "resolved": 309.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.73,
+    "table": 18
+   }
+  },
+  {
+   "name": "Bharti Axa",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 2085,
+    "paid": 2068,
+    "repudiated": 17.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.18,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.67,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 89.0,
+    "reported": 3892.0,
+    "resolved": 3812.0,
+    "closing": 80.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.95,
+    "table": 18
+   }
+  },
+  {
+   "name": "Canara HSBC",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 2787,
+    "paid": 2771,
+    "repudiated": 16.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.43,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.06,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 1.0,
+    "reported": 1186.0,
+    "resolved": 1180.0,
+    "closing": 6.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.13,
+    "table": 18
+   }
+  },
+  {
+   "name": "Credit Access Life Insurance Company Limited",
+   "type": "life",
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.59,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 12.0,
+    "resolved": 11.0,
+    "closing": 1.0,
+    "table": 37
+   }
+  },
+  {
+   "name": "Edelweiss Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 560,
+    "paid": 556,
+    "repudiated": 4.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.29,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.81,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 910.0,
+    "resolved": 910.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 100.0,
+    "table": 18
+   }
+  },
+  {
+   "name": "Exide Life Insurance Company Ltd.",
+   "type": "life",
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 6.0,
+    "resolved": 0.0,
+    "closing": 6.0,
+    "table": 37
+   }
+  },
+  {
+   "name": "Future Generali",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 938,
+    "paid": 920,
+    "repudiated": 14.0,
+    "rejected": 4.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 98.08,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.7,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 804.0,
+    "resolved": 804.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 98.26,
+    "table": 18
+   }
+  },
+  {
+   "name": "Godigit Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 3,
+    "paid": 0,
+    "repudiated": 2.0,
+    "rejected": 0.0,
+    "pending": 1.0,
+    "settlement_ratio_pct": 0.0,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 3.85,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 206.0,
+    "resolved": 206.0,
+    "closing": 0.0,
+    "table": 37
+   }
+  },
+  {
+   "name": "HDFC Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 19729,
+    "paid": 19666,
+    "repudiated": 58.0,
+    "rejected": 0.0,
+    "pending": 5.0,
+    "settlement_ratio_pct": 99.68,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.94,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 2.0,
+    "reported": 4744.0,
+    "resolved": 4744.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.99,
+    "table": 18
+   }
+  },
+  {
+   "name": "ICICI Prudential",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 12405,
+    "paid": 12319,
+    "repudiated": 82.0,
+    "rejected": 0.0,
+    "pending": 4.0,
+    "settlement_ratio_pct": 99.31,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.12,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 2.0,
+    "reported": 3557.0,
+    "resolved": 3555.0,
+    "closing": 2.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.81,
+    "table": 18
+   }
+  },
+  {
+   "name": "India First",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 3706,
+    "paid": 3640,
+    "repudiated": 61.0,
+    "rejected": 0.0,
+    "pending": 5.0,
+    "settlement_ratio_pct": 98.22,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.0,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 28.0,
+    "reported": 1803.0,
+    "resolved": 1791.0,
+    "closing": 12.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.04,
+    "table": 18
+   }
+  },
+  {
+   "name": "Kotak Mahindra",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 4678,
+    "paid": 4613,
+    "repudiated": 62.0,
+    "rejected": 0.0,
+    "pending": 3.0,
+    "settlement_ratio_pct": 98.61,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.45,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 42.0,
+    "reported": 1911.0,
+    "resolved": 1894.0,
+    "closing": 17.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.7,
+    "table": 18
+   }
+  },
+  {
+   "name": "LIC",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 869086,
+    "paid": 848145,
+    "repudiated": 9137.0,
+    "rejected": 6827.0,
+    "pending": 4790.0,
+    "settlement_ratio_pct": 97.59,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.11,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 74104.0,
+    "resolved": 74104.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.2,
+    "table": 18
+   }
+  },
+  {
+   "name": "PNB Met Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 5639,
+    "paid": 5615,
+    "repudiated": 24.0,
+    "rejected": 0.0,
+    "pending": 0.0,
+    "settlement_ratio_pct": 99.57,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.72,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 7.0,
+    "reported": 2296.0,
+    "resolved": 2288.0,
+    "closing": 8.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 100.0,
+    "table": 18
+   }
+  },
+  {
+   "name": "Pramerica Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 728,
+    "paid": 722,
+    "repudiated": 4.0,
+    "rejected": 1.0,
+    "pending": 1.0,
+    "settlement_ratio_pct": 99.18,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.33,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 588.0,
+    "resolved": 588.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.86,
+    "table": 18
+   }
+  },
+  {
+   "name": "Reliance Nippon",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 8376,
+    "paid": 8286,
+    "repudiated": 88.0,
+    "rejected": 0.0,
+    "pending": 1.0,
+    "settlement_ratio_pct": 98.93,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.35,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 5.0,
+    "reported": 1288.0,
+    "resolved": 1255.0,
+    "closing": 33.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.63,
+    "table": 18
+   }
+  },
+  {
+   "name": "SBI Life",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 44949,
+    "paid": 44205,
+    "repudiated": 524.0,
+    "rejected": 0.0,
+    "pending": 165.0,
+    "settlement_ratio_pct": 98.34,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.96,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 3041.0,
+    "resolved": 3041.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.89,
+    "table": 18
+   }
+  },
+  {
+   "name": "Sahara India Life Insurance Company Ltd.",
+   "type": "life",
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 217.0,
+    "reported": 346.0,
+    "resolved": 0.0,
+    "closing": 346.0,
+    "table": 37
+   }
+  },
+  {
+   "name": "Shriram",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 4852,
+    "paid": 4770,
+    "repudiated": 68.0,
+    "rejected": 7.0,
+    "pending": 7.0,
+    "settlement_ratio_pct": 98.31,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.79,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 54.0,
+    "reported": 2869.0,
+    "resolved": 2827.0,
+    "closing": 42.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 100.0,
+    "table": 18
+   }
+  },
+  {
+   "name": "Star Union",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 2413,
+    "paid": 2385,
+    "repudiated": 26.0,
+    "rejected": 0.0,
+    "pending": 2.0,
+    "settlement_ratio_pct": 98.84,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 2.3,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 1376.0,
+    "resolved": 1376.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 100.0,
+    "table": 18
+   }
+  },
+  {
+   "name": "Tata AIA",
+   "type": "life",
+   "individual_death_claims": {
+    "fy": "2024-25",
+    "claims": 8577,
+    "paid": 8526,
+    "repudiated": 49.0,
+    "rejected": 0.0,
+    "pending": 2.0,
+    "settlement_ratio_pct": 99.41,
+    "table": 15
+   },
+   "solvency_ratio": {
+    "as_at": "2025-03-31",
+    "value": 1.8,
+    "table": 23
+   },
+   "grievances": {
+    "fy": "2024-25",
+    "opening": 0.0,
+    "reported": 3391.0,
+    "resolved": 3391.0,
+    "closing": 0.0,
+    "table": 37
+   },
+   "claims_within_3_months": {
+    "fy": "2024-25",
+    "pct_of_settled": 99.96,
+    "table": 18
+   }
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Streaming, New Compares</title>
+<link rel="stylesheet" href="/shared/ui.css">
+<link rel="stylesheet" href="style.css">
+<header class="top"></header>
+<main>
+  <h1>What do you want to watch?</h1>
+  <p class="lede">Add films, series, serials and sports. We tell you what to buy.</p>
+  <form class="ask" id="ask">
+    <div class="wide combo">
+      <label for="title" id="title-label">Search films, series, serials or sports</label>
+      <input id="title" maxlength="100" autocomplete="off" placeholder="Try Dangal, Anupamaa or cricket" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-titles">
+      <ul id="q-titles" role="listbox" aria-label="Matches" hidden></ul>
+      <small id="hint" role="status"></small>
+    </div>
+    <div class="wide" id="listbar" hidden><h2 id="count"></h2><button type="button" class="quiet" id="clear">Clear all</button></div>
+    <ul class="cards wide" id="chips" aria-label="Your list"></ul>
+    <label>Screens at once<select name="screens"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Lowest picture quality<select name="res"><option value="0">Any</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="2160">4K</option></select></label>
+    <label>Ads<select name="ads"><option value="yes">Ads are fine</option><option value="no">No ads</option></select></label>
+    <label class="check"><input type="checkbox" name="tv" value="yes">Watch on a TV</label>
+    <details class="wide" id="more"><summary>More options</summary><div class="morefields">
+      <label>Your mobile network<select name="network"><option value="">Not saying</option><option value="jio">Jio</option><option value="airtel">Airtel</option><option value="vi">Vi</option></select></label>
+      <label>You already recharge at (₹)<input name="recharge" type="number" min="1" max="10000" inputmode="numeric" placeholder="Optional"></label>
+      <label>Every (days)<input name="every" type="number" min="1" max="400" inputmode="numeric" placeholder="28"></label>
+      <label>Longest you will pay ahead<select name="maxmonths"><option value="12">A year</option><option value="3">3 months</option><option value="1">1 month</option></select></label>
+      <label>Card you hold<select name="card" id="card"><option value="">None</option></select></label>
+    </div></details>
+    <details class="wide"><summary>Add whole services</summary><fieldset id="services"><legend>Services you want</legend></fieldset></details>
+  </form>
+  <div id="out" aria-live="polite"></div>
+  <section id="browse" aria-labelledby="browse-h">
+    <h2 id="browse-h">Or pick from these</h2>
+    <div class="filters">
+      <label>Language<select id="lang"><option value="">Any</option></select></label>
+      <label>Service<select id="by-service"><option value="">Any</option></select></label>
+    </div>
+    <ul class="cards" id="shelf"></ul>
+  </section>
+  <section aria-labelledby="plans-h">
+    <h2 id="plans-h">All plans for one service</h2>
+    <form class="ask" id="planform"><label>Service<select id="service"><option value="">Pick a service</option></select></label></form>
+    <div id="plans" aria-live="polite"></div>
+  </section>
+  <p><small>Audio and subtitle languages of each plan are not compared. Being listed does not prove a title is in the subscription: it may be rent only, or removed.</small></p>
+</main>
+<script type="module" src="app.js"></script>
+</html>

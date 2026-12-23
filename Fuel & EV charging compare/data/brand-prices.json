@@ -1,0 +1,21 @@
+{
+ "note": "What private brands charge, from named reports. None is live and none is the brand's own list. `prices` are reported figures; `changes` are reported rises, used to estimate from the state-run city price.",
+ "prices": [
+  { "brand": "Shell", "state": "Karnataka", "district": "Bangalore", "petrol": 127.87, "diesel": 131.54, "reported_on": "2026-12-23", "by": "Live Chennai", "note": "Asianet Newsable reported 136.50 petrol and 126 diesel on 18 May 2026.", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Karnataka", "district": "Mysore", "petrol": 127.48, "diesel": 131.18, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Tamil Nadu", "district": "Chennai", "petrol": 125.15, "diesel": 132.69, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Maharashtra", "district": "Pune", "petrol": 128.39, "diesel": 130.89, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Gujarat", "district": "Ahmadabad", "petrol": 119.21, "diesel": 133.11, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Gujarat", "district": "Rajkot", "petrol": 118.99, "diesel": 132.09, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Gujarat", "district": "Surat", "petrol": 118.59, "diesel": 133.0, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Shell", "state": "Gujarat", "district": "Vadodara", "petrol": 118.49, "diesel": 132.76, "reported_on": "2026-12-23", "by": "Live Chennai", "source_url": "https://www.livechennai.com/shell_petrol_price.asp", "checked_on": "2026-12-23" },
+  { "brand": "Nayara", "state": "Delhi", "petrol": 102.37, "diesel": 95.15, "reported_on": "2026-12-23", "by": "The Tribune", "note": "After the cut that reversed the rise of 3 October 2026.", "source_url": "https://www.tribuneindia.com/news/business/nayara-energy-cuts-petrol-by-rs-5-diesel-by-rs-3-per-litre-rates-remain-higher-than-at-psu-outlets", "checked_on": "2026-12-23" },
+  { "brand": "Jio-bp", "state": "Telangana", "petrol": 120.71, "diesel": 106.84, "reported_on": "2026-10-16", "by": "Telangana Today", "source_url": "https://telanganatoday.com/petrol-up-by-rs-5-diesel-by-rs-3-at-private-outlets-in-telangana", "checked_on": "2026-12-23" },
+  { "brand": "Jio-bp", "state": "Haryana", "petrol": 109.8, "diesel": 97.75, "reported_on": "2026-10-11", "by": "Jagran English", "source_url": "https://www.thedailyjagran.com/business/news/jiobp-hikes-petrol-by-rs-5-and-diesel-by-rs-3-why-private-players-hiked-fuel-prices-10332387", "checked_on": "2026-12-23" },
+  { "brand": "Jio-bp", "state": "Punjab", "petrol": 108.54, "diesel": 99.19, "reported_on": "2026-10-11", "by": "Jagran English", "source_url": "https://www.thedailyjagran.com/business/news/jiobp-hikes-petrol-by-rs-5-and-diesel-by-rs-3-why-private-players-hiked-fuel-prices-10332387", "checked_on": "2026-12-23" }
+ ],
+ "changes": [
+  { "brand": "Jio-bp", "petrol": 5, "diesel": 3, "sum": "plus the ₹{n} rise Jio-bp reported from 11 October 2026", "source_url": "https://www.thedailyjagran.com/business/news/jiobp-hikes-petrol-by-rs-5-and-diesel-by-rs-3-why-private-players-hiked-fuel-prices-10332387", "checked_on": "2026-12-23" },
+  { "brand": "Nayara", "petrol": 0, "diesel": 0, "sum": "since Nayara's rise of 3 October 2026 was reversed on 23 December 2026", "source_url": "https://www.tribuneindia.com/news/business/nayara-energy-cuts-petrol-by-rs-5-diesel-by-rs-3-per-litre-rates-remain-higher-than-at-psu-outlets", "checked_on": "2026-12-23" }
+ ]
+}

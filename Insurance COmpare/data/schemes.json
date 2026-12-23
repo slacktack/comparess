@@ -1,0 +1,49 @@
+{
+ "schemes": [
+  {
+   "name": "PMJJBY",
+   "kind": "term life",
+   "annual_premium": 436,
+   "cover": 200000,
+   "entry_age": [
+    18,
+    50
+   ],
+   "cover_till_age": 55,
+   "mid_year_first_enrolment_premium": {
+    "Jun-Aug": 436,
+    "Sep-Nov": 342,
+    "Dec-Feb": 228,
+    "Mar-May": 114
+   },
+   "channel": "auto-debit from bank / post office account",
+   "source_url": "https://financialservices.gov.in/pmjjby",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Age limits from secondary sources; premium, cover and pro-rata from the DFS page"
+  },
+  {
+   "name": "PMSBY",
+   "kind": "personal accident",
+   "annual_premium": 20,
+   "cover": {
+    "death_or_total_disability": 200000,
+    "partial_disability": 100000
+   },
+   "entry_age": [
+    18,
+    70
+   ],
+   "channel": "auto-debit from bank / post office account",
+   "source_url": "https://financialservices.gov.in/pmsby",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  }
+ ],
+ "not_verified": [
+  {
+   "name": "Ayushman Bharat PM-JAY",
+   "reason": "nha.gov.in page is a JavaScript shell; no figure read from an official page."
+  }
+ ]
+}

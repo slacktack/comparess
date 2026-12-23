@@ -1,0 +1,64 @@
+/* Phone first; wider screens get more columns. */
+h2 { margin-top: 2rem; }
+form.ask fieldset label { font-weight: 400; display: flex; align-items: center; gap: .35rem; }
+.logo { width: 24px; height: 24px; margin: 0; flex: none; }
+.initials { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; border-radius: 4px; background: var(--ink); color: #fff; font-size: .625rem; font-weight: 700; }
+form.ask label.check { display: flex; gap: .5rem; align-items: center; align-self: end; min-height: 2.75rem; }
+.combo { position: relative; }
+.combo input#title { font-size: 1.2rem; min-height: 3.25rem; border: 2px solid var(--ink); }
+.combo ul { inset: auto 0; max-height: 60vh; }
+.combo li.option-row { display: flex; gap: .75rem; align-items: center; }
+.combo li.option-row > span:last-child { min-width: 0; }
+.combo .art { width: 56px; flex: none; }
+#listbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+#listbar h2 { margin: 0; }
+.morefields, .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin-top: .75rem; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: .75rem; }
+.cards > li { background: var(--sheet); border: 1px solid var(--rule); display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.cards .body { padding: .5rem .6rem .75rem; display: flex; flex-direction: column; gap: .25rem; flex: 1; }
+.cards .body > button { width: 100%; margin-top: auto; }
+.cards summary { font-size: .875rem; }
+
+/* Every picture sits in a poster shape, so a list lines up whatever it came from. */
+.art { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: contain; background: var(--ink); }
+.tile { display: flex; flex-direction: column; justify-content: space-between; gap: .25rem; padding: .7rem .6rem; overflow: hidden; text-align: left;
+  color: #fff; background: hsl(var(--hue) 55% 27%); border-bottom: .5rem solid var(--marker); }
+.tile b { font-weight: 800; font-stretch: 75%; font-size: 1.6rem; line-height: .98; hyphens: auto; }
+.tile small { color: #fff; }
+.combo .tile, .buy .tile { padding: .2rem; border-bottom-width: .25rem; }
+.combo .tile b, .buy .tile b { font-size: .65rem; overflow-wrap: anywhere; }
+.combo .tile small, .buy .tile small { display: none; }
+.play { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: var(--ink); }
+.play span { position: absolute; inset: auto 0 0; padding: .3rem; background: rgb(26 37 128 / .85); font-size: .875rem; }
+iframe.art { border: 0; }
+
+.logos { display: flex; flex-wrap: wrap; gap: .25rem .6rem; font-size: .875rem; }
+.logos span { display: inline-flex; align-items: center; gap: .25rem; }
+
+/* The buy list: one card a line, one total. */
+.answer { margin-top: 1.5rem; }
+.buy { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .75rem; background: var(--sheet); border: 2px solid var(--ink); border-bottom: 0; padding: .9rem; }
+.buy.maybe { border-left: .6rem solid var(--marker); }
+.buy .pics { display: flex; flex-direction: column; gap: .4rem; }
+.buy p { margin: 0 0 .5rem; }
+.buy p .logo, .alt .logo { margin-right: .4rem; }
+.go { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1rem; border: 2px solid var(--ink); border-radius: 3px; font-weight: 650; text-decoration: none; background: var(--ink); color: #fff; }
+.total { border: 2px solid var(--ink); background: var(--carbon); padding: .9rem; font-size: 1.15rem; }
+.total b { font-size: 1.6rem; font-stretch: 85%; }
+.total p { margin: 0; }
+.alt { background: var(--sheet); border: 1px solid var(--rule); padding: .75rem .9rem; margin-top: .5rem; }
+.alt h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+.alt p { margin: .25rem 0 0; }
+#all > summary { margin: 1.5rem 0 .5rem; min-height: 2.75rem; }
+
+table.matrix th[scope=row] { min-width: 8rem; max-width: 11rem; position: sticky; left: 0; background: var(--sheet); }
+table.matrix td, table.matrix thead th { text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#cols label { display: flex; gap: .4rem; font-weight: 400; }
+#cols { border: 0; padding: 0; margin: 0 0 .5rem; }
+
+@media (min-width: 45rem) {
+  .cards { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); }
+  .buy { grid-template-columns: 6rem minmax(0, 1fr); }
+}

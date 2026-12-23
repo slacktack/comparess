@@ -1,0 +1,255 @@
+{
+ "checked_on": "2026-12-23",
+ "sports": [
+  {
+   "sport": "cricket",
+   "competition": "IPL",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": "2027",
+   "note": null,
+   "source_url": "https://en.wikipedia.org/wiki/Indian_Premier_League_on_television",
+   "source_type": "encyclopedia_fallback",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "cricket",
+   "competition": "ICC events",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": "2027",
+   "note": null,
+   "source_url": "https://www.business-standard.com/companies/news/jiostar-to-continue-as-icc-s-media-rights-partner-till-2027-in-india-125121201226_1.html",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "cricket",
+   "competition": "India tours of England",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": "2026",
+   "note": null,
+   "source_url": "https://www.business-standard.com/companies/news/jiostar-sony-to-broadcast-india-england-cricket-tours-2025-2026-125052601239_1.html",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "cricket",
+   "competition": "The Hundred 2026",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": "2026",
+   "note": null,
+   "source_url": "https://bestmediainfo.com/mediainfo/mediainfo-digital/jiostar-acquires-india-media-rights-for-the-hundred-2026-from-sony-pictures-networks-india-12185145",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "cricket",
+   "competition": "Lanka Premier League 2026",
+   "platforms": [
+    "FanCode"
+   ],
+   "valid_until": "2026",
+   "note": null,
+   "source_url": "https://www.medianews4u.com/fancode-bags-exclusive-digital-streaming-rights-for-lanka-premier-league-2026-in-india/",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "football",
+   "competition": "Premier League 2026/27",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": "2026-27",
+   "note": null,
+   "source_url": "https://www.medianews4u.com/jiostar-bets-big-on-premier-league-launches-humara-long-distance-love-campaign-featuring-tiger-shroff-riyan-parag-and-sanju-samson/",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "football",
+   "competition": "UEFA Champions League",
+   "platforms": [
+    "SonyLIV"
+   ],
+   "valid_until": "2026-27",
+   "note": "UEFA lists broadcaster Sony; SonyLIV is Sony streaming",
+   "source_url": "https://www.uefa.com/uefachampionsleague/news/0253-0d82037aaedd-f371c464f919-1000--where-to-watch-the-champions-league-tv-broadcast-partners-li/",
+   "source_type": "league",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "football",
+   "competition": "Bundesliga",
+   "platforms": [
+    "ZEE5"
+   ],
+   "valid_until": "2030-31",
+   "note": "five seasons from 2026-27",
+   "source_url": "https://variety.com/2026/tv/news/bundesliga-soccer-india-rights-zee-entertainment-five-year-deal-1236799968/",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "football",
+   "competition": "ISL 2026-27",
+   "platforms": [
+    "YouTube (free)"
+   ],
+   "valid_until": "2026-27",
+   "note": null,
+   "source_url": "https://www.business-standard.com/sports/football-news/youtube-to-live-stream-isl-2026-27-season-for-free-sony-secures-tv-rights-126100800349_1.html",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "football",
+   "competition": "La Liga",
+   "platforms": [
+    "FanCode"
+   ],
+   "valid_until": "2029-30",
+   "note": "five years from 2025/26",
+   "source_url": "https://www.medianews4u.com/fancode-teams-up-with-laliga-for-exclusive-football-broadcasts-across-india/",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "motorsport",
+   "competition": "Formula 1",
+   "platforms": [
+    "FanCode"
+   ],
+   "valid_until": "2028",
+   "note": null,
+   "source_url": "https://www.medianews4u.com/fancode-extends-exclusive-formula-1-broadcast-rights-in-india-through-2028/",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "tennis",
+   "competition": "ATP Tour",
+   "platforms": [
+    "FanCode"
+   ],
+   "valid_until": "2028",
+   "note": null,
+   "source_url": "https://www.afaqs.com/news/mktg/fancode-signs-multi-year-broadcast-deal-with-atp-media-10972472",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "tennis",
+   "competition": "Australian Open",
+   "platforms": [
+    "SonyLIV"
+   ],
+   "valid_until": null,
+   "note": "renewed for three seasons",
+   "source_url": "https://www.afaqs.com/news/media/sony-pictures-networks-india-renews-australian-open-broadcast-rights-10918391",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "tennis",
+   "competition": "US Open",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": "2029",
+   "note": "five years from 2025",
+   "source_url": "https://bestmediainfo.com/mediainfo/television/jiostar-secures-exclusive-us-open-rights-for-five-years-9631480",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "tennis",
+   "competition": "Wimbledon",
+   "platforms": [
+    "JioHotstar"
+   ],
+   "valid_until": null,
+   "note": "listed in JioStar portfolio; no term given",
+   "source_url": "https://bestmediainfo.com/mediainfo/television/jiostar-secures-exclusive-us-open-rights-for-five-years-9631480",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "mma",
+   "competition": "UFC",
+   "platforms": [
+    "SonyLIV"
+   ],
+   "valid_until": "2028",
+   "note": null,
+   "source_url": "https://www.ufc.com/news/ufc-and-sony-pictures-networks-india-extend-exclusive-broadcast-partnership-india-subcontinent",
+   "source_type": "official",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "kabaddi",
+   "competition": "Pro Kabaddi League",
+   "platforms": [],
+   "valid_until": null,
+   "note": "The JioStar deal ended with season 12, and we found no announced streaming partner for season 13",
+   "source_url": "https://khelnow.com/kabaddi/pkl-13-not-in-2026-likely-june-july-2027",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "badminton",
+   "competition": "BWF World Tour",
+   "platforms": [],
+   "valid_until": null,
+   "note": "Rights are split event by event and we could not confirm a streaming service",
+   "source_url": "https://www.medianews4u.com/eurosport-india-and-badminton-association-of-india-sign-three-year-broadcast-deal-for-yonex-sunrise-india-open/",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "sport": "hockey",
+   "competition": "Hockey India League",
+   "platforms": [],
+   "valid_until": null,
+   "note": "We found no announced broadcaster for the next season",
+   "source_url": "https://khelnow.com/hockey/mens-hockey-india-league-telecast-202512",
+   "source_type": "trade_press",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  }
+ ],
+ "unverified": [
+  "MotoGP (FanCode, Feb 2025 three-year deal; page timed out)",
+  "Serie A",
+  "French Open",
+  "WTA",
+  "BCCI home internationals",
+  "SA20, Big Bash, New Zealand, Australia, South Africa tours",
+  "NBA"
+ ]
+}

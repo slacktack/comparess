@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Credits, New Compares</title>
+<link rel="stylesheet" href="/shared/ui.css">
+<header class="top"></header>
+<main>
+  <h1>Where the data and logos come from</h1>
+  <h2>Shared data</h2>
+  <ul>
+    <li>Maps and stations: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, drawn with OpenFreeMap and OpenMapTiles.</li>
+    <li>Pincodes and area names: <a href="https://www.geonames.org">GeoNames</a>, CC BY 4.0, shortened to one line a pincode.</li>
+    <li>Address search: Nominatim and Photon, both using OpenStreetMap, and India Post.</li>
+  </ul>
+  <p>Each price on a page links to its own source.</p>
+  <h2>Logos</h2>
+  <p class="lede">Logos are trademarks of their owners and are here only to identify them. We are not connected with any of these companies. The files come from Wikimedia Commons, and some are resized.</p>
+  <div class="scroll"><table class="grid"><thead><tr><th scope="col">Brand</th><th scope="col">Credit</th><th scope="col">Licence</th></tr></thead><tbody id="logos"></tbody></table></div>
+</main>
+<script type="module">
+  import { $, esc, link, logo } from '/shared/ui.js';
+  const list = Object.entries(await (await fetch('/shared/logos/index.json')).json());
+  const first = list.filter(([, l], i) => list.findIndex(([, x]) => x.file === l.file) === i);
+  $('#logos').innerHTML = first.map(([name, l]) => `<tr><th scope="row">${logo(name)}${esc(name)}</th><td>${link(l.source_url, l.credit)}</td><td>${esc(l.licence)}</td></tr>`).join('');
+</script>
+</html>

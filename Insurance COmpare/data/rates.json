@@ -1,0 +1,2153 @@
+{
+ "commercial_vehicle": {
+  "title": "Third-party premium, one year",
+  "insurer": "Every insurer (set by the government)",
+  "source": {
+   "title": "MoRTH notification G.S.R. 394(E), Motor Vehicles (Third Party Insurance Base Premium and Liability) Rules, 2022",
+   "source_url": "https://www.rahejaqbe.com/uploads/images/motor-insurance/GSR_394(E)_Third_Party_Premium_and_liability.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  "gst_goods_pct": 5,
+  "gst_pct": 18,
+  "gst_source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2163555",
+  "goods": [
+   [
+    "upto7500",
+    "Up to 7,500 kg",
+    16049,
+    13642
+   ],
+   [
+    "upto12000",
+    "7,501 to 12,000 kg",
+    27186,
+    23108
+   ],
+   [
+    "upto20000",
+    "12,001 to 20,000 kg",
+    35313,
+    30016
+   ],
+   [
+    "upto40000",
+    "20,001 to 40,000 kg",
+    43950,
+    37357
+   ],
+   [
+    "over40000",
+    "Above 40,000 kg",
+    44242,
+    37606
+   ]
+  ],
+  "taxi": {
+   "fuel": [
+    [
+     "cc1000",
+     "Up to 1,000 cc",
+     6040,
+     1162
+    ],
+    [
+     "cc1500",
+     "1,001 to 1,500 cc",
+     7940,
+     978
+    ],
+    [
+     "ccbig",
+     "Above 1,500 cc",
+     10523,
+     1117
+    ]
+   ],
+   "electric": [
+    [
+     "kw30",
+     "Up to 30 kW",
+     5134,
+     988
+    ],
+    [
+     "kw65",
+     "Above 30 and up to 65 kW",
+     6749,
+     831
+    ],
+    [
+     "kwbig",
+     "Above 65 kW",
+     8945,
+     949
+    ]
+   ]
+  },
+  "goods3w": {
+   "public": [
+    4492,
+    3139
+   ],
+   "private": [
+    3922,
+    3211
+   ]
+  },
+  "auto": {
+   "fuel": [
+    2539,
+    1214
+   ],
+   "electric": [
+    1648,
+    789
+   ]
+  },
+  "maxi": {
+   "fuel": [
+    6763,
+    1349
+   ],
+   "electric": [
+    5749,
+    1147
+   ]
+  },
+  "bus3w": {
+   "fuel": [
+    15502,
+    948
+   ],
+   "electric": [
+    13177,
+    806
+   ]
+  },
+  "bus": {
+   "school": {
+    "fuel": [
+     12192,
+     745
+    ],
+    "electric": [
+     10363,
+     633
+    ]
+   },
+   "other": {
+    "fuel": [
+     14343,
+     877
+    ],
+    "electric": [
+     12192,
+     745
+    ]
+   }
+  },
+  "tractor": 7267,
+  "fields": [
+   {
+    "name": "vehicle",
+    "label": "Vehicle",
+    "type": "select",
+    "options": [
+     {
+      "value": "goods",
+      "label": "Goods vehicle (four or more wheels)"
+     },
+     {
+      "value": "goods3w",
+      "label": "Goods three-wheeler"
+     },
+     {
+      "value": "taxi",
+      "label": "Taxi or cab, up to 6 passengers"
+     },
+     {
+      "value": "auto",
+      "label": "Passenger three-wheeler, up to 6"
+     },
+     {
+      "value": "maxi",
+      "label": "Passenger three-wheeler, 7 to 17"
+     },
+     {
+      "value": "bus3w",
+      "label": "Passenger three-wheeler, over 17"
+     },
+     {
+      "value": "bus",
+      "label": "Bus or other vehicle with over 6 seats"
+     },
+     {
+      "value": "tractor",
+      "label": "Tractor over 6 HP"
+     }
+    ]
+   },
+   {
+    "name": "power",
+    "label": "Power",
+    "type": "select",
+    "options": [
+     {
+      "value": "fuel",
+      "label": "Petrol, diesel or CNG"
+     },
+     {
+      "value": "electric",
+      "label": "Electric"
+     }
+    ],
+    "showIf": {
+     "vehicle": [
+      "goods",
+      "goods3w",
+      "taxi",
+      "auto",
+      "maxi",
+      "bus3w",
+      "bus"
+     ]
+    }
+   },
+   {
+    "name": "weight",
+    "label": "Gross vehicle weight",
+    "type": "select",
+    "options": [
+     {
+      "value": "upto7500",
+      "label": "Up to 7,500 kg"
+     },
+     {
+      "value": "upto12000",
+      "label": "7,501 to 12,000 kg"
+     },
+     {
+      "value": "upto20000",
+      "label": "12,001 to 20,000 kg"
+     },
+     {
+      "value": "upto40000",
+      "label": "20,001 to 40,000 kg"
+     },
+     {
+      "value": "over40000",
+      "label": "Above 40,000 kg"
+     }
+    ],
+    "showIf": {
+     "vehicle": [
+      "goods"
+     ]
+    }
+   },
+   {
+    "name": "carrier",
+    "label": "Permit",
+    "type": "select",
+    "options": [
+     {
+      "value": "public",
+      "label": "Public carrier (carries for others)"
+     },
+     {
+      "value": "private",
+      "label": "Private carrier (own goods)"
+     }
+    ],
+    "showIf": {
+     "vehicle": [
+      "goods3w"
+     ]
+    }
+   },
+   {
+    "name": "cc",
+    "label": "Engine size",
+    "type": "select",
+    "options": [
+     {
+      "value": "cc1000",
+      "label": "Up to 1,000 cc"
+     },
+     {
+      "value": "cc1500",
+      "label": "1,001 to 1,500 cc"
+     },
+     {
+      "value": "ccbig",
+      "label": "Above 1,500 cc"
+     }
+    ],
+    "showIf": {
+     "vehicle": [
+      "taxi"
+     ],
+     "power": [
+      "fuel"
+     ]
+    }
+   },
+   {
+    "name": "kw",
+    "label": "Motor power",
+    "type": "select",
+    "options": [
+     {
+      "value": "kw30",
+      "label": "Up to 30 kW"
+     },
+     {
+      "value": "kw65",
+      "label": "Above 30 and up to 65 kW"
+     },
+     {
+      "value": "kwbig",
+      "label": "Above 65 kW"
+     }
+    ],
+    "showIf": {
+     "vehicle": [
+      "taxi"
+     ],
+     "power": [
+      "electric"
+     ]
+    }
+   },
+   {
+    "name": "use",
+    "label": "Bus belongs to",
+    "type": "select",
+    "options": [
+     {
+      "value": "other",
+      "label": "Anyone else"
+     },
+     {
+      "value": "school",
+      "label": "A school or college, for its own students and staff"
+     }
+    ],
+    "showIf": {
+     "vehicle": [
+      "bus"
+     ]
+    }
+   },
+   {
+    "name": "passengers",
+    "label": "Licensed passengers (not the driver)",
+    "type": "number",
+    "min": 1,
+    "max": 100,
+    "showIf": {
+     "vehicle": [
+      "taxi",
+      "auto",
+      "maxi",
+      "bus3w",
+      "bus"
+     ]
+    }
+   }
+  ],
+  "notes": [
+   "Third-party only. Damage to your own vehicle is priced by each insurer and is not published, so its value and age are not asked.",
+   "A tractor above 6 HP is read as \"other miscellaneous and special types of vehicles\" in Table III. The notification does not name it, so confirm the class with the insurer.",
+   "Trailers are charged separately (910 rupees for a tractor trailer up to 6 HP, 2,485 for others) and are not added here.",
+   "A hike has been proposed but no new notification was found. These are the rates in force since 1 June 2022."
+  ]
+ },
+ "critical_illness": {
+  "title": "New India Criti Protect, lump sum on diagnosis",
+  "insurer": "The New India Assurance Co. Ltd.",
+  "source": {
+   "title": "New India Criti Protect premium chart, rate per 1,000, UIN NIAHLIP24029V022324",
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/health/new-india-criti-protect-policy/premium%20chart%20New_India_Criti_Protect_Policy_NC.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "estimated"
+  },
+  "per1000": {
+   "9": {
+    "18-25": [
+     0.79,
+     1.82,
+     2.85
+    ],
+    "26-30": [
+     1.37,
+     2.99,
+     4.67
+    ],
+    "31-35": [
+     1.96,
+     4.11,
+     6.22
+    ],
+    "36-40": [
+     2.56,
+     5.57,
+     8.63
+    ],
+    "41-45": [
+     4.13,
+     9.44,
+     15.24
+    ],
+    "46-50": [
+     7.95,
+     17.23,
+     27.06
+    ],
+    "51-55": [
+     12.81,
+     27.71,
+     41.86
+    ],
+    "56-60": [
+     21.62,
+     46.68,
+     70.32
+    ],
+    "61-65": [
+     32.04,
+     69.19,
+     104.25
+    ],
+    "66-70": [
+     51.59,
+     110.04,
+     163.66
+    ],
+    "71-75": [
+     102.77,
+     216.88,
+     319.14
+    ],
+    "76-80": [
+     186.52,
+     390.27,
+     569.42
+    ],
+    "81+": [
+     327.99
+    ]
+   },
+   "18": {
+    "18-25": [
+     0.95,
+     2.16,
+     3.33
+    ],
+    "26-30": [
+     1.48,
+     3.19,
+     5.01
+    ],
+    "31-35": [
+     2.13,
+     4.47,
+     6.79
+    ],
+    "36-40": [
+     2.86,
+     6.22,
+     9.69
+    ],
+    "41-45": [
+     4.81,
+     10.9,
+     17.62
+    ],
+    "46-50": [
+     9.21,
+     20.04,
+     31.44
+    ],
+    "51-55": [
+     15.23,
+     32.95,
+     49.82
+    ],
+    "56-60": [
+     25.82,
+     55.69,
+     83.98
+    ],
+    "61-65": [
+     38.38,
+     82.9,
+     124.99
+    ],
+    "66-70": [
+     65.48,
+     139.55,
+     207.46
+    ],
+    "71-75": [
+     130.43,
+     275.06,
+     404.59
+    ],
+    "76-80": [
+     236.72,
+     494.95,
+     721.91
+    ],
+    "81+": [
+     416.23
+    ]
+   },
+   "25": {
+    "18-25": [
+     1.05,
+     2.25,
+     3.51
+    ],
+    "26-30": [
+     1.55,
+     3.3,
+     5.21
+    ],
+    "31-35": [
+     2.2,
+     4.63,
+     7.08
+    ],
+    "36-40": [
+     3.05,
+     6.52,
+     10.16
+    ],
+    "41-45": [
+     5.01,
+     11.39,
+     18.4
+    ],
+    "46-50": [
+     9.57,
+     20.81,
+     32.63
+    ],
+    "51-55": [
+     15.77,
+     34.13,
+     51.6
+    ],
+    "56-60": [
+     26.7,
+     57.59,
+     86.74
+    ],
+    "61-65": [
+     39.64,
+     85.64,
+     129.1
+    ],
+    "66-70": [
+     67.62,
+     144.18,
+     214.38
+    ],
+    "71-75": [
+     135.23,
+     285.35,
+     419.91
+    ],
+    "76-80": [
+     246.79,
+     516.47,
+     753.69
+    ],
+    "81+": [
+     438.13
+    ]
+   },
+   "41": {
+    "18-25": [
+     1.23,
+     2.67,
+     4.13
+    ],
+    "26-30": [
+     1.75,
+     3.86,
+     6.04
+    ],
+    "31-35": [
+     2.5,
+     5.33,
+     8.29
+    ],
+    "36-40": [
+     3.64,
+     7.78,
+     12.05
+    ],
+    "41-45": [
+     5.93,
+     13.33,
+     21.51
+    ],
+    "46-50": [
+     11.08,
+     23.95,
+     37.6
+    ],
+    "51-55": [
+     18.0,
+     38.85,
+     58.63
+    ],
+    "56-60": [
+     29.93,
+     64.43,
+     96.92
+    ],
+    "61-65": [
+     43.91,
+     94.67,
+     142.63
+    ],
+    "66-70": [
+     74.27,
+     158.18,
+     235.1
+    ],
+    "71-75": [
+     148.52,
+     313.06,
+     460.49
+    ],
+    "76-80": [
+     271.06,
+     566.63,
+     826.52
+    ],
+    "81+": [
+     465.23
+    ]
+   }
+  },
+  "fields": [
+   {
+    "name": "age",
+    "label": "Age in years",
+    "type": "number",
+    "min": 18,
+    "max": 120
+   },
+   {
+    "name": "plan",
+    "label": "Illnesses covered",
+    "type": "select",
+    "options": [
+     {
+      "value": "9",
+      "label": "9 illnesses"
+     },
+     {
+      "value": "18",
+      "label": "18 illnesses"
+     },
+     {
+      "value": "25",
+      "label": "25 illnesses"
+     },
+     {
+      "value": "41",
+      "label": "41 illnesses"
+     }
+    ]
+   },
+   {
+    "name": "cover",
+    "label": "Cover amount",
+    "type": "select",
+    "options": [
+     {
+      "value": "500000",
+      "label": "Rs 5 lakh"
+     },
+     {
+      "value": "1000000",
+      "label": "Rs 10 lakh"
+     },
+     {
+      "value": "1500000",
+      "label": "Rs 15 lakh"
+     },
+     {
+      "value": "2000000",
+      "label": "Rs 20 lakh"
+     },
+     {
+      "value": "2500000",
+      "label": "Rs 25 lakh"
+     },
+     {
+      "value": "3000000",
+      "label": "Rs 30 lakh"
+     },
+     {
+      "value": "3500000",
+      "label": "Rs 35 lakh"
+     },
+     {
+      "value": "4000000",
+      "label": "Rs 40 lakh"
+     },
+     {
+      "value": "4500000",
+      "label": "Rs 45 lakh"
+     },
+     {
+      "value": "5000000",
+      "label": "Rs 50 lakh"
+     }
+    ]
+   },
+   {
+    "name": "years",
+    "label": "Policy length",
+    "type": "select",
+    "options": [
+     {
+      "value": "1",
+      "label": "1 year"
+     },
+     {
+      "value": "2",
+      "label": "2 years"
+     },
+     {
+      "value": "3",
+      "label": "3 years"
+     }
+    ]
+   },
+   {
+    "name": "renewing",
+    "label": "Renewing this policy without a break",
+    "type": "checkbox"
+   }
+  ],
+  "notes": [
+   "New policies are sold from age 18 to 65. Above that the chart is for renewals only, and from 81 only for one year.",
+   "90-day waiting period on a new policy. Medical questionnaire for all; tests depend on age and cover, and the premium can be loaded up to 100% on medical grounds."
+  ]
+ },
+ "disease_specific_health": {
+  "title": "New India Cancer Guard, one year",
+  "insurer": "The New India Assurance Co. Ltd.",
+  "source": {
+   "title": "New India Cancer Guard premium chart, UIN NIAHLIP25037V022425",
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/health/cancer-guard-policy/Premium%20Chart%20New%20India%20Cancer%20Guard.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  "covers": [
+   500000,
+   1000000,
+   1500000,
+   2500000,
+   5000000
+  ],
+  "rates": {
+   "male:no": {
+    "<10": [
+     639,
+     703,
+     882,
+     1189,
+     1815
+    ],
+    "11-17": [
+     563,
+     619,
+     777,
+     1047,
+     1599
+    ],
+    "18-25": [
+     902,
+     992,
+     1245,
+     1678,
+     2562
+    ],
+    "26-30": [
+     929,
+     1022,
+     1282,
+     1728,
+     2638
+    ],
+    "31-35": [
+     941,
+     1035,
+     1299,
+     1750,
+     2672
+    ],
+    "36-40": [
+     961,
+     1057,
+     1326,
+     1787,
+     2729
+    ],
+    "41-45": [
+     1196,
+     1316,
+     1650,
+     2225,
+     3397
+    ],
+    "46-50": [
+     1799,
+     2968,
+     3706,
+     5019,
+     7682
+    ],
+    "51-55": [
+     2760,
+     4554,
+     5686,
+     7700,
+     11785
+    ],
+    "56-60": [
+     4279,
+     7060,
+     8815,
+     11938,
+     18271
+    ],
+    "61-65": [
+     6248,
+     10309,
+     12871,
+     17432,
+     26679
+    ],
+    "66-70": [
+     8867,
+     14631,
+     18266,
+     24739,
+     37862
+    ],
+    "71-75": [
+     12481,
+     20594,
+     25711,
+     34822,
+     53294
+    ],
+    "76-80": [
+     15757,
+     25999,
+     32459,
+     43962,
+     67282
+    ],
+    "81-85": [
+     19224,
+     31720,
+     39601,
+     53635,
+     82086
+    ],
+    "86-90": [
+     21859,
+     36067,
+     45030,
+     60987,
+     93338
+    ],
+    "91-95": [
+     27434,
+     45266,
+     56514,
+     76541,
+     117143
+    ],
+    ">95": [
+     35309,
+     58260,
+     72737,
+     98512,
+     150769
+    ]
+   },
+   "male:yes": {
+    "<10": [
+     735,
+     809,
+     1014,
+     1367,
+     2087
+    ],
+    "11-17": [
+     648,
+     713,
+     894,
+     1205,
+     1840
+    ],
+    "18-25": [
+     1037,
+     1141,
+     1431,
+     1929,
+     2945
+    ],
+    "26-30": [
+     1068,
+     1175,
+     1474,
+     1986,
+     3033
+    ],
+    "31-35": [
+     1082,
+     1190,
+     1493,
+     2013,
+     3073
+    ],
+    "36-40": [
+     1105,
+     1216,
+     1525,
+     2055,
+     3138
+    ],
+    "41-45": [
+     1375,
+     1513,
+     1898,
+     2558,
+     3905
+    ],
+    "46-50": [
+     2069,
+     3414,
+     4262,
+     5773,
+     8835
+    ],
+    "51-55": [
+     3174,
+     5237,
+     6538,
+     8855,
+     13553
+    ],
+    "56-60": [
+     4921,
+     8120,
+     10137,
+     13730,
+     21013
+    ],
+    "61-65": [
+     7185,
+     11855,
+     14801,
+     20046,
+     30680
+    ],
+    "66-70": [
+     10197,
+     16825,
+     21006,
+     28450,
+     43541
+    ],
+    "71-75": [
+     14353,
+     23682,
+     29567,
+     40045,
+     61287
+    ],
+    "76-80": [
+     18121,
+     29900,
+     37329,
+     50558,
+     77377
+    ],
+    "81-85": [
+     22108,
+     36478,
+     45542,
+     61681,
+     94401
+    ],
+    "86-90": [
+     25138,
+     41478,
+     51784,
+     70135,
+     107339
+    ],
+    "91-95": [
+     31549,
+     52056,
+     64991,
+     88022,
+     134714
+    ],
+    ">95": [
+     40606,
+     67000,
+     83648,
+     113291,
+     173388
+    ]
+   },
+   "female:no": {
+    "<10": [
+     591,
+     650,
+     816,
+     1099,
+     1678
+    ],
+    "11-17": [
+     555,
+     611,
+     766,
+     1032,
+     1576
+    ],
+    "18-25": [
+     958,
+     1054,
+     1322,
+     1782,
+     2721
+    ],
+    "26-30": [
+     1101,
+     1211,
+     1519,
+     2048,
+     3127
+    ],
+    "31-35": [
+     1282,
+     1410,
+     1769,
+     2385,
+     3641
+    ],
+    "36-40": [
+     1602,
+     1762,
+     2211,
+     2980,
+     4550
+    ],
+    "41-45": [
+     2197,
+     2417,
+     3032,
+     4086,
+     6239
+    ],
+    "46-50": [
+     3012,
+     4970,
+     6205,
+     8403,
+     12861
+    ],
+    "51-55": [
+     4108,
+     6778,
+     8462,
+     11461,
+     17541
+    ],
+    "56-60": [
+     5545,
+     9149,
+     11423,
+     15471,
+     23677
+    ],
+    "61-65": [
+     7091,
+     11700,
+     14607,
+     19784,
+     30279
+    ],
+    "66-70": [
+     8859,
+     14617,
+     18250,
+     24717,
+     37828
+    ],
+    "71-75": [
+     11042,
+     18219,
+     22747,
+     30807,
+     47149
+    ],
+    "76-80": [
+     12904,
+     21292,
+     26582,
+     36002,
+     55100
+    ],
+    "81-85": [
+     14747,
+     24333,
+     30379,
+     41144,
+     62970
+    ],
+    "86-90": [
+     15913,
+     26256,
+     32781,
+     44397,
+     67949
+    ],
+    "91-95": [
+     18885,
+     31160,
+     38903,
+     52689,
+     80639
+    ],
+    ">95": [
+     23322,
+     38481,
+     48043,
+     65068,
+     99585
+    ]
+   },
+   "female:yes": {
+    "<10": [
+     679,
+     747,
+     937,
+     1263,
+     1928
+    ],
+    "11-17": [
+     638,
+     702,
+     880,
+     1187,
+     1812
+    ],
+    "18-25": [
+     1102,
+     1212,
+     1521,
+     2050,
+     3130
+    ],
+    "26-30": [
+     1266,
+     1393,
+     1747,
+     2355,
+     3595
+    ],
+    "31-35": [
+     1474,
+     1621,
+     2034,
+     2742,
+     4186
+    ],
+    "36-40": [
+     1842,
+     2026,
+     2542,
+     3426,
+     5231
+    ],
+    "41-45": [
+     2526,
+     2779,
+     3486,
+     4698,
+     7174
+    ],
+    "46-50": [
+     3463,
+     5714,
+     7134,
+     9662,
+     14787
+    ],
+    "51-55": [
+     4724,
+     7795,
+     9731,
+     13180,
+     20171
+    ],
+    "56-60": [
+     6377,
+     10522,
+     13137,
+     17792,
+     27230
+    ],
+    "61-65": [
+     8155,
+     13456,
+     16799,
+     22752,
+     34822
+    ],
+    "66-70": [
+     10188,
+     16810,
+     20987,
+     28425,
+     43503
+    ],
+    "71-75": [
+     12698,
+     20952,
+     26158,
+     35427,
+     54220
+    ],
+    "76-80": [
+     14840,
+     24486,
+     30570,
+     41404,
+     63367
+    ],
+    "81-85": [
+     16959,
+     27982,
+     34936,
+     47316,
+     72415
+    ],
+    "86-90": [
+     18300,
+     30195,
+     37698,
+     51057,
+     78141
+    ],
+    "91-95": [
+     21717,
+     35833,
+     44737,
+     60590,
+     92732
+    ],
+    ">95": [
+     26820,
+     44253,
+     55249,
+     74828,
+     114521
+    ]
+   }
+  },
+  "fields": [
+   {
+    "name": "age",
+    "label": "Age in years",
+    "type": "number",
+    "min": 0,
+    "max": 120
+   },
+   {
+    "name": "sex",
+    "label": "Sex",
+    "type": "select",
+    "options": [
+     {
+      "value": "male",
+      "label": "Male"
+     },
+     {
+      "value": "female",
+      "label": "Female"
+     },
+     {
+      "value": "third",
+      "label": "Third gender (charged the male rate)"
+     }
+    ]
+   },
+   {
+    "name": "tobacco",
+    "label": "Do you use tobacco in any form? The rate depends on it",
+    "type": "select",
+    "options": [
+     {
+      "value": "no",
+      "label": "No"
+     },
+     {
+      "value": "yes",
+      "label": "Yes"
+     }
+    ]
+   },
+   {
+    "name": "cover",
+    "label": "Cover amount",
+    "type": "select",
+    "options": [
+     {
+      "value": "500000",
+      "label": "Rs 5 lakh"
+     },
+     {
+      "value": "1000000",
+      "label": "Rs 10 lakh"
+     },
+     {
+      "value": "1500000",
+      "label": "Rs 15 lakh"
+     },
+     {
+      "value": "2500000",
+      "label": "Rs 25 lakh"
+     },
+     {
+      "value": "5000000",
+      "label": "Rs 50 lakh"
+     }
+    ]
+   },
+   {
+    "name": "renewing",
+    "label": "Renewing this policy without a break",
+    "type": "checkbox"
+   }
+  ],
+  "notes": [
+   "Cancer only. No priced chart was found here for cardiac, diabetes or vector-borne disease covers.",
+   "Cancer that showed signs or was treated in the 48 months before the first policy is not covered.",
+   "For a new policy the largest cover falls with age: up to 50 any amount, 51 to 55 up to Rs 15 lakh, 56 to 60 up to Rs 10 lakh, 61 to 65 Rs 5 lakh."
+  ]
+ },
+ "senior_citizen_health": {
+  "title": "New India Sixty Plus, one year",
+  "insurer": "The New India Assurance Co. Ltd.",
+  "source": {
+   "title": "New India Sixty Plus Mediclaim premium table, UIN NIAHLIP25049V032425",
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/health/new-india-sixty-plus-mediclaim-policy/New%20India%20Sixty%20plus%20Premium%20chart.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  "covers": [
+   200000,
+   300000,
+   500000
+  ],
+  "rates": {
+   "10:fresh": {
+    "primary": [
+     15640,
+     20534,
+     26390
+    ],
+    "spouse": [
+     14300,
+     18744,
+     24060
+    ]
+   },
+   "10:renew": {
+    "primary": [
+     14540,
+     19434,
+     25290
+    ],
+    "spouse": [
+     13200,
+     17644,
+     22960
+    ]
+   },
+   "20:fresh": {
+    "primary": [
+     14438,
+     18918,
+     24278
+    ],
+    "spouse": [
+     13176,
+     17233,
+     22086
+    ]
+   },
+   "20:renew": {
+    "primary": [
+     13338,
+     17818,
+     23178
+    ],
+    "spouse": [
+     12076,
+     16133,
+     20986
+    ]
+   }
+  },
+  "single_woman_discount_pct": 5,
+  "fields": [
+   {
+    "name": "cover",
+    "label": "Cover amount",
+    "type": "select",
+    "options": [
+     {
+      "value": "200000",
+      "label": "Rs 2 lakh"
+     },
+     {
+      "value": "300000",
+      "label": "Rs 3 lakh"
+     },
+     {
+      "value": "500000",
+      "label": "Rs 5 lakh"
+     }
+    ]
+   },
+   {
+    "name": "who",
+    "label": "Who is covered (aged 60 or above)",
+    "type": "select",
+    "options": [
+     {
+      "value": "man",
+      "label": "One man"
+     },
+     {
+      "value": "woman",
+      "label": "One woman"
+     },
+     {
+      "value": "couple",
+      "label": "A member and spouse"
+     }
+    ]
+   },
+   {
+    "name": "copay",
+    "label": "Share of each claim you pay yourself",
+    "type": "select",
+    "options": [
+     {
+      "value": "10",
+      "label": "10%"
+     },
+     {
+      "value": "20",
+      "label": "20%, for a lower premium"
+     }
+    ]
+   },
+   {
+    "name": "policy",
+    "label": "New or renewal",
+    "type": "select",
+    "options": [
+     {
+      "value": "fresh",
+      "label": "New policy"
+     },
+     {
+      "value": "renew",
+      "label": "Renewal"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "The premium is the same at every age from 60, and does not change with city, so neither is asked.",
+   "Individual health insurance has no GST since 22 September 2025."
+  ]
+ },
+ "personal_cyber": {
+  "title": "New India MyCyber, one year",
+  "insurer": "The New India Assurance Co. Ltd.",
+  "source": {
+   "title": "New India MyCyber prospectus, pages 1 and 2, UIN IRDAN190RP0111V01202223",
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/liability/mycber-insurance/MyCyber%20Insurance%20Prospectus.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "estimated"
+  },
+  "options": [
+   [
+    15000,
+    375,
+    500
+   ],
+   [
+    25000,
+    500,
+    500
+   ],
+   [
+    50000,
+    750,
+    1000
+   ],
+   [
+    100000,
+    1000,
+    1000
+   ]
+  ],
+  "gst_pct": 18,
+  "fields": [
+   {
+    "name": "cover",
+    "label": "Cover amount",
+    "type": "select",
+    "options": [
+     {
+      "value": "15000",
+      "label": "Rs 15,000"
+     },
+     {
+      "value": "25000",
+      "label": "Rs 25,000"
+     },
+     {
+      "value": "50000",
+      "label": "Rs 50,000"
+     },
+     {
+      "value": "100000",
+      "label": "Rs 1 lakh"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "Covers unauthorised transactions and online purchases that never arrive, for one person. Report to your bank within 48 hours.",
+   "The prospectus says \"plus GST\" without a rate. We add 18%.",
+   "Bajaj General and others sell cyber cover too but no full price chart was read for them."
+  ]
+ },
+ "endowment_money_back": {
+  "title": "LIC New Jeevan Anand, sample yearly premiums for Rs 2 lakh",
+  "insurer": "Life Insurance Corporation of India",
+  "source": {
+   "title": "LIC New Jeevan Anand sales brochure, section 6, page 9, UIN 512N279V03",
+   "source_url": "https://licindia.in/documents/20121/1319704/LICs-New+Jeevan+Anand+sales+brochure+Eng_11072025.pdf/c557d941-c747-e31d-71e8-54ee25313fb1?t=1752225367341",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  "sum": 200000,
+  "terms": [
+   15,
+   25,
+   35
+  ],
+  "rates": {
+   "20": [
+    16229,
+    9339,
+    6517
+   ],
+   "30": [
+    16885,
+    9810,
+    6968
+   ],
+   "40": [
+    18012,
+    10711,
+    7918
+   ],
+   "50": [
+    19914,
+    12397,
+    null
+   ]
+  },
+  "fields": [
+   {
+    "name": "age",
+    "label": "Age at entry",
+    "type": "select",
+    "options": [
+     {
+      "value": "20",
+      "label": "20"
+     },
+     {
+      "value": "30",
+      "label": "30"
+     },
+     {
+      "value": "40",
+      "label": "40"
+     },
+     {
+      "value": "50",
+      "label": "50"
+     }
+    ]
+   },
+   {
+    "name": "term",
+    "label": "Policy term",
+    "type": "select",
+    "options": [
+     {
+      "value": "15",
+      "label": "15 years"
+     },
+     {
+      "value": "25",
+      "label": "25 years"
+     },
+     {
+      "value": "35",
+      "label": "35 years"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "These are the only ages and terms the brochure prints, for standard lives, before rebates. Other cover amounts are not worked out because large sums get a rebate.",
+   "This is an endowment with whole-life cover. No money-back price table was read.",
+   "Bonuses are not guaranteed, so no maturity amount is shown."
+  ]
+ },
+ "whole_life": {
+  "title": "LIC Jeevan Umang, sample yearly premiums for Rs 2 lakh",
+  "insurer": "Life Insurance Corporation of India",
+  "source": {
+   "title": "LIC Jeevan Umang sales brochure, section 6, page 5, UIN 512N312V03",
+   "source_url": "https://licindia.in/documents/20121/1248984/LIC_Jeevan+Umang_Sales+Brochure_4+inch+x+9+inch_Eng+(4).pdf/49408411-b3fa-8a15-19be-e17069f4558c?t=1728398820534",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  "sum": 200000,
+  "ppts": [
+   15,
+   20,
+   25,
+   30
+  ],
+  "rates": {
+   "20": [
+    16542,
+    11407,
+    8536,
+    6840
+   ],
+   "30": [
+    16542,
+    11407,
+    8595,
+    7027
+   ],
+   "40": [
+    16542,
+    11476,
+    9036,
+    7664
+   ],
+   "50": [
+    16542,
+    12368,
+    null,
+    null
+   ]
+  },
+  "fields": [
+   {
+    "name": "age",
+    "label": "Age at entry",
+    "type": "select",
+    "options": [
+     {
+      "value": "20",
+      "label": "20"
+     },
+     {
+      "value": "30",
+      "label": "30"
+     },
+     {
+      "value": "40",
+      "label": "40"
+     },
+     {
+      "value": "50",
+      "label": "50"
+     }
+    ]
+   },
+   {
+    "name": "paying",
+    "label": "Years you pay for",
+    "type": "select",
+    "options": [
+     {
+      "value": "15",
+      "label": "15 years"
+     },
+     {
+      "value": "20",
+      "label": "20 years"
+     },
+     {
+      "value": "25",
+      "label": "25 years"
+     },
+     {
+      "value": "30",
+      "label": "30 years"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "A whole-life plan that pays 8% of the cover each year after the paying years. Sex and tobacco use do not change the printed figures, so they are not asked."
+  ]
+ },
+ "child_education_plan": {
+  "title": "LIC Jeevan Tarun, sample yearly premiums for Rs 2 lakh",
+  "insurer": "Life Insurance Corporation of India",
+  "source": {
+   "title": "LIC Jeevan Tarun sales brochure, section 6, page 10, UIN 512N299V03",
+   "source_url": "https://licindia.in/documents/20121/1319704/LIC's+Jeevan+Tarun+Eng+Brochure_201025.pdf/a822f990-6428-2dbc-6dbf-8a08fd8a0f5e?t=1760943373447",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  "sum": 200000,
+  "rates": {
+   "0": [
+    9114,
+    9310,
+    9516,
+    9722
+   ],
+   "4": [
+    11505,
+    11809,
+    12113,
+    12407
+   ],
+   "8": [
+    15464,
+    15925,
+    16386,
+    16846
+   ],
+   "12": [
+    22854,
+    23628,
+    24392,
+    25166
+   ]
+  },
+  "fields": [
+   {
+    "name": "child_age",
+    "label": "Child's age",
+    "type": "select",
+    "options": [
+     {
+      "value": "0",
+      "label": "0"
+     },
+     {
+      "value": "4",
+      "label": "4"
+     },
+     {
+      "value": "8",
+      "label": "8"
+     },
+     {
+      "value": "12",
+      "label": "12"
+     }
+    ]
+   },
+   {
+    "name": "option",
+    "label": "Payout option",
+    "type": "select",
+    "options": [
+     {
+      "value": "1",
+      "label": "Option 1"
+     },
+     {
+      "value": "2",
+      "label": "Option 2"
+     },
+     {
+      "value": "3",
+      "label": "Option 3"
+     },
+     {
+      "value": "4",
+      "label": "Option 4"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "The brochure sets how much of the cover each option pays between the ages of 20 and 24, and the rest at 25. Read it before choosing.",
+   "A premium waiver if the parent dies is a separate rider with its own price, not included."
+  ]
+ },
+ "annuity_pension": {
+  "title": "LIC yearly pension for a Rs 10 lakh purchase price",
+  "insurer": "Life Insurance Corporation of India",
+  "akshay": {
+   "source": {
+    "title": "LIC Jeevan Akshay-VII sales brochure, section 8, page 9, UIN 512N337V07",
+    "source_url": "https://licindia.in/documents/20121/1319704/LIC_Jeevan+Akshay+VII_Sales+Brochure_4+inch+x+9+inch_Eng+_20082025.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published"
+   },
+   "age": 60,
+   "rows": [
+    [
+     "Pension for life",
+     86100
+    ],
+    [
+     "For life, at least 5 years",
+     85500
+    ],
+    [
+     "For life, at least 10 years",
+     84000
+    ],
+    [
+     "For life, at least 15 years",
+     81800
+    ],
+    [
+     "For life, at least 20 years",
+     79200
+    ],
+    [
+     "For life, price returned on death",
+     64000
+    ],
+    [
+     "For life, rising 3% of the first amount each year",
+     68700
+    ],
+    [
+     "Joint life, spouse then gets 50%",
+     79600
+    ],
+    [
+     "Joint life, spouse then gets 100%",
+     74000
+    ],
+    [
+     "Joint life 100%, price returned after both",
+     63300
+    ]
+   ]
+  },
+  "shanti": {
+   "source": {
+    "title": "LIC New Jeevan Shanti sales brochure, section 8, page 7, UIN 512N338V08",
+    "source_url": "https://licindia.in/documents/20121/102400/Lic+NEW+Jeevan+Shanti++2025+_Eng_Singal+page+21.08.2025.pdf/fc28fe4a-0416-e098-38fd-f17603b84ab9?t=1755870219109",
+    "checked_on": "2026-12-23",
+    "basis": "published"
+   },
+   "age": 45,
+   "rows": [
+    [
+     "Deferred 5 years, single life",
+     86100
+    ],
+    [
+     "Deferred 5 years, joint life (second life aged 35)",
+     82800
+    ]
+   ]
+  },
+  "fields": [
+   {
+    "name": "plan",
+    "label": "Pension starts",
+    "type": "select",
+    "options": [
+     {
+      "value": "akshay",
+      "label": "At once (age 60 example)"
+     },
+     {
+      "value": "shanti",
+      "label": "After 5 years (age 45 example)"
+     }
+    ]
+   }
+  ],
+  "notes": [
+   "These are the brochure examples only. Rates depend on your age and the price paid and are revised often, so other ages and amounts are not worked out.",
+   "What you receive, before income tax. Not what you pay."
+  ]
+ },
+ "livestock_cattle": {
+  "title": "Cattle, sheep and goat insurance",
+  "insurer": "The New India Assurance Co. Ltd., or the insurer chosen by your state",
+  "nia_source": {
+   "title": "New India Cattle Insurance prospectus, page 2, UIN IRDAN190RP0152V01100001",
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/rural/cattle/Cattle%20Insurance%20Prospectus.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "estimated"
+  },
+  "sheep_source": {
+   "title": "New India Sheep and Goat Insurance prospectus, page 1, UIN IRDAN10RP0154V01100001",
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/rural/sheep_goat/Sheep%20and%20Goat%20Insurance%20Prospectus.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "estimated"
+  },
+  "nlm_source": {
+   "title": "DAHD National Livestock Mission operational guidelines (January 2025), livestock insurance, page 45",
+   "source_url": "https://www.dahd.gov.in/static/uploads/2026/04/646d8392917491a43e1ce4686613d661.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "estimated"
+  },
+  "nia": {
+   "cattle": 4.0,
+   "exotic": 6.0,
+   "sheep": 4.0,
+   "sheep_cross": 5.0,
+   "sheep_exotic": 6.0
+  },
+  "ptd_pct": 1.0,
+  "min": 100,
+  "nlm": {
+   "normal": [
+    4.5,
+    8,
+    11
+   ],
+   "hill": [
+    5.5,
+    9,
+    11.5
+   ]
+  },
+  "farmer_pct": 15,
+  "fields": [
+   {
+    "name": "how",
+    "label": "Which insurance",
+    "type": "select",
+    "options": [
+     {
+      "value": "nlm",
+      "label": "Government-subsidised (National Livestock Mission)"
+     },
+     {
+      "value": "nia",
+      "label": "Bought directly, at New India's rate"
+     }
+    ]
+   },
+   {
+    "name": "animal",
+    "label": "Animal",
+    "type": "select",
+    "options": [
+     {
+      "value": "cattle",
+      "label": "Indigenous or cross-bred cattle or buffalo"
+     },
+     {
+      "value": "exotic",
+      "label": "Exotic cattle"
+     },
+     {
+      "value": "sheep",
+      "label": "Indigenous sheep or goat"
+     },
+     {
+      "value": "sheep_cross",
+      "label": "Cross-bred sheep or goat"
+     },
+     {
+      "value": "sheep_exotic",
+      "label": "Exotic sheep or goat"
+     }
+    ],
+    "showIf": {
+     "how": [
+      "nia"
+     ]
+    }
+   },
+   {
+    "name": "ptd",
+    "label": "Also cover permanent total disability",
+    "type": "select",
+    "options": [
+     {
+      "value": "no",
+      "label": "No"
+     },
+     {
+      "value": "yes",
+      "label": "Yes, 1% more"
+     }
+    ],
+    "showIf": {
+     "how": [
+      "nia"
+     ],
+     "animal": [
+      "cattle",
+      "exotic"
+     ]
+    }
+   },
+   {
+    "name": "area",
+    "label": "Area",
+    "type": "select",
+    "options": [
+     {
+      "value": "normal",
+      "label": "Plains and other normal areas"
+     },
+     {
+      "value": "hill",
+      "label": "North-east or Himalayan state"
+     }
+    ],
+    "showIf": {
+     "how": [
+      "nlm"
+     ]
+    }
+   },
+   {
+    "name": "years",
+    "label": "Policy length",
+    "type": "select",
+    "options": [
+     {
+      "value": "1",
+      "label": "1 year"
+     },
+     {
+      "value": "2",
+      "label": "2 years"
+     },
+     {
+      "value": "3",
+      "label": "3 years"
+     }
+    ],
+    "showIf": {
+     "how": [
+      "nlm"
+     ]
+    }
+   },
+   {
+    "name": "value",
+    "label": "Market value of the animals (Rs)",
+    "type": "number",
+    "min": 1000,
+    "max": 100000000
+   }
+  ],
+  "notes": [
+   "Poultry is priced by quote only.",
+   "Ear tag or other identification and a veterinary certificate are needed."
+  ]
+ },
+ "crop_agriculture": {
+  "title": "PMFBY: the most a farmer pays",
+  "insurer": "The insurer notified for your district",
+  "source": {
+   "title": "PMFBY revamped operational guidelines, section 13, table 1, page 30",
+   "source_url": "https://pmfby.gov.in/pdf/Revamped%20OGs_Final.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "estimated"
+  },
+  "caps": {
+   "kharif": 2.0,
+   "rabi": 1.5,
+   "commercial": 5.0
+  },
+  "fields": [
+   {
+    "name": "season",
+    "label": "Crop",
+    "type": "select",
+    "options": [
+     {
+      "value": "kharif",
+      "label": "Kharif food grain or oilseed"
+     },
+     {
+      "value": "rabi",
+      "label": "Rabi food grain or oilseed"
+     },
+     {
+      "value": "commercial",
+      "label": "Annual commercial or horticultural"
+     }
+    ]
+   },
+   {
+    "name": "si_per_ha",
+    "label": "Sum insured per hectare (Rs), as notified for your district and crop",
+    "type": "number",
+    "min": 1000,
+    "max": 10000000
+   },
+   {
+    "name": "hectares",
+    "label": "Insured area in hectares",
+    "type": "number",
+    "min": 0.01,
+    "max": 10000,
+    "step": "any"
+   }
+  ],
+  "notes": [
+   "You pay this share or the actuarial rate, whichever is less. The government pays the rest. Some states pay the farmer share too.",
+   "Your district, crop and the last date to enrol are on pmfby.gov.in. Sum insured per hectare is set there, not by you.",
+   "Weather-based (WBCIS) rates were not checked separately."
+  ]
+ }
+}

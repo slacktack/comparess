@@ -1,0 +1,187 @@
+{
+ "source_url": "https://www.rahejaqbe.com/uploads/images/motor-insurance/GSR_394(E)_Third_Party_Premium_and_liability.pdf",
+ "checked_on": "2026-12-23",
+ "basis": "published",
+ "notification": "G.S.R. 394(E), 25 May 2022, in force 1 June 2022 (gazette copy hosted by Raheja QBE; morth.gov.in URL returned an HTML page to curl)",
+ "official_url": "https://morth.gov.in/sites/default/files/notifications_document/8-GSR%20394(E)%20dated%2025th%20May%202022%20Motor%20Vehicles%20(Third%20Party%20Insurance%20Base%20Premium%20and%20Liability),%20Rules%202022.pdf",
+ "amendments": "G.S.R. 32(E) of 5 Jan 2024 amends category C1b (three-wheeler passenger) only, per secondary reporting. No private car / two-wheeler revision found up to 2026-12-23.",
+ "amounts": "INR per policy term, before GST. unit cc for petrol/diesel/CNG, kW for electric.",
+ "private_car": {
+  "unit": "cc",
+  "one_year": [
+   {
+    "over": 0,
+    "upto": 1000,
+    "premium": 2094
+   },
+   {
+    "over": 1000,
+    "upto": 1500,
+    "premium": 3416
+   },
+   {
+    "over": 1500,
+    "upto": null,
+    "premium": 7897
+   }
+  ],
+  "new_vehicle_3_year_single": [
+   {
+    "over": 0,
+    "upto": 1000,
+    "premium": 6521
+   },
+   {
+    "over": 1000,
+    "upto": 1500,
+    "premium": 10640
+   },
+   {
+    "over": 1500,
+    "upto": null,
+    "premium": 24596
+   }
+  ]
+ },
+ "two_wheeler": {
+  "unit": "cc",
+  "one_year": [
+   {
+    "over": 0,
+    "upto": 75,
+    "premium": 538
+   },
+   {
+    "over": 75,
+    "upto": 150,
+    "premium": 714
+   },
+   {
+    "over": 150,
+    "upto": 350,
+    "premium": 1366
+   },
+   {
+    "over": 350,
+    "upto": null,
+    "premium": 2804
+   }
+  ],
+  "new_vehicle_5_year_single": [
+   {
+    "over": 0,
+    "upto": 75,
+    "premium": 2901
+   },
+   {
+    "over": 75,
+    "upto": 150,
+    "premium": 3851
+   },
+   {
+    "over": 150,
+    "upto": 350,
+    "premium": 7365
+   },
+   {
+    "over": 350,
+    "upto": null,
+    "premium": 15117
+   }
+  ]
+ },
+ "electric_private_car": {
+  "unit": "kW",
+  "one_year": [
+   {
+    "over": 0,
+    "upto": 30,
+    "premium": 1780
+   },
+   {
+    "over": 30,
+    "upto": 65,
+    "premium": 2904
+   },
+   {
+    "over": 65,
+    "upto": null,
+    "premium": 6712
+   }
+  ],
+  "new_vehicle_3_year_single": [
+   {
+    "over": 0,
+    "upto": 30,
+    "premium": 5543
+   },
+   {
+    "over": 30,
+    "upto": 65,
+    "premium": 9044
+   },
+   {
+    "over": 65,
+    "upto": null,
+    "premium": 20907
+   }
+  ]
+ },
+ "electric_two_wheeler": {
+  "unit": "kW",
+  "one_year": [
+   {
+    "over": 0,
+    "upto": 3,
+    "premium": 457
+   },
+   {
+    "over": 3,
+    "upto": 7,
+    "premium": 607
+   },
+   {
+    "over": 7,
+    "upto": 16,
+    "premium": 1161
+   },
+   {
+    "over": 16,
+    "upto": null,
+    "premium": 2383
+   }
+  ],
+  "new_vehicle_5_year_single": [
+   {
+    "over": 0,
+    "upto": 3,
+    "premium": 2466
+   },
+   {
+    "over": 3,
+    "upto": 7,
+    "premium": 3273
+   },
+   {
+    "over": 7,
+    "upto": 16,
+    "premium": 6260
+   },
+   {
+    "over": 16,
+    "upto": null,
+    "premium": 12849
+   }
+  ]
+ },
+ "hybrid_discount_pct": 7.5,
+ "vintage_private_car_discount_pct": 50,
+ "rounding": "nearest rupee",
+ "gst": {
+  "rate_pct": 18,
+  "applies_to": "private car and two-wheeler TP, OD and PA inside a motor policy",
+  "source_url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2163555",
+  "note": "56th GST Council changed only goods-carriage TP (12% to 5%); private motor is not listed, so 18% stays."
+ },
+ "formula": "payable = round(base * (1 - hybrid discount)) * 1.18, plus compulsory PA if the owner has no other cover"
+}

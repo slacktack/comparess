@@ -1,0 +1,2 @@
+{"success":false,"message":"Direct API access is strictly prohibited."}
+HTTP 403

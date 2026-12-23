@@ -1,0 +1,24 @@
+{
+ "checked_on": "2026-12-23",
+ "note": "Homepages only. checked false means their site refused our plain request (403/406), so we have not seen the page.",
+ "bima_sugam": { "url": "https://www.bimasugam.co.in/", "note": "Motor beta since 15 December 2026 per press reports. Our tools got a 404, so open it in a browser." },
+ "insurers": {
+  "Acko General": ["https://www.acko.com/", true], "Aditya Birla Health": ["https://www.adityabirlacapital.com/healthinsurance", true],
+  "Bajaj": ["https://www.bajajgeneralinsurance.com/", true], "Care Health": ["https://www.careinsurance.com/", false],
+  "Cholamandalam": ["https://www.cholainsurance.com/", false], "Future Generali": ["https://www.generalicentralinsurance.com/", false],
+  "Galaxy": ["https://www.galaxyhealth.com/", true], "Go Digit General": ["https://www.godigit.com/", true],
+  "HDFC ERGO General": ["https://www.hdfcergo.com/", false], "ICICI Lombard": ["https://www.icicilombard.com/", false],
+  "IFFCO": ["https://www.iffcotokio.co.in/", true], "Kshema": ["https://kshema.co/en", true],
+  "Liberty": ["https://www.libertyinsurance.in/", true], "Magma": ["https://www.magmainsurance.com/", true],
+  "ManipalCigna": ["https://www.manipalcigna.com/", true], "Narayana": ["https://www.narayanahealth.insurance/", true],
+  "National Insurance": ["https://nationalinsurance.nic.co.in/", true], "Navi": ["https://navi.com/insurance/", true],
+  "Niva Bupa": ["https://www.nivabupa.com/", false], "Raheja": ["https://www.rahejaqbe.com/", true],
+  "Reliance General": ["https://www.indusindinsurance.com/", true], "Royal Sundaram": ["https://www.royalsundaram.in/", false],
+  "SBI General": ["https://www.sbigeneral.in/", true], "Shriram General": ["https://www.shriramgi.com/", true],
+  "Star Health": ["https://www.starhealth.in/", true], "Tata AIG": ["https://www.tataaig.com/", true],
+  "The New India": ["https://www.newindia.co.in/", true], "The Oriental": ["https://orientalinsurance.org.in/", true],
+  "United India": ["https://uiic.co.in/web/", true], "Universal Sompo": ["https://www.universalsompo.com/", true],
+  "Zuno": ["https://www.hizuno.com/", true], "Zurich Kotak": ["https://www.zurichkotak.com/", false],
+  "Pramerica": ["https://pramericalife.in/", true]
+ }
+}

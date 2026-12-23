@@ -1,0 +1,57 @@
+{
+ "checked_on": "2026-12-23",
+ "offers": [
+  {
+   "id": "axis-myzone-sonyliv",
+   "issuer": "Axis Bank",
+   "method": "My Zone credit card",
+   "services": [
+    "SonyLIV"
+   ],
+   "benefit": "complimentary SonyLIV Premium annual (stated value ₹1499)",
+   "source_url": "https://www.axisbank.com/retail/cards/credit-card/my-zone-credit-card",
+   "source_type": "provider",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "conditions": "first purchase within 30 days of card issuance; card fee applies (not captured)",
+   "valid_until": null,
+   "percent": null,
+   "cap_inr": null
+  },
+  {
+   "id": "axis-sonyliv-ins25",
+   "issuer": "Axis Bank",
+   "method": "Axis credit/debit card",
+   "services": [
+    "SonyLIV"
+   ],
+   "benefit": "20% off with code INS25",
+   "source_url": "https://www.axisbank.com/grab-deals/online-offers/offer-detail/sony-liv",
+   "source_type": "provider",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "conditions": "minimum spend, cap and eligible plans not captured",
+   "valid_until": "2026-12-31",
+   "percent": 20,
+   "cap_inr": null
+  },
+  {
+   "id": "sbi-cashback-online",
+   "issuer": "SBI Card",
+   "method": "CASHBACK SBI Card",
+   "services": [
+    "any online subscription (inferred)"
+   ],
+   "benefit": "5% cashback on online spends, max ₹2000 per statement cycle",
+   "source_url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+   "source_type": "provider",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "conditions": "effective 2026-04-01; OTT is not in the named exclusions but the full MCC list was not read; merchant billed via wallet or utility MCC would not qualify",
+   "valid_until": null,
+   "percent": 5,
+   "cap_inr": 2000
+  }
+ ],
+ "not_captured": "HDFC, ICICI, UPI app offers: no current official OTT offer found. HDFC SmartBuy aha offer expired 2026-03-31."
+}

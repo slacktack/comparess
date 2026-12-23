@@ -1,0 +1,51 @@
+{
+ "source_url": "https://query.wikidata.org/sparql",
+ "checked_on": "2026-12-23",
+ "results": [
+  {
+   "f": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q140781948"
+   },
+   "imdb": {
+    "type": "literal",
+    "value": "tt43629877"
+   },
+   "fLabel": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "Aajo Ardhangini"
+   }
+  },
+  {
+   "f": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q140836374"
+   },
+   "imdb": {
+    "type": "literal",
+    "value": "tt37501035"
+   },
+   "fLabel": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "DC"
+   }
+  },
+  {
+   "f": {
+    "type": "uri",
+    "value": "http://www.wikidata.org/entity/Q140836952"
+   },
+   "imdb": {
+    "type": "literal",
+    "value": "tt43339041"
+   },
+   "fLabel": {
+    "xml:lang": "en",
+    "type": "literal",
+    "value": "Nevermind"
+   }
+  }
+ ]
+}

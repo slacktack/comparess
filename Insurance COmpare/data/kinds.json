@@ -1,0 +1,447 @@
+[
+ {
+  "id": "endowment_money_back",
+  "label": "Endowment & Money-Back Plans",
+  "category": "Life & Savings",
+  "irdai_sector": "Life",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "gender",
+   "sum_assured",
+   "policy_term",
+   "premium_paying_term",
+   "payout_frequency"
+  ]
+ },
+ {
+  "id": "ulip",
+  "label": "Unit Linked Insurance Plans (ULIP)",
+  "category": "Life & Savings",
+  "irdai_sector": "Life",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "annual_investment",
+   "policy_term",
+   "fund_allocation_type",
+   "life_cover_multiple"
+  ]
+ },
+ {
+  "id": "whole_life",
+  "label": "Whole Life Insurance",
+  "category": "Life & Savings",
+  "irdai_sector": "Life",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "gender",
+   "tobacco_use",
+   "sum_assured",
+   "premium_paying_term"
+  ]
+ },
+ {
+  "id": "annuity_pension",
+  "label": "Annuity & Pension Plans",
+  "category": "Life & Savings",
+  "irdai_sector": "Life",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "current_age",
+   "retirement_age",
+   "purchase_price_or_contribution",
+   "annuity_type",
+   "payout_frequency"
+  ]
+ },
+ {
+  "id": "child_education_plan",
+  "label": "Child Education & Milestone Plans",
+  "category": "Life & Savings",
+  "irdai_sector": "Life",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "parent_age",
+   "child_age",
+   "target_payout_age",
+   "sum_assured",
+   "waiver_of_premium"
+  ]
+ },
+ {
+  "id": "critical_illness",
+  "label": "Critical Illness Insurance",
+  "category": "Specialized Health",
+  "irdai_sector": "Health / General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "gender",
+   "sum_insured",
+   "number_of_illnesses_covered",
+   "tobacco_use"
+  ]
+ },
+ {
+  "id": "hospital_daily_cash",
+  "label": "Hospital Daily Cash",
+  "category": "Specialized Health",
+  "irdai_sector": "Health / General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "daily_cash_allowance",
+   "max_days_per_year",
+   "icu_multiplier"
+  ]
+ },
+ {
+  "id": "disease_specific_health",
+  "label": "Disease-Specific Health (Cardiac, Diabetes, Cancer, Vector)",
+  "category": "Specialized Health",
+  "irdai_sector": "Health / General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "condition_type",
+   "existing_diagnosis_status",
+   "sum_insured"
+  ]
+ },
+ {
+  "id": "maternity_newborn",
+  "label": "Maternity & Newborn Cover",
+  "category": "Specialized Health",
+  "irdai_sector": "Health / General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "spouse_ages",
+   "city_tier",
+   "sum_insured",
+   "waiting_period_preference"
+  ]
+ },
+ {
+  "id": "senior_citizen_health",
+  "label": "Senior Citizen Health Insurance",
+  "category": "Specialized Health",
+  "irdai_sector": "Health / General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age_60_plus",
+   "city_tier",
+   "sum_insured",
+   "pre_existing_diseases",
+   "co_pay_percentage"
+  ]
+ },
+ {
+  "id": "opd_dental_vision",
+  "label": "OPD, Dental & Vision Care",
+  "category": "Specialized Health",
+  "irdai_sector": "Health / General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "family_size",
+   "annual_opd_limit",
+   "city_tier"
+  ]
+ },
+ {
+  "id": "income_protection_disability",
+  "label": "Income Protection / Disability Insurance",
+  "category": "Specialized Health",
+  "irdai_sector": "General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "age",
+   "occupation_risk_class",
+   "monthly_income",
+   "sum_insured",
+   "disability_type"
+  ]
+ },
+ {
+  "id": "home_structure_contents",
+  "label": "Home Insurance (Structure & Contents)",
+  "category": "Personal Property & Assets",
+  "irdai_sector": "General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "property_type",
+   "ownership_status",
+   "carpet_area_sqft",
+   "reconstruction_cost",
+   "contents_value",
+   "city_zone"
+  ]
+ },
+ {
+  "id": "gadget_mobile",
+  "label": "Gadget, Mobile & Laptop Insurance",
+  "category": "Personal Property & Assets",
+  "irdai_sector": "General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "device_type",
+   "invoice_value",
+   "purchase_date",
+   "cover_type_accidental_theft"
+  ]
+ },
+ {
+  "id": "jewellery_valuables",
+  "label": "Jewellery & Valuables All-Risk",
+  "category": "Personal Property & Assets",
+  "irdai_sector": "General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "declared_valuation",
+   "storage_type_locker_or_home",
+   "worldwide_transit_cover"
+  ]
+ },
+ {
+  "id": "pet_insurance",
+  "label": "Pet Insurance (Dogs & Cats)",
+  "category": "Personal Property & Assets",
+  "irdai_sector": "General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "species",
+   "breed_size",
+   "pet_age",
+   "microchip_or_rfid_status",
+   "sum_insured"
+  ]
+ },
+ {
+  "id": "personal_cyber",
+  "label": "Personal Cyber & Digital Fraud Insurance",
+  "category": "Personal Property & Assets",
+  "irdai_sector": "General",
+  "target_audience": "Individual",
+  "typical_inputs": [
+   "sum_insured",
+   "individual_or_family_cover",
+   "number_of_devices"
+  ]
+ },
+ {
+  "id": "commercial_vehicle",
+  "label": "Commercial Vehicle (Goods, Taxi, Bus, Tractor)",
+  "category": "Commercial Motor",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "vehicle_category",
+   "gvw_or_seating_capacity",
+   "fuel_type",
+   "vehicle_age",
+   "idv",
+   "permit_type"
+  ]
+ },
+ {
+  "id": "commercial_fire_property",
+  "label": "Commercial Property & Fire (SFSP / Bharat Sookshma & Laghu Udyam)",
+  "category": "Commercial Property",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "occupancy_type",
+   "building_value",
+   "plant_machinery_value",
+   "stock_value",
+   "pincode_risk_zone"
+  ]
+ },
+ {
+  "id": "burglary_money_insurance",
+  "label": "Burglary & Money-in-Transit Insurance",
+  "category": "Commercial Property",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "business_type",
+   "stock_sum_insured",
+   "single_carrying_limit",
+   "annual_cash_turnover",
+   "security_measures"
+  ]
+ },
+ {
+  "id": "marine_cargo_hull",
+  "label": "Marine Cargo & Transit Insurance",
+  "category": "Marine & Logistics",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "commodity_type",
+   "transit_mode_road_rail_sea_air",
+   "domestic_or_import_export",
+   "annual_turnover_or_single_shipment_value"
+  ]
+ },
+ {
+  "id": "professional_indemnity",
+  "label": "Professional Indemnity (Doctors, CAs, Architects, IT/Consultants)",
+  "category": "Liability",
+  "irdai_sector": "General",
+  "target_audience": "Individual / Business",
+  "typical_inputs": [
+   "profession_type",
+   "annual_revenue_or_fees",
+   "limit_of_indemnity",
+   "jurisdiction_india_or_worldwide"
+  ]
+ },
+ {
+  "id": "commercial_general_public_liability",
+  "label": "Commercial General Liability (CGL) & Public Liability",
+  "category": "Liability",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "industry_sector",
+   "annual_turnover",
+   "premises_footfall",
+   "limit_of_indemnity",
+   "territory"
+  ]
+ },
+ {
+  "id": "directors_and_officers",
+  "label": "Directors & Officers (D&O) Liability",
+  "category": "Liability",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "company_type_private_public_startup",
+   "annual_revenue",
+   "total_assets",
+   "limit_of_indemnity"
+  ]
+ },
+ {
+  "id": "workmens_compensation",
+  "label": "Employees' / Workmen's Compensation",
+  "category": "Liability & Employee Benefits",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "industry_trade_type",
+   "number_of_employees",
+   "skilled_vs_unskilled_split",
+   "annual_wage_bill"
+  ]
+ },
+ {
+  "id": "group_health_term",
+  "label": "Group Health (GMC) & Group Personal Accident (GPA)",
+  "category": "Liability & Employee Benefits",
+  "irdai_sector": "Health / General / Life",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "employee_count",
+   "average_age",
+   "family_definition_self_spouse_kids_parents",
+   "sum_insured_per_family"
+  ]
+ },
+ {
+  "id": "commercial_cyber_liability",
+  "label": "Commercial Cyber Liability & Data Breach",
+  "category": "Cyber & Specialty",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "industry_type",
+   "annual_revenue",
+   "pii_records_held",
+   "limit_of_indemnity"
+  ]
+ },
+ {
+  "id": "engineering_construction",
+  "label": "Engineering (Contractors All Risk, Erection All Risk, Machinery Breakdown)",
+  "category": "Engineering & Industrial",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "project_or_machinery_type",
+   "contract_or_replacement_value",
+   "project_duration_months",
+   "location_zone"
+  ]
+ },
+ {
+  "id": "crop_agriculture",
+  "label": "Crop & Weather Insurance (PMFBY / WBCIS)",
+  "category": "Rural & Agriculture",
+  "irdai_sector": "General",
+  "target_audience": "Individual / Agri",
+  "typical_inputs": [
+   "state_district",
+   "season_kharif_rabi",
+   "crop_name",
+   "insured_area_hectares"
+  ]
+ },
+ {
+  "id": "livestock_cattle",
+  "label": "Livestock, Cattle & Poultry Insurance",
+  "category": "Rural & Agriculture",
+  "irdai_sector": "General",
+  "target_audience": "Individual / Agri",
+  "typical_inputs": [
+   "animal_type",
+   "breed",
+   "age",
+   "market_value",
+   "ear_tag_id"
+  ]
+ },
+ {
+  "id": "trade_credit",
+  "label": "Trade Credit Insurance",
+  "category": "Financial & Credit",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "insurable_annual_turnover",
+   "domestic_vs_export_split",
+   "number_of_buyers",
+   "credit_period_days"
+  ]
+ },
+ {
+  "id": "surety_bonds",
+  "label": "Surety Insurance Bonds (Infrastructure & Contracts)",
+  "category": "Financial & Credit",
+  "irdai_sector": "General",
+  "target_audience": "Business",
+  "typical_inputs": [
+   "bond_type_bid_performance_advance",
+   "contract_value",
+   "bond_amount",
+   "project_duration"
+  ]
+ },
+ {
+  "id": "event_cancellation",
+  "label": "Event Cancellation & Public Liability",
+  "category": "Cyber & Specialty",
+  "irdai_sector": "General",
+  "target_audience": "Individual / Business",
+  "typical_inputs": [
+   "event_type_wedding_concert_corporate",
+   "expected_attendees",
+   "event_budget",
+   "indoor_or_outdoor"
+  ]
+ }
+]

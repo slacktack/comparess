@@ -1,0 +1,37 @@
+{
+ "elements": [
+  {
+   "type": "node",
+   "id": 5694140128,
+   "lat": 28.555381,
+   "lon": 77.228418,
+   "tags": {
+    "amenity": "charging_station"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6404118987,
+   "lat": 28.6336834,
+   "lon": 77.2219946,
+   "tags": {
+    "amenity": "charging_station",
+    "capacity": "1",
+    "operator": "Energy Efficiency Services Limited (EESL)"
+   }
+  },
+  {
+   "type": "node",
+   "id": 6404118988,
+   "lat": 28.6336147,
+   "lon": 77.2218243,
+   "tags": {
+    "amenity": "charging_station",
+    "brand": "Ather",
+    "capacity": "2",
+    "level": "0",
+    "operator": "Energy Efficiency Services Limited (EESL)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+[
+ {
+  "cityId": 16,
+  "cityName": "Agra",
+  "cityAlias": null,
+  "stdCode": 0,
+  "stateId": 4,
+  "status": null,
+  "editable": false,
+  "createdBy": null,
+  "createdTime": "/Date(-62135596800000)/",
+  "displayCreatedTime": null,
+  "displayLastModifiedTime": null,
+  "lastModifiedTime": "/Date(-62135596800000)/",
+  "pageUrl": "/broadband-plans/agra"
+ },
+ {
+  "cityId": 65,
+  "cityName": "Aligarh",
+  "cityAlias": null,
+  "stdCode": 0,
+  "stateId": 4,
+  "status": null,
+  "editable": false,
+  "createdBy": null,
+  "createdTime": "/Date(-62135596800000)/",
+  "displayCreatedTime": null,
+  "displayLastModifiedTime": null,
+  "lastModifiedTime": "/Date(-62135596800000)/",
+  "pageUrl": "/broadband-plans/aligarh"
+ },
+ {
+  "cityId": 20,
+  "cityName": "Ambala",
+  "cityAlias": null,
+  "stdCode": 0,
+  "stateId": 3,
+  "status": null,
+  "editable": false,
+  "createdBy": null,
+  "createdTime": "/Date(-62135596800000)/",
+  "displayCreatedTime": null,
+  "displayLastModifiedTime": null,
+  "lastModifiedTime": "/Date(-62135596800000)/",
+  "pageUrl": "/broadband-plans/ambala"
+ }
+]

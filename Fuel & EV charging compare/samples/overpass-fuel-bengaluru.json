@@ -1,0 +1,48 @@
+{
+ "elements": [
+  {
+   "type": "node",
+   "id": 303938132,
+   "lat": 12.9365895,
+   "lon": 77.5804447,
+   "tags": {
+    "addr:street": "Elephant Cave Road",
+    "amenity": "fuel",
+    "brand": "Bharat Petroleum",
+    "brand:wikidata": "Q854826",
+    "name": "Bharat Petroleum",
+    "name:kn": "ಭಾರತ್ ಪೆಟ್ರೋಲಿಯಂ",
+    "operator": "Bharat Petroleum"
+   }
+  },
+  {
+   "type": "node",
+   "id": 308779347,
+   "lat": 12.9356671,
+   "lon": 77.6144578,
+   "tags": {
+    "addr:street": "80 Feet Road",
+    "amenity": "fuel",
+    "brand": "Bharat Petroleum",
+    "brand:wikidata": "Q854826",
+    "name": "Bharat Petroleum",
+    "name:kn": "ಭಾರತ್ ಪೆಟ್ರೋಲಿಯಂ"
+   }
+  },
+  {
+   "type": "node",
+   "id": 374218325,
+   "lat": 13.0322135,
+   "lon": 77.5698943,
+   "tags": {
+    "amenity": "fuel",
+    "brand": "Indian Oil",
+    "brand:wikidata": "Q1289348",
+    "brand:wikipedia": "en:Indian Oil Corporation",
+    "name": "Indian Oil",
+    "operator": "Indian Oil",
+    "wheelchair": "yes"
+   }
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel and EV charging, compared</title>
+<link rel="stylesheet" href="/shared/ui.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<header class="top"></header>
+<main>
+<h1>Where to fill, and what you really pay</h1>
+<p class="lede">Pumps and chargers near you, the bill for this fill or charge with card charges included, and cost per km.</p>
+
+<h2>Near you</h2>
+<form class="ask" id="near">
+  <div data-location></div>
+  <div><label for="radius">Within</label><select id="radius" name="radius"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></div>
+  <button>Find pumps and chargers</button>
+</form>
+<div id="nearout" aria-live="polite"></div>
+<div id="regionout"></div>
+<div id="found" hidden>
+  <div class="filters">
+    <div><label for="order">Order</label><select id="order"><option value="cheap">Cheapest for you</option><option value="near">Nearest</option></select></div>
+    <div><label for="ftype">Show</label><select id="ftype"><option value="all">Everything</option><option value="fuel">Fuel pumps</option><option value="cng">Pumps marked as selling CNG</option><option value="charger">EV chargers</option></select></div>
+  </div>
+  <div class="chips" id="brands" role="group" aria-label="Show one brand or operator"></div>
+  <div id="changes"></div>
+  <p id="count" role="status"></p>
+  <p id="verdict" role="status"></p>
+  <div class="split">
+    <div id="maphost"></div>
+    <div><ul class="options" id="list"></ul><button type="button" class="quiet" id="more">Show more</button></div>
+  </div>
+  <small>Station data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). District borders from geoBoundaries (DataMeet, CC BY 2.5 IN; Pathways Data, ODbL). City prices from The Core’s India Energy Tracker (CC BY 4.0).</small>
+</div>
+
+<h2>This fill or charge</h2>
+<form class="ask" id="fill" novalidate>
+  <div><label for="vtype">Vehicle type</label><select id="vtype"><option value="car">Car</option><option value="two-wheeler">Two-wheeler</option></select></div>
+  <div><label for="make">Make</label><select id="make"></select></div>
+  <div><label for="v">Model</label><select id="v" name="v"></select></div>
+  <p class="wide" id="vinfo"></p>
+  <div id="customfuel" hidden><label for="cfuel">Fuel</label><select id="cfuel" name="fuel" disabled><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="cng">CNG</option><option value="electric">Electric</option></select></div>
+
+  <fieldset class="grid wide" id="liquid">
+    <div><label for="eff">Your mileage, km per <span data-unit>litre</span></label><input id="eff" name="eff" inputmode="decimal"></div>
+    <div><label for="tank">Tank size in <span data-units>litres</span></label><input id="tank" name="tank" inputmode="decimal"></div>
+    <div><label for="mode">How much</label><select id="mode" name="mode"><option value="rupees">Rupees</option><option value="quantity" data-units>Litres</option><option value="full">Fill the tank</option></select></div>
+    <div id="amountbox"><label for="amount" id="amountlabel">Rupees to spend</label><input id="amount" name="amount" inputmode="decimal" value="2000"></div>
+    <div id="leftbox"><label for="left">Already in the tank, <span data-units>litres</span></label><input id="left" name="left" inputmode="decimal" placeholder="0"></div>
+    <div><label for="price">Pump price per <span data-unit>litre</span></label><input id="price" name="price" inputmode="decimal"><small id="pricesource">Find your location to look it up, or type it.</small></div>
+    <div><label for="brand">Pump brand</label><select id="brand" name="brand"><option value="">Other or not sure</option><option>IndianOil</option><option>BPCL</option><option>HPCL</option><option>Nayara</option><option>Jio-bp</option><option>Shell</option></select></div>
+    <fieldset class="wide" id="mycards"><legend>Cards you hold</legend></fieldset>
+    <div class="wide" id="usedbox"></div>
+    <details class="wide"><summary>Change the card surcharge</summary><label for="rate">Surcharge % that pumps add for cards, our estimate</label><input id="rate" name="rate" inputmode="decimal"></details>
+  </fieldset>
+
+  <fieldset class="grid wide" id="ev" hidden disabled>
+    <div><label for="battery">Battery (kWh)</label><input id="battery" name="battery" inputmode="decimal"></div>
+    <div><label for="range">Your range on a full charge (km)</label><input id="range" name="range" inputmode="decimal"></div>
+    <div><label for="where">Where you charge</label><select id="where" name="where"><option value="home">At home</option><option value="public">Public charger</option></select></div>
+    <div data-where="home"><label for="plan">Home tariff</label><select id="plan" name="plan"><option value="custom">I will type my rate</option></select></div>
+    <div data-where="home" id="unitsbox"><label for="units">Units your home already uses a month</label><input id="units" name="units" inputmode="decimal"></div>
+    <div data-where="public"><label for="tariff">Tariff</label><select id="tariff" name="tariff"></select><small id="operatornote"></small></div>
+    <div id="custombox"><label for="custom">Rate per kWh, before GST</label><input id="custom" name="custom" inputmode="decimal"></div>
+    <div><label for="evmode">How much</label><select id="evmode" name="mode"><option value="percent">From one level to another</option><option value="full">Up to full</option><option value="rupees">An amount in rupees</option><option value="kwh">A number of kWh</option></select></div>
+    <div data-ev="percent full"><label for="socfrom">Battery now (%)</label><input id="socfrom" name="from" inputmode="decimal" value="20"></div>
+    <div data-ev="percent"><label for="socto">Charge up to (%)</label><input id="socto" name="to" inputmode="decimal" value="80"></div>
+    <div data-ev="rupees kwh"><label for="evamount">Rupees or kWh</label><input id="evamount" name="amount" inputmode="decimal"></div>
+    <div><label for="loss">Charging loss %, our assumption</label><input id="loss" name="loss" inputmode="decimal" value="10"></div>
+  </fieldset>
+  <button>Work out the bill</button>
+</form>
+<div id="fillout" aria-live="polite"></div>
+
+<details id="tripbox">
+<summary>Advanced: plan a trip and where to fill on the way</summary>
+<p>Uses the vehicle, mileage and tank size chosen above.</p>
+<form class="ask" id="trip" novalidate>
+  <div data-location="from" data-label="Starting from"></div>
+  <div data-location="to" data-label="Going to"></div>
+  <div><label for="tleft">Fuel in the tank now (<span data-units>litres</span>)</label><input id="tleft" name="left" inputmode="decimal"></div>
+  <div><label for="reserve">Never go below (<span data-units>litres</span>)</label><input id="reserve" name="reserve" inputmode="decimal" placeholder="A tenth of the tank"></div>
+  <div><label for="budget">Top-up limit in rupees, optional</label><input id="budget" name="budget" inputmode="decimal"></div>
+  <button>Plan the trip</button>
+</form>
+<div id="tripout" aria-live="polite"></div>
+<div id="tripmap"></div>
+<small id="tripcredit" hidden>Route by the FOSSGIS OSRM server, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map error</a>.</small>
+</details>
+
+<h2>Cost per km</h2>
+<form class="ask" id="running" novalidate>
+  <div><label for="km">Km you drive a month</label><input id="km" name="km" inputmode="decimal"></div>
+  <div><label for="p_petrol">Petrol price per litre</label><input id="p_petrol" name="p_petrol" inputmode="decimal"></div>
+  <div><label for="e_petrol">Petrol km per litre</label><input id="e_petrol" name="e_petrol" inputmode="decimal"></div>
+  <div><label for="p_diesel">Diesel price per litre</label><input id="p_diesel" name="p_diesel" inputmode="decimal"></div>
+  <div><label for="e_diesel">Diesel km per litre</label><input id="e_diesel" name="e_diesel" inputmode="decimal"></div>
+  <div><label for="p_cng">CNG price per kg</label><input id="p_cng" name="p_cng" inputmode="decimal"></div>
+  <div><label for="e_cng">CNG km per kg</label><input id="e_cng" name="e_cng" inputmode="decimal"></div>
+  <div><label for="e_ev">EV km per kWh</label><input id="e_ev" name="e_ev" inputmode="decimal"></div>
+  <div><label for="p_home">Home rate per unit</label><input id="p_home" name="p_home" inputmode="decimal"></div>
+  <div><label for="p_public">Public rate per kWh, before GST</label><input id="p_public" name="p_public" inputmode="decimal"></div>
+  <div><label for="loss2">Charging loss %</label><input id="loss2" name="loss" inputmode="decimal" value="10"></div>
+  <button>Compare cost per km</button>
+  <small class="wide">Compare like with like: use mileage for cars of a similar size. Claimed figures are optimistic.</small>
+</form>
+<div id="runout" aria-live="polite"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

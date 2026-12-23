@@ -1,0 +1,26 @@
+form.ask fieldset.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; align-items: start; }
+#vinfo { margin: 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; align-items: start; }
+#maphost { position: sticky; top: 0; }
+#list { max-height: 32rem; overflow-y: auto; }
+#list .option.on { background: var(--desk); box-shadow: inset 6px 0 0 var(--marker); }
+#list .detail { grid-column: 1 / -1; }
+#list .name { display: block; min-height: 0; padding: 0; border: 0; background: none; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+#usedbox fieldset { margin-bottom: .75rem; }
+#usedbox input { max-width: 10rem; }
+tr.best th { box-shadow: inset 6px 0 0 var(--marker); }
+@media (max-width: 52rem) { #maphost { position: static; } .map { height: 18rem; } }
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.prices li { padding: 1rem 1.25rem; background: var(--sheet); border-top: 3px solid var(--ink); }
+.prices h3 { margin: 0; } .prices b { font-size: 1.75rem; }
+.region { margin: 1rem 0; } .region .scroll { max-height: 24rem; overflow: auto; }
+#tripbox { margin: 2rem 0; } #tripbox > summary { font-size: 1.25rem; font-weight: 650; min-height: 2.75rem; cursor: pointer; }
+#tripmap { margin: 1rem 0; } ol.options { padding-left: 0; list-style: none; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.chips button { min-height: 2.75rem; background: var(--sheet); color: var(--ink); border: 2px solid var(--ink); }
+.chips button[aria-pressed="true"] { background: var(--marker); }
+.chips .logo, #changes .logo { width: 24px; height: 24px; }
+#changes ul { padding-left: 1.25rem; } #changes li { margin-bottom: .4rem; }
+#list .group { list-style: none; margin-bottom: 1rem; } #list .group h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+#list .group ul { padding-left: 0; list-style: none; } #list summary { min-height: 2.75rem; cursor: pointer; }

@@ -1,0 +1,5 @@
+plan-id=OTT_Flexi_1Gbps_NP_12M_Sep24&per_month_price=3600&validity_in_months=12 Months&speed=1000 Mbps&category=Mega&gstAmount=7776&savings=&binge_text=&savingsData=[{&quot;price&quot;:7200,&quot;title1&quot;
+plan-id=OTT_Flexi_1Gbps_NP_12M_Sep24&cross_price= 4200&per_month_price=3600&validity_in_months=12 Months&speed=1000 Mbps&binge_text=&category=Mega&gstAmount=7776&savings=&savingsData=[{&quot;price&quot;:7200,
+plan-id=OTT_Flexi_1Gbps_NP_1M_Sep24&per_month_price=4200&validity_in_months=1 Month&speed=1000 Mbps&category=Mega&gstAmount=756&savings=&binge_text=&savingsData=[]&oneTimeOfferText=
+plan-id=OTT_Flexi_1Gbps_NP_1M_Sep24&cross_price= &per_month_price=4200&validity_in_months=1 Month&speed=1000 Mbps&binge_text=&category=Mega&gstAmount=756&savings=&savingsData=[]&oneTimeOfferText=
+plan-id=OTT_Flexi_1Gbps_NP_6M_Sep24&per_month_price=3900&validity_in_months=6 Months&speed=1000 Mbps&category=Mega&gstAmount=4212&savings=&binge_text=&savingsData=[{&quot;price&quot;:1800,&quot;title1&quot;:&

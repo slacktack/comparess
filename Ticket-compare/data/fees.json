@@ -1,0 +1,85 @@
+{
+ "checked_on": "2026-12-23",
+ "ticket_gst": [
+  {
+   "if_price_lte_inr": 100,
+   "rate_percent": 5,
+   "previous_rate_percent": 12,
+   "effective": "2025-09-22",
+   "source_url": "https://gstcouncil.gov.in/sites/default/files/2025-09/press_release_press_information_bureau_0.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Rate from this release; effective date from PIB pages seen via search."
+  },
+  {
+   "if_price_gt_inr": 100,
+   "rate_percent": 18,
+   "source_url": "https://mirajcinemas.com/api/v1.0/webapp/seat_layout/{session}/{cinema}",
+   "checked_on": "2026-12-23",
+   "basis": "live",
+   "note": "Observed: Price_curTax1 + Price_curTax2 = 9% + 9% on the tax-exclusive value; listed price already includes GST."
+  }
+ ],
+ "platform_fees": [
+  {
+   "platform": "district",
+   "convenience_fee_inr": null,
+   "reason": "Terms say booking/internet handling charges are levied and non-refundable; amount not published, shown only at checkout.",
+   "source_url": "https://www.district.in/policies/movies/booking-terms/",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "platform": "bookmyshow",
+   "convenience_fee_inr": null,
+   "reason": "Site returns a Cloudflare block; amount not available.",
+   "source_url": "https://in.bookmyshow.com/robots.txt",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "platform": "pvrinox",
+   "convenience_fee_inr": null,
+   "reason": "Content API requires first-party client headers; amount not obtained.",
+   "source_url": "https://api3.pvrcinemas.com/api/v1/booking/content/city",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "platform": "cinepolis",
+   "convenience_fee_inr": null,
+   "reason": "API returns a Cloudflare block.",
+   "source_url": "https://api_new.cinepolisindia.com/api/movies/cities",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "platform": "miraj",
+   "convenience_fee_inr": null,
+   "reason": "Fee appears only after a seat lock (transaction endpoints), which we never call.",
+   "source_url": "https://mirajcinemas.com/",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "platform": "moviemax",
+   "convenience_fee_inr": null,
+   "reason": "Fee appears only after a seat lock (transaction endpoints), which we never call.",
+   "source_url": "https://moviemax.co.in/",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  }
+ ],
+ "not_verified": [
+  {
+   "item": "GST on convenience fee",
+   "value": null,
+   "reason": "18% is widely reported but no official source was read."
+  },
+  {
+   "item": "State price caps and local entertainment taxes (KA, TN, TS, AP)",
+   "value": null,
+   "reason": "Only news reports seen; Karnataka Rs 200 cap was stayed in Sept 2025, current status unknown. Not needed when live prices are read."
+  }
+ ]
+}

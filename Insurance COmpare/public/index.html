@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Insurance, New Compares</title>
+<link rel="stylesheet" href="/shared/ui.css">
+<style>
+  .find { display: block; max-width: 30rem; margin-top: 1.5rem; }
+  .find input { width: 100%; }
+  .who { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+  .who button:not([aria-pressed=true]), ul.kinds button { background: transparent; color: var(--ink); }
+  ul.kinds { list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
+  ul.kinds li { margin: .4rem 0; }
+  ul.kinds button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; width: 100%; text-align: left; }
+  ul.kinds button small { font-weight: 400; }
+  ul.kinds button[aria-expanded=true] { border-width: 2px; }
+  .panel { min-width: 0; padding: .5rem 0 1rem; border-bottom: 2px solid var(--rule); }
+  label.sort { display: block; max-width: 22rem; margin-top: 1.5rem; }
+  .flag { color: var(--alarm); font-weight: 600; }
+  table.grid th[scope=row] { min-width: 11rem; font-weight: 600; }
+  table.grid th[scope=row] small { font-weight: 400; }
+  dt { font-weight: 650; } dd { margin: 0 0 .5rem; max-width: 65ch; }
+  form.ask label small { font-weight: 400; }
+  #people { display: flex; flex-wrap: wrap; gap: .75rem; width: 100%; }
+  .person { display: flex; gap: .4rem; align-items: end; } .person label { width: 9rem; }
+  .picks { border: 1px solid var(--rule); background: var(--sheet); max-height: 14rem; overflow-y: auto; margin: .75rem 0; }
+  .picks label { display: block; font-weight: 400; padding: .2rem 0; }
+  table.compare td, table.compare thead th { min-width: 11rem; }
+  .option > div:last-child { grid-column: 1 / -1; }
+</style>
+<header class="top"></header>
+<main>
+  <h1>What insurance costs, and how insurers have performed</h1>
+  <p class="lede">Prices only where a regulator or insurer publishes them. No name, phone, registration number or date of birth needed.</p>
+  <p class="notice">This page is information, not advice or a sale.</p>
+  <label class="find">What do you want to insure?<input type="search" id="find" placeholder="phone, shop fire, dog" autocomplete="off"></label>
+  <div class="who" role="group" aria-label="Who it is for">
+    <button type="button" data-who="me" aria-pressed="true">For me</button>
+    <button type="button" data-who="business" aria-pressed="false">For my business</button>
+  </div>
+  <div id="list" aria-live="polite">Loading the list.</div>
+
+  <div id="panels" hidden>
+  <section id="motor" class="panel">
+    <form class="ask" data-category="motor">
+      <label>Vehicle<select name="type"><option value="car">Private car</option><option value="two_wheeler">Two-wheeler</option></select></label>
+      <label>Fuel<select name="fuel"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="cng">CNG</option><option value="hybrid">Hybrid</option><option value="electric">Electric</option></select></label>
+      <label><span id="size-label">Engine size in cc</span><input name="size" type="number" min="0.1" step="any" required></label>
+      <label>New or existing<select name="vehicle"><option value="existing">I already own it</option><option value="new">Buying it new</option></select></label>
+      <label>Showroom price (Rs)<input name="price" type="number" min="10000" placeholder="Optional"></label>
+      <label>Vehicle age<select name="age_months"><option value="">Choose (optional)</option><option value="6">Up to 6 months</option><option value="12">6 months to 1 year</option><option value="24">1 to 2 years</option><option value="36">2 to 3 years</option><option value="48">3 to 4 years</option><option value="60">4 to 5 years</option><option value="61">More than 5 years</option></select></label>
+      <label>Claim-free years<select name="claim_free"><option value="0">None</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 or more</option></select></label>
+      <label>Do you already have accident cover of Rs 15 lakh or more?<select name="has_pa"><option value="no">No</option><option value="yes">Yes</option></select></label>
+      <button>Show the bill</button>
+    </form>
+    <div id="motor-out" aria-live="polite"></div>
+  </section>
+
+  <section id="health" class="panel">
+    <form class="ask" data-category="health">
+      <fieldset class="wide" id="people-box"><legend>Ages of the people to cover, in years (up to 6)</legend>
+        <div id="people"><div class="person"><label><span>Age of person 1</span><input name="age" type="number" min="0" max="120" required></label><button type="button" class="quiet">Remove</button></div></div>
+        <button type="button" class="quiet" id="add-person">Add a person</button></fieldset>
+      <label>Cover amount<select name="cover"><option value="100000">Rs 1 lakh</option><option value="200000">Rs 2 lakh</option><option value="300000">Rs 3 lakh</option><option value="400000">Rs 4 lakh (renewal only)</option><option value="500000" selected>Rs 5 lakh</option><option value="600000">Rs 6 lakh (renewal only)</option><option value="700000">Rs 7 lakh (renewal only)</option><option value="800000">Rs 8 lakh</option><option value="1000000">Rs 10 lakh</option><option value="1200000">Rs 12 lakh</option><option value="1500000">Rs 15 lakh</option></select></label>
+      <label>Zone<select name="zone"><option value="auto">Find it from my location</option><option value="1">Maharashtra or Gujarat</option><option value="2">Rest of India</option></select></label>
+      <label><input type="checkbox" name="renewing" value="yes">Already insured with New India without a break</label>
+      <div data-location></div>
+      <button>Show premiums</button>
+    </form>
+    <div id="health-out" aria-live="polite"></div>
+  </section>
+
+  <section id="term" class="panel">
+    <form class="ask" data-category="term">
+      <label>Age in years<input name="age" type="number" min="0" max="120" required></label>
+      <label>Sex<select name="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+      <label>Term in years<input name="term" type="number" min="1" max="80" value="20" required></label>
+      <label>Cover amount (Rs)<input name="cover" type="number" min="1" value="1000000" required></label>
+      <button>Show premiums</button>
+    </form>
+    <div id="term-out" aria-live="polite"></div>
+  </section>
+
+  <section id="travel" class="panel">
+    <h2>Overseas travel, one trip</h2>
+    <form class="ask" data-category="travel">
+      <label>Age in years<input name="age" type="number" min="1" max="120" required></label>
+      <label>Trip length in days<input name="days" type="number" min="1" max="366" required></label>
+      <label>Destination<select name="region"><option value="other">Outside the USA and Canada</option><option value="usa">Includes the USA or Canada</option></select></label>
+      <label>Cover amount<select name="cover"><option value="25000">USD 25,000</option><option value="50000" selected>USD 50,000</option><option value="100000">USD 100,000</option><option value="250000">USD 250,000</option><option value="500000">USD 500,000</option></select></label>
+      <button>Show travel premiums</button>
+    </form>
+    <div id="travel-out" aria-live="polite"></div>
+  </section>
+
+  <section id="accident" class="panel">
+    <h2>Personal accident, one year</h2>
+    <form class="ask" data-category="accident">
+      <label>Age in years<input name="age" type="number" min="0" max="120" required></label>
+      <label>Cover amount (Rs)<input name="cover" type="number" min="1" value="1000000" required></label>
+      <label>Your work<select name="risk"><option value="1">Desk or professional work</option><option value="2">Manual, field or driving work</option><option value="3">Hazardous work</option></select></label>
+      <button>Show accident premiums</button>
+    </form>
+    <div id="accident-out" aria-live="polite"></div>
+  </section>
+
+  <section id="kind" class="panel"></section>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</html>

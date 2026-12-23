@@ -1,0 +1,397 @@
+## pmfby page 30
+=== PAGE 30
+Season Crops Maximum Premium Rate payable by farmer
+(% of Sum Insured)*
+Kharif All Food grain and Oilseeds crops (all Cereals,
+Millets, Pulses and Oilseeds crops)
+2.0% of SI or Actuarial rate, whichever is less
+Rabi All Food grain and Oilseeds crops (all Cereals,
+Millets, Pulses and Oilseeds)
+1.5% of SI or Actuarial rate, whichever is less
+Kharif and
+Rabi
+Annual Commercial/ Annual Horticultural crops 5% of SI or Actuarial rate, whichever is less
+Perennial horticultural/commercial crops (pilot
+basis)
+5% of SI or Actuarial rate, whichever is less
+* Premium paid by non loanee farmers should be rounded off to nearest Rupee
+Payment of Government Subsidy:
+All farmers enrolled under the scheme would be entitled for admissible subsidy on the Actuarial
+Premium.
+13.1.1 The difference between Actuarial Premium Rate (APR) and the Rate of Insurance premium payable by
+farmers shall be treated as the Rate of Normal Premium Subsidy, which shall be shared equally in 50:50
+ratio by the Centre and States/UTs in all States/UTs except North Eastern Region (NER) where subsidy
+sharing pattern between the Centre and States will be in the 90: 10 ratio.
+13.1.2 The full GOI share in the premium subsidy as per sharing pattern in para 13.1.1 above will be applicable
+only upto APR of 25% and 30% with respect to irrigated and rainfed areas/district, respectively. For APR
+beyond those rates, GOI share of subsidy will be limited to the applicable share upto the APR of 25% &
+30% for irrigated and rainfed districts respectively. The applicability of APR for irrigated/unirrigated
+districts will be on the basis of the data published by Directorate of Economics and Statistics (DES),
+DAC&FW and revised from time to time.
+13.1.3 For the purpose of categorization of Districts between Rainfed and Irrigated, districts having 50% or
+more of the Gross irrigated area will be categorized as Irrigated. The list of the districts along with
+percentage irrigated area is available on the NCIP and will be updated in consultation with DES,
+MOA&FW from time to time.
+13.1.4 However, the States/ UTs are free to extend additional subsidy over and above the normal subsidy from
+their budget. In other words, additional subsidy, if any shall be borne entirely by the State/ UT. Subsidy
+in premium is allowed only to the extent of notified Sum Insured.
+13.1.5 The Government premium subsidy to the Private empanelled ICs may be routed through Agricultural
+Insurance Company (AIC) or any agency designated by the GOI strictly as per the guidelines/order of the
+GoI. This may be reviewed later by Central Government and changed accordingly if necessary.
+Accordingly, AIC/ other designated agency is empowered to call/ collect all requisite information related
+to implementation of the Scheme and utilization of Government funds and to share the same with the
+Govt for better planning, implementation and monitoring of the Scheme. The premium subsidy will be
+routed through PFMS/PFMS linked systems strictly based on the Management Information System
+(MIS)generated through NCIP
+13.1.6 Govt, both Centre and State, will release their share of advance subsidy (First Instalment) equivalent to
+50% of 80% of their respective share of subsidy in corresponding previous season subject to fulfilment
+of General Financial Rule (GFR)/guidelines in the matter without waiting for coverage details for the
+[23]
+
+## nlm page 45
+=== PAGE 45
+Activity III: Livestock Insurance
+Sl. No. Components Livestock Insurance
+1. Objectives
+To manage the life risk and uncertainties by providing protection
+mechanisms to the farmers against any eventual loss of their animals
+due to death and to demonstrate the benefit of the insurance of
+livestock to the people.
+2. Salient Features
+The Risk Management & Insurance is to be implemented in all the
+Districts of the Country including those carved out in future, if any.
+The indigenous / crossbred milch animals, pack animals (Horses,
+Donkey, Mules, Camels, Ponies and Cattle/Buffalo Male), and other
+Livestock (Goat, Sheep, Pigs, Rabbit, Yak and Mithun etc.) will be
+under the purview of this component.
+Benefit of subsidy is restricted to 10 cattle units (1 cattle unit = 10/
+sheep/goat/pig/rabbit) per beneficiary per household for all animals
+except for pig and rabbit, where the benefit will be restricted to 5
+cattle units (1 cattle unit = 10 sheep/goat/pig/rabbit). Therefore, the
+benefit of subsidy to sheep, goat, is to be restricted to 10 Cattle Unit
+per beneficiary per household. However, a beneficiary having less
+than 10 animals / 1 Cattle Unit can also avail the benefit of subsidy.
+Efforts will be made to bring all large and small animals under
+insurance coverage. For pig and rabbits 5 cattle unit per household
+per beneficiary shall be considered.
+Rate of premium:
+One year (Normal area) 4.5%
+NER/Himalayan States 5.5%
+Two year (Normal area) 8 %
+NER/Himalayan States 9 %
+Three year (Normal area) 11%
+NER/Himalayan States 11.5%
+Share of premium:
+Beneficiary 15%
+Central and state share 85%
+42
+
+## cattle_pros page 2
+=== PAGE 2
+4. INDEMNITY:
+i) Sum Insured or Market Value prior to illness, whichever is less. Care should be taken to assess
+the value of dry animals.
+ii) If death occurs during any period and if the animal is pregnant for less than four months, the
+indemnity will be restricted to 50% of Sum Insured or Market Value, whichever is less.
+5. A) PREMIUM RATES (Annual):
+For Milch cows/Milch Buffaloes/Female Calves/Heifers/Stud Bulls/Bullocks & Castrated male
+Buffaloes.
+Species Death Covers
+PTD Extra
+1) Indigenous/cross-bred Animals 4.00%(Gross) 1.00%(Gross)
+2) Exotic Animals 4.00% as above plus 2.00% extra. 1.00%
+Minimum Premium: Rs.100/- per policy.
+B) SHORT PERIOD RATES:
+Period (not exceeding) Proportion of Premium
+1 week 1/8th of Annual Rate
+1 month 1/4th of Annual Rate
+2 months 3/8th of Annual Rate
+3 months 1/2 of Annual Rate
+4 months 5/8th of Annual Rate
+5 months 3/4th of Annual Rate
+8 months 7/8th of Annual Rate
+Exceeding 8 months Full Annual Premium
+6. DISCOUNT/MALUS:-
+The premium rates indicated are the minimum to be charged. In case of adverse claims ratio,
+following MALUS system should be adopted.
+% Claim Ratio Percentage of Malus
+100 to 110 20%
+111 to 130 33%
+131 to 160 60%
+161 to 200 100%
+Above 200 Premium rate to be adjusted such that Claim
+Ratio would appear as 75% for the rate.
+a) Group Discount
+A group discount is allowed in case of single/partner ownership and/or single source of premium
+payment and covered under a single policy (Not applicable to bank business).
+NO OF ANIMALS RATE OF DISCOUNT
+5-10 2.50%
+11-15 5.00%
+16-25 7.50%
+26-50 10.00%
+51-100 12.50%
+101-500 15.00%
+2
+Cattle Insurance
+UIN: IRDAN190RP0152V01100001
+
+## sheep_pros page 1
+=== PAGE 1
+दि न्यू इन्डिया एश्योरन्स कं पनी दिदिटेड
+THE NEW INDIA ASSURANCE COMPANY LIMITED
+Head Office: 87, M G Road, Fort, Mumbai-400001
+CIN No: L66000MH1919GOI000526 / IRDAI Regn. No.190
+SHEEP AND GOAT INSURANCE POLICY
+(IRDAN10RP0154V01100001)
+1. SCOPE OF COVER
+The policy provides coverage to all Indigenous, Cross-bred and Exotic Sheep and Goats
+with in the geographical jurisdiction of India.
+ Indigenous animal means whose parents are of Indian breed.
+ Exotic animal means whose parents are of foreign breed. This includes animals
+born in India as well as those born abroad.
+ A cross-bred animal for insurance purpose means one of whose parents is of
+foreign breed.
+2. AGE GROUP:
+Animals in the age group of 6 months to 6 years.
+3. VALUATION AND SUM INSURED:
+The market value of sheep and goats varies from breed to breed, from area to area and
+from time to time. The examining Veterinarians recommendations for valuation shall be
+considered as the proper guide for acceptance of insurance as well as for settlement of
+claims.
+Sum Insured will not exceed 100% of market value.
+4. PREMIUM RATES:
+Indigenous animals 4% gross per annum
+For Cross-bred animals 5% gross per annum
+For Exotic animals 6% gross per annum
+5. GROUP DISCOUNT:
+No. of Animals Percentage of Discount
+Up to 100 animals No Discount
+From 101 to 500 5% of total premium
+From 501 to 1000 7.5% of total premium
+From 1001 to 5000 10% of total premium
+From 5001 to 10000 15% of total premium
+Above 10000 animals 20% of total premium
+1
+Sheep and Goat Insurance
+UIN: IRDAN10RP0154V01100001
+
+## nivesh page 13
+=== PAGE 13
+iv. a. b. c. If the transaction request is received after the cut-off
+time in respect of:
+Single Premium payment, at any branch office of the
+Corporation (applicable for offline sale) or by any digital
+payment mode (applicable for online sale); or
+Other transaction, by servicing branch of the Corporation;
+or
+Successful Registration of Service Requests as and when
+made available on LIC’s Customer Portal
+the closing NAV of the next business day shall be
+applicable.
+In case of Offline sale, premium paid by CTS 2010 cheque/
+demand draft drawn on a bank which is participating in
+local/CTS/speed clearing house shall only be accepted.
+Cheques /demand draft not coming under above
+category shall not be accepted.
+7. CHARGES UNDER THE PLAN
+A) Premium Allocation Charge:
+This is the percentage of the premium appropriated
+towards charges from the premium received. The
+balance known as allocation rate constitutes that part of
+the premium which is utilized to purchase units of the
+chosen fund for the policy.
+The allocation charges are as below:
+•
+For Offline sale: 3.30%
+•
+For Online sale: 1.50%
+B) Mortality Charge:
+Mortality Charge is the cost of life insurance cover, which
+is age specific and this will be taken at the beginning of
+each policy month by canceling the appropriate number
+of units out of the Unit Fund Value. The monthly charges
+will be one twelfth of the annual Mortality Charges.
+This charge shall depend upon the Sum at Risk i.e. the
+difference between the Basic Sum Assured and Unit
+Fund Value as on the date of deduction of charge, after
+deduction of all other charges, and shall be deducted
+only if, the Basic Sum Assured is more than the Unit Fund
+Value on the date of deduction.
+In case of partial withdrawals, the Basic Sum assured shall
+be reduced to the extent of all Partial Withdrawals made
+during the two years period immediately preceding the
+date of deduction of Mortality Charges
+13
+
+## nivesh page 14
+=== PAGE 14
+The rate of Mortality Charge per annum per Rs. 1000/-
+Sum at Risk for some of the ages in respect of a healthy
+life are as under:
+Age 25 35 45 50
+Rs. 1.26 1.62 3.48 5.99
+C) Accident Benefit Charges ( if LIC’s Linked Accidental
+Death Benefit Rider ( is opted for):
+Accident Benefit Charge is the cost of Accident Benefit
+cover, if LIC’s Linked Accidental Death Benefit Rider(if
+opted for).This charge will be taken at the beginning of
+each month by canceling appropriate number of units
+out of Unit Fund. A level annual charge shall be at the rate
+of Rs. 0.40 per thousand Accident Benefit Sum Assured
+per policy year. If the Life Assured is engaged in police
+duty in any police organization other than paramilitary
+forces and opted for this cover while engaged in police
+duty, then the level annual charge shall be at the rate of
+Rs 0.80 per thousand Accident Benefit Sum Assured per
+policy year. The monthly charges will be one-twelfth of
+the annual Accident benefit Charge
+D) Other Charges:
+The following charges shall be deducted during the term
+of the policy:
+i. Fund Management Charge: This is a charge levied
+as a percentage of the value of assets and shall be
+appropriated by adjusting the Net Asset Value. Fund
+Management (FMC) Charge shall be as under:
+•
+1.35% p.a. of Unit Fund for all the four Funds available
+i.e. Bond Fund, Secured Fund, Balanced Fund and Growth
+Fund
+•
+0.50% p.a. of Unit Fund for “Discontinued Policy Fund”
+This is a charge levied at the time of computation of NAV,
+which will be done on daily basis. The NAV thus declared
+will be net of FMC.
+ii. Switching Charge: This is a charge levied on switching
+from one segregated fund to another available within
+the product. The charge per switch, if any, shall be
+levied at the time of effecting the switch. During a given
+policy year 4 switches will be allowed free of charge.
+Subsequent switches in that year shall be subject to a
+Switching Charge of Rs. 100 per switch. This charge will
+be recovered by canceling appropriate number of units
+out of the Unit Fund..
+14
+
+## nivesh page 15
+=== PAGE 15
+iii. Partial Withdrawal Charge: This is a charge levied on
+the Unit Fund at the time of each partial withdrawal of
+the fund during the contract period. A flat amount of
+Rs. 100/- shall be deducted by cancelling appropriate
+number of units out of Unit Fund on the date on which
+partial withdrawal takes place.
+iv. Discontinuance Charge: This Charge shall be deducted
+by cancelling appropriate number of units out of Unit
+Fund Value as on the date of discontinuance of Policy.
+The Discontinuance charge applicable is as under:
+Discontinuance
+Charges for the
+Policies having
+Single Premium
+above Rs 3,00,000
+Where the
+policy is
+discontinued
+during the
+policy year
+Discontinuance
+Charges for the
+Policies having
+Single Premium up
+to Rs 3,00,000
+1 Lower of 2% * (SP
+or FV) subject to
+maximum of
+Rs. 3000/-
+Lower of 1% * (SP
+or FV) subject to
+maximum of
+Rs. 6000/-
+2 Lower of 1.5% * (SP
+or FV) subject to
+maximum of
+Rs. 2000/-
+Lower of 0.70% *
+(SP or FV) subject to
+maximum of
+Rs. 5000/-
+3 Lower of 1.00% *
+(SP or FV) subject to
+maximum of
+Rs. 1500/-
+Lower of 0.50% *
+(SP or FV) subject to
+maximum of
+Rs. 4000/-
+4 Lower of 0.5% * (SP
+or FV) subject to
+maximum of
+Rs. 1000/-
+Lower of 0.35% *
+(SP or FV) subject to
+maximum of
+Rs. 2000/-
+5 and
+onwards
+NIL NIL
+v. Where
+SP- Single Premium
+FV – Unit Fund Value on the date of discontinuance of
+Policy.
+“Date of discontinuance of the policy” shall be the date
+on which the insurer receives the intimation from the Life
+Assured or policyholder about surrender of the policy.
+Tax Charge: Tax charges, if any, will be as per prevailing
+Tax laws and rate of tax as applicable from time to time.
+15
+
+## nivesh page 16
+=== PAGE 16
+Tax Charge shall be levied on all or any of the charges
+as per the prevailing Tax laws/ notification etc. as issued
+by Government of India or any other Constitutional Tax
+Authority of India from time to time in this regard in this
+regard without any reference to the policyholder.
+vi. Miscellaneous Charge: This is a charge levied for an
+alteration during the contract, such as Grant of Accident
+Benefit Rider after the issue of the policy, and shall be
+a flat amount of Rs. 100/- which will be deducted by
+cancelling appropriate number of units out of Unit Fund
+and the deduction shall be made on the date of alteration
+in the policy.
+E) Right to revise charges: The Corporation reserves the right
+to revise all or any of the above charges except, Mortality
+charge and Accident Benefit Charge. The modification
+in charges will be done with prospective effect with
+appropriate approval after giving the policyholders a notice
+of 3 months which shall be notified through our website.
+Although the charges are reviewable, they will be subject
+to maximum charges as declared by IRDAI from time to
+time. The current cap on charges is as under:- The Fund
+Management Charge shall not exceed the limits specified
+by IRDAI which are currently same as mentioned in Para
+7. D .i above.
+-
+Partial withdrawal charge shall not exceed Rs. 500/- on
+each withdrawal.
+d. Switching Charge shall not exceed Rs. 500/- per switch.
+-
+Miscellaneous Charge shall not exceed Rs. 500/- each
+time when an alteration is requested.
+-
+Discontinuance charges shall not exceed the limits
+specified by IRDAI, which are currently same as
+mentioned under Para 7.D.iv above
+In case you do not agree with the revision of charges
+then you shall have the option to withdraw the Unit Fund
+Value. If such revision in charges is made during the lock-
+in-period of 5 years, withdrawal shall be allowed only
+after the expiry of 5 years’ lock-in-period.
+8. SURRENDER
+A policy can be surrendered anytime during the policy
+term. The surrender value, if any, shall be payable as
+under:
+If the policy is surrendered during the 5 years’ lock-in-
+period:
+16
+

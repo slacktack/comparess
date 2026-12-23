@@ -1,0 +1,35 @@
+[
+  {
+    "Status": "Success",
+    "PostOffice": [
+      {
+        "Name": "Bangalore ",
+        "Description": null,
+        "BranchType": "Head Post Office",
+        "DeliveryStatus": "Delivery",
+        "Circle": "Karnataka",
+        "District": "Bangalore",
+        "Division": "Bangalore GPO",
+        "Region": "Bangalore HQ",
+        "Block": "Bangalore North",
+        "State": "Karnataka",
+        "Country": "India",
+        "Pincode": "560001"
+      },
+      {
+        "Name": "Bangalore Bazaar",
+        "Description": null,
+        "BranchType": "Sub Post Office",
+        "DeliveryStatus": "Non-Delivery",
+        "Circle": "Karnataka",
+        "District": "Bangalore",
+        "Division": "Bangalore East",
+        "Region": "Bangalore HQ",
+        "Block": "Bangalore North",
+        "State": "Karnataka",
+        "Country": "India",
+        "Pincode": "560001"
+      }
+    ]
+  }
+]

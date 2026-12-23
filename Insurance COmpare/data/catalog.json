@@ -1,0 +1,962 @@
+{
+ "existing": [
+  {
+   "id": "motor",
+   "label": "Car and two-wheeler",
+   "category": "Vehicles",
+   "audience": [
+    "me",
+    "business"
+   ],
+   "words": "car bike scooter motorcycle motor vehicle third party",
+   "level": "price",
+   "panel": "motor"
+  },
+  {
+   "id": "health",
+   "label": "Health",
+   "category": "Health",
+   "audience": [
+    "me"
+   ],
+   "words": "health mediclaim hospital family medical",
+   "level": "price",
+   "panel": "health"
+  },
+  {
+   "id": "term",
+   "label": "Term life",
+   "category": "Life & Savings",
+   "audience": [
+    "me"
+   ],
+   "words": "term life death cover pmjjby",
+   "level": "price",
+   "panel": "term"
+  },
+  {
+   "id": "travel",
+   "label": "Overseas travel",
+   "category": "Travel & Accident",
+   "audience": [
+    "me"
+   ],
+   "words": "travel trip abroad visa overseas flight",
+   "level": "price",
+   "panel": "travel"
+  },
+  {
+   "id": "accident",
+   "label": "Personal accident",
+   "category": "Travel & Accident",
+   "audience": [
+    "me"
+   ],
+   "words": "accident pmsby disability injury",
+   "level": "price",
+   "panel": "accident"
+  }
+ ],
+ "kinds": {
+  "endowment_money_back": {
+   "level": "price",
+   "words": "endowment money back savings policy LIC maturity bonus jeevan anand",
+   "sets_price": "Age, cover amount, policy term and how long you pay.",
+   "check": [
+    "Guaranteed amount at maturity and what part is a bonus that may not be paid.",
+    "Surrender value if you stop paying in the first years.",
+    "Rider prices, which are extra."
+   ],
+   "links": [
+    {
+     "name": "LIC: plans and brochures",
+     "url": "https://licindia.in/"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "ulip": {
+   "level": "facts",
+   "words": "ulip unit linked market fund investment insurance",
+   "sets_price": "Your premium, the funds chosen, your age (for the life cover charge) and the charges below.",
+   "check": [
+    "Every charge in the benefit illustration, not only fund management.",
+    "The 5-year lock-in.",
+    "Returns depend on the market and are not promised. Ignore any projected figure as a forecast."
+   ],
+   "links": [
+    {
+     "name": "LIC: plans and brochures",
+     "url": "https://licindia.in/"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Premium allocation charge (LIC Nivesh Plus, one-time premium)",
+     "text": "3.30% of the premium offline, 1.50% online.",
+     "source": {
+      "title": "LIC Nivesh Plus brochure, section 7A, page 13, UIN 512L317V02",
+      "source_url": "https://licindia.in/documents/20121/103490/LIC_Nivesh+Plus+_Sales+Brochure+Eng..pdf/648a7ca6-8776-5cd4-a017-b2346dc8120a?t=1760361290296",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Fund management charge",
+     "text": "1.35% a year of your fund (0.50% on a discontinued-policy fund). The brochure says this is also the current IRDAI limit.",
+     "source": {
+      "title": "LIC Nivesh Plus brochure, section 7, pages 14 and 16",
+      "source_url": "https://licindia.in/documents/20121/103490/LIC_Nivesh+Plus+_Sales+Brochure+Eng..pdf/648a7ca6-8776-5cd4-a017-b2346dc8120a?t=1760361290296",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Charge for stopping early, premium up to Rs 3 lakh",
+     "text": "Year 1: lower of 2% or Rs 3,000. Year 2: 1.5% or Rs 2,000. Year 3: 1% or Rs 1,500. Year 4: 0.5% or Rs 1,000. None from year 5. Above Rs 3 lakh: 1% or Rs 6,000, 0.7% or Rs 5,000, 0.5% or Rs 4,000, 0.35% or Rs 2,000.",
+     "source": {
+      "title": "LIC Nivesh Plus brochure, section 7D(iv), page 15",
+      "source_url": "https://licindia.in/documents/20121/103490/LIC_Nivesh+Plus+_Sales+Brochure+Eng..pdf/648a7ca6-8776-5cd4-a017-b2346dc8120a?t=1760361290296",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Limits on other charges",
+     "text": "Switching not above Rs 500 a switch (4 a year free, then Rs 100). Partial withdrawal not above Rs 500 (now Rs 100).",
+     "source": {
+      "title": "LIC Nivesh Plus brochure, section 7, pages 14 to 16",
+      "source_url": "https://licindia.in/documents/20121/103490/LIC_Nivesh+Plus+_Sales+Brochure+Eng..pdf/648a7ca6-8776-5cd4-a017-b2346dc8120a?t=1760361290296",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Life cover charge, per Rs 1,000 at risk a year",
+     "text": "Age 25: Rs 1.26. Age 35: Rs 1.62. Age 45: Rs 3.48. Age 50: Rs 5.99.",
+     "source": {
+      "title": "LIC Nivesh Plus brochure, section 7B, page 14",
+      "source_url": "https://licindia.in/documents/20121/103490/LIC_Nivesh+Plus+_Sales+Brochure+Eng..pdf/648a7ca6-8776-5cd4-a017-b2346dc8120a?t=1760361290296",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": null
+  },
+  "whole_life": {
+   "level": "price",
+   "words": "whole life lifelong cover umang pension income",
+   "sets_price": "Age, cover amount and how many years you pay.",
+   "check": [
+    "Age the cover runs to.",
+    "Yearly payout: guaranteed part and bonus part.",
+    "Surrender value in early years."
+   ],
+   "links": [
+    {
+     "name": "LIC: plans and brochures",
+     "url": "https://licindia.in/"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "annuity_pension": {
+   "level": "price",
+   "words": "annuity pension retirement monthly income saral pension",
+   "sets_price": "Your age, the amount you pay in, the option chosen and the rates on the day you buy.",
+   "check": [
+    "Whether the purchase price comes back to your family.",
+    "Whether the pension rises over time.",
+    "An annuity usually cannot be undone."
+   ],
+   "links": [
+    {
+     "name": "LIC: plans and brochures",
+     "url": "https://licindia.in/"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "child_education_plan": {
+   "level": "price",
+   "words": "child education kid daughter son school college tarun",
+   "sets_price": "Child and parent age, cover amount and payout option.",
+   "check": [
+    "What happens to premiums if the paying parent dies.",
+    "Payout ages and amounts.",
+    "Bonus is not guaranteed."
+   ],
+   "links": [
+    {
+     "name": "LIC: plans and brochures",
+     "url": "https://licindia.in/"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "critical_illness": {
+   "level": "price",
+   "words": "critical illness heart attack stroke kidney lump sum major disease",
+   "sets_price": "Age, number of illnesses, cover amount and policy length.",
+   "check": [
+    "The exact definition of each illness.",
+    "The 90-day waiting period and any survival period.",
+    "Whether the policy ends after one claim."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "hospital_daily_cash": {
+   "level": "quote",
+   "words": "hospital cash daily allowance per day admitted icu",
+   "sets_price": "Age, the daily amount, days covered a year and the ICU multiple.",
+   "check": [
+    "Hours in hospital before anything is paid.",
+    "Days per year and per claim.",
+    "Whether ICU pays more, and for how many days."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    },
+    {
+     "name": "LIC: plans and brochures",
+     "url": "https://licindia.in/"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "disease_specific_health": {
+   "level": "price",
+   "words": "cancer cardiac heart diabetes dengue malaria vector disease specific",
+   "sets_price": "Age, sex, tobacco use (for the cancer cover), cover amount and your medical history.",
+   "check": [
+    "Which stages pay, and how much.",
+    "Exclusion of illness you already have.",
+    "Whether your main health policy already covers it."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "maternity_newborn": {
+   "level": "quote",
+   "words": "maternity pregnancy delivery baby newborn",
+   "sets_price": "Ages, city, cover amount and the waiting period. It is usually an add-on or part of a group policy.",
+   "check": [
+    "Waiting period, often measured in years.",
+    "Limit for normal and caesarean delivery.",
+    "From which day the baby is covered."
+   ],
+   "links": [
+    {
+     "name": "New India: maternity rider",
+     "url": "https://www.newindia.co.in/health-insurance/maternity-rider"
+    },
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "senior_citizen_health": {
+   "level": "price",
+   "words": "senior citizen parents old age 60 elderly health",
+   "sets_price": "Cover amount, who is covered, co-payment and medical history.",
+   "check": [
+    "Co-payment on every claim.",
+    "Waiting period for existing illness.",
+    "Room rent and illness-wise limits."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "opd_dental_vision": {
+   "level": "quote",
+   "words": "opd doctor visit dental teeth eye glasses vision medicines",
+   "sets_price": "Age, family size, yearly OPD limit and city.",
+   "check": [
+    "Whether it pays cash or only at network clinics.",
+    "Compare the premium with the yearly limit: they can be close.",
+    "Cosmetic dental work and glasses are often excluded."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "income_protection_disability": {
+   "level": "quote",
+   "words": "income protection disability loss of job salary accident disabled",
+   "sets_price": "Age, how risky your work is, income, cover amount and which disability counts.",
+   "check": [
+    "Total versus partial disability definitions.",
+    "Weekly benefit limit and how many weeks.",
+    "Personal accident on this page covers accidents only, not illness."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "home_structure_contents": {
+   "level": "facts",
+   "words": "home house flat building contents fire flood earthquake burglary griha",
+   "sets_price": "Rebuilding cost (not market value), contents value, location and cover chosen.",
+   "check": [
+    "Insure the building at rebuilding cost.",
+    "Jewellery and valuables need to be declared.",
+    "Flats: check what the housing society already insures."
+   ],
+   "links": [
+    {
+     "name": "New India: Bharat Griha Raksha",
+     "url": "https://www.newindia.co.in/fire-insurance/new-india-bharat-griha-raksha"
+    },
+    {
+     "name": "New India: Griha Suvidha",
+     "url": "https://www.newindia.co.in/griha-suvidha-home-insurance"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Standard product",
+     "text": "Bharat Griha Raksha is the regulator-designed home policy. No under-insurance penalty on the building.",
+     "source": {
+      "title": "New India Bharat Griha Raksha prospectus",
+      "source_url": "https://www.newindia.co.in/assets/docs/know-more/fire/new-india-bharat-griha-raksha-policy/Prospectus.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Contents included",
+     "text": "When building and contents are both chosen, general contents are covered at 20% of the building sum insured, up to Rs 10 lakh. You can declare more.",
+     "source": {
+      "title": "New India Bharat Griha Raksha prospectus",
+      "source_url": "https://www.newindia.co.in/assets/docs/know-more/fire/new-india-bharat-griha-raksha-policy/Prospectus.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Sum insured grows",
+     "text": "The building sum insured rises by 10% a year without extra premium, up to double on long policies.",
+     "source": {
+      "title": "New India Bharat Griha Raksha prospectus",
+      "source_url": "https://www.newindia.co.in/assets/docs/know-more/fire/new-india-bharat-griha-raksha-policy/Prospectus.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": "fire"
+  },
+  "gadget_mobile": {
+   "level": "quote",
+   "words": "phone mobile laptop gadget screen damage theft tablet electronics",
+   "sets_price": "Device type, invoice value, age and whether theft is covered.",
+   "check": [
+    "Theft without forced entry is often excluded.",
+    "Screen and liquid damage, and the amount you pay per claim.",
+    "Compare with the maker or store warranty."
+   ],
+   "links": [
+    {
+     "name": "New India: portable equipment",
+     "url": "https://www.newindia.co.in/portable-equipment-insurance"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "jewellery_valuables": {
+   "level": "quote",
+   "words": "jewellery jewelry gold diamond watch valuables locker",
+   "sets_price": "Declared value, where it is kept and whether travel is covered.",
+   "check": [
+    "Valuation certificate and itemised list.",
+    "Locker versus home versus worn.",
+    "Unattended and in-transit exclusions."
+   ],
+   "links": [
+    {
+     "name": "New India: Griha Suvidha home policy (has a jewellery section)",
+     "url": "https://www.newindia.co.in/griha-suvidha-home-insurance"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "pet_insurance": {
+   "level": "facts",
+   "words": "dog cat pet puppy kitten vet",
+   "sets_price": "Species, breed size, age, sum insured and add-ons.",
+   "check": [
+    "Entry and exit age for your breed.",
+    "Illness versus accident only; OPD limit.",
+    "Existing and hereditary conditions."
+   ],
+   "links": [
+    {
+     "name": "New India: dog insurance",
+     "url": "https://www.newindia.co.in/rural/insurance-for-dogs"
+    },
+    {
+     "name": "Bajaj General: pet insurance",
+     "url": "https://www.bajajgeneralinsurance.com/pet-insurance.html"
+    }
+   ],
+   "facts": [
+    {
+     "label": "New India dog cover",
+     "text": "Death by accident or disease. Age 8 weeks to 8 years. Indigenous, cross-bred and exotic breeds. The page shows sum insured Rs 25,000. Vet valuation and fitness certificate needed.",
+     "source": {
+      "title": "New India dog insurance page",
+      "source_url": "https://www.newindia.co.in/rural/insurance-for-dogs",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Bajaj exclusions",
+     "text": "Dangerous breeds named by government, working pets unless added, treatment a vet did not advise, and claims outside India.",
+     "source": {
+      "title": "Bajaj pet policy wording, UIN IRDAN113RP0065V01202223",
+      "source_url": "https://www.bajajgeneralinsurance.com/download-documents/pet-insurance-new/Pet-Insurance-wordings-Final.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": null
+  },
+  "personal_cyber": {
+   "level": "price",
+   "words": "cyber fraud online upi scam phishing digital bank card",
+   "sets_price": "Cover amount, people covered and what is included.",
+   "check": [
+    "Time limit to report, often 48 hours.",
+    "Whether OTP-sharing frauds are covered.",
+    "Your bank may already owe you the money under RBI rules."
+   ],
+   "links": [
+    {
+     "name": "New India: MyCyber",
+     "url": "https://www.newindia.co.in/mycyber-insurance"
+    },
+    {
+     "name": "Bajaj General: cyber insurance",
+     "url": "https://www.bajajgeneralinsurance.com/cyber-insurance.html"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "commercial_vehicle": {
+   "level": "price",
+   "words": "truck lorry taxi cab auto rickshaw bus tractor goods vehicle commercial motor third party",
+   "sets_price": "Third-party price is fixed by vehicle class, weight, engine and seats. Own damage also depends on value, age and permit.",
+   "check": [
+    "Third party is compulsory; own damage is separate.",
+    "Passenger and paid driver cover.",
+    "Permit and goods carried must match the policy."
+   ],
+   "links": [
+    {
+     "name": "New India: commercial vehicle",
+     "url": "https://www.newindia.co.in/motor-insurance/commercial-vehicle-insurance"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "commercial_fire_property": {
+   "level": "facts",
+   "words": "shop fire factory godown office property msme sookshma laghu stock machinery business",
+   "sets_price": "Type of business, value of building, machinery and stock, location and claim history.",
+   "check": [
+    "Value everything at one location: it decides which standard policy applies.",
+    "Stock method: fixed, declaration or floater.",
+    "Business interruption is not included."
+   ],
+   "links": [
+    {
+     "name": "New India: Sookshma Udyam",
+     "url": "https://www.newindia.co.in/fire-insurance/new-india-bharat-flexi-sookshma-udyam-suraksha-policy"
+    },
+    {
+     "name": "New India: Laghu Udyam",
+     "url": "https://www.newindia.co.in/fire-insurance/new-india-bharat-flexi-laghu-udyam-suraksha-policy"
+    },
+    {
+     "name": "New India: shopkeepers",
+     "url": "https://www.newindia.co.in/shopkeepers-insurance"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Up to Rs 5 crore at one location",
+     "text": "Bharat Sookshma Udyam Suraksha is the standard policy. Under-insurance up to 15% is waived.",
+     "source": {
+      "title": "New India Sookshma Udyam prospectus",
+      "source_url": "https://www.newindia.co.in/assets/docs/know-more/fire/new-india-bharat-flexi-sookshma-udyam-suraksha-policy/Prospectus.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Above Rs 5 crore and up to Rs 50 crore",
+     "text": "Bharat Laghu Udyam Suraksha is the standard policy. Under-insurance up to 15% is waived.",
+     "source": {
+      "title": "New India Laghu Udyam prospectus",
+      "source_url": "https://www.newindia.co.in/assets/docs/know-more/fire/new-india-bharat-flexi-laghu-udyam-suraksha-policy/Prospectus.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": "fire"
+  },
+  "burglary_money_insurance": {
+   "level": "facts",
+   "words": "burglary theft robbery cash money in transit shop break in",
+   "sets_price": "Kind of business, value of stock, largest amount carried, yearly cash moved and security.",
+   "check": [
+    "Theft without violent entry is excluded.",
+    "Staff dishonesty needs an extension.",
+    "Cash, jewellery and documents must be named."
+   ],
+   "links": [
+    {
+     "name": "New India: burglary",
+     "url": "https://www.newindia.co.in/burglary-insurance"
+    },
+    {
+     "name": "New India: money",
+     "url": "https://www.newindia.co.in/loss-of-money-insurance"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Burglary",
+     "text": "Covers business premises after actual, forcible and violent entry. Full value, first loss or stock declaration versions. Gold, jewellery and money only if named.",
+     "source": {
+      "title": "New India burglary insurance page",
+      "source_url": "https://www.newindia.co.in/burglary-insurance",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Money",
+     "text": "Covers cash in transit between premises and bank or post office, and in a safe. Shortage by error and employee fraud are excluded.",
+     "source": {
+      "title": "New India money insurance page",
+      "source_url": "https://www.newindia.co.in/loss-of-money-insurance",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": null
+  },
+  "marine_cargo_hull": {
+   "level": "facts",
+   "words": "marine cargo transit goods transport shipment import export ship boat truck goods in transit",
+   "sets_price": "Goods, packing, route and mode, value per shipment or yearly turnover, and claim history.",
+   "check": [
+    "Named perils or all risks.",
+    "Who bears risk under your sale terms.",
+    "Per-transit limit."
+   ],
+   "links": [
+    {
+     "name": "New India: single voyage",
+     "url": "https://www.newindia.co.in/marine/specific-voyage-insurance"
+    },
+    {
+     "name": "New India: open cargo policy",
+     "url": "https://www.newindia.co.in/marine/open-policy-for-cargo"
+    },
+    {
+     "name": "New India: turnover policy",
+     "url": "https://www.newindia.co.in/marine/annual-turnover-policy"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Single inland trip (base product)",
+     "text": "Named perils only, one trip by rail or road in India, up to Rs 1 crore. Inland Transit Clause B, 2010.",
+     "source": {
+      "title": "New India marine base product note, UIN IRDAN190RP0021V01100001",
+      "source_url": "https://www.newindia.co.in/https%3A//www.newindia.co.in/assets/docs/know-more/marine/alop/Marine%20Cargo%20base%20product%20-%20Inland%20transit%20specific%20voyage%20policy%20ITC-B%20%281%29.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": "marine"
+  },
+  "professional_indemnity": {
+   "level": "facts",
+   "words": "professional indemnity doctor ca architect consultant it negligence error omission",
+   "sets_price": "Profession, fees or revenue, limit chosen, territory and claim history.",
+   "check": [
+    "Retroactive date: keep renewing without a break.",
+    "Defence costs inside or above the limit.",
+    "Fines and deliberate acts are excluded."
+   ],
+   "links": [
+    {
+     "name": "New India: professional indemnity",
+     "url": "https://www.newindia.co.in/professional-indemnity-insurance"
+    }
+   ],
+   "facts": [
+    {
+     "label": "What it covers",
+     "text": "Damages you are legally liable to pay a third party for errors and omissions in professional work, with defence costs, inside the limit chosen.",
+     "source": {
+      "title": "New India professional indemnity page",
+      "source_url": "https://www.newindia.co.in/professional-indemnity-insurance",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": "other"
+  },
+  "commercial_general_public_liability": {
+   "level": "quote",
+   "words": "public liability cgl third party injury customer visitor premises",
+   "sets_price": "Industry, turnover, visitors, limit and territory.",
+   "check": [
+    "Claims-made or occurrence wording.",
+    "Public Liability Insurance Act cover is compulsory for those handling hazardous substances.",
+    "Product liability is often separate."
+   ],
+   "links": [
+    {
+     "name": "New India: all products",
+     "url": "https://www.newindia.co.in/home/all-products"
+    }
+   ],
+   "facts": [],
+   "claims": "other"
+  },
+  "directors_and_officers": {
+   "level": "quote",
+   "words": "d&o directors officers liability startup board company",
+   "sets_price": "Company type, revenue, assets, limit, territory and claims history.",
+   "check": [
+    "Side A, B and C: who is protected.",
+    "Exclusions for fraud and known matters.",
+    "Run-off cover after a sale."
+   ],
+   "links": [
+    {
+     "name": "SBI General: directors and officers",
+     "url": "https://www.sbigeneral.in/directors-and-officers"
+    },
+    {
+     "name": "Bajaj General: directors and officers",
+     "url": "https://www.bajajgeneralinsurance.com/commercial-insurance/directors-and-officers-insurance.html"
+    }
+   ],
+   "facts": [],
+   "claims": "other"
+  },
+  "workmens_compensation": {
+   "level": "facts",
+   "words": "employees compensation workmen worker labour staff injury at work",
+   "sets_price": "Trade, number and type of workers and the yearly wage bill.",
+   "check": [
+    "Declare every worker and the right wages.",
+    "Medical expenses are often an add-on.",
+    "Contract labour needs naming."
+   ],
+   "links": [
+    {
+     "name": "New India: employees compensation",
+     "url": "https://www.newindia.co.in/liability-insurance/employees-compensation"
+    }
+   ],
+   "facts": [
+    {
+     "label": "What it covers",
+     "text": "Pays what the employer is liable to pay for injury or occupational disease arising out of work, under the laws named in the schedule or common law, plus agreed legal costs.",
+     "source": {
+      "title": "New India Employees Compensation policy wording, UIN IRDAN190P0077V01100001",
+      "source_url": "https://www.newindia.co.in/assets/docs/know-more/miscellaneous/employee-compensation/Employees%20Compensation%20Policy%20Clause.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": "other"
+  },
+  "group_health_term": {
+   "level": "quote",
+   "words": "group health gmc gpa employees staff team mediclaim company",
+   "sets_price": "Number and age of members, family cover, sum insured and past claims.",
+   "check": [
+    "Waiting periods waived or not.",
+    "Room rent and maternity limits.",
+    "What happens when an employee leaves."
+   ],
+   "links": [
+    {
+     "name": "New India: group mediclaim",
+     "url": "https://www.newindia.co.in/health-insurance/standard-group-mediclaim-policy"
+    },
+    {
+     "name": "SBI General: all products",
+     "url": "https://www.sbigeneral.in/product"
+    }
+   ],
+   "facts": [],
+   "claims": "health"
+  },
+  "commercial_cyber_liability": {
+   "level": "quote",
+   "words": "business cyber data breach hack ransomware liability",
+   "sets_price": "Industry, revenue, number of personal records, limit and security controls.",
+   "check": [
+    "Ransom and business interruption cover.",
+    "Waiting hours before interruption is paid.",
+    "Security conditions you must keep."
+   ],
+   "links": [
+    {
+     "name": "Bajaj General: corporate cyber",
+     "url": "https://www.bajajgeneralinsurance.com/commercial-insurance/corporate-cyber-insurance.html"
+    },
+    {
+     "name": "SBI General: all products",
+     "url": "https://www.sbigeneral.in/product"
+    }
+   ],
+   "facts": [],
+   "claims": "other"
+  },
+  "engineering_construction": {
+   "level": "facts",
+   "words": "contractor all risk erection machinery breakdown construction project equipment",
+   "sets_price": "Project or machine type, contract or replacement value, duration and location.",
+   "check": [
+    "Policy type: CAR, EAR, CPM or breakdown.",
+    "Third-party add-on.",
+    "Wear and tear is excluded."
+   ],
+   "links": [
+    {
+     "name": "New India: plant and machinery",
+     "url": "https://www.newindia.co.in/contractors-plant-machinery-insurance"
+    },
+    {
+     "name": "New India: electronic equipment",
+     "url": "https://www.newindia.co.in/electronic-equipment-insurance"
+    }
+   ],
+   "facts": [
+    {
+     "label": "Contractors' plant and machinery",
+     "text": "Yearly all-risk cover for cranes, excavators and similar, at work or at rest. Excludes wear, rust, internal breakdown and replaceable parts.",
+     "source": {
+      "title": "New India CPM prospectus",
+      "source_url": "https://www.newindia.co.in/https%3A//www.newindia.co.in/assets/docs/know-more/engineering/contractors-plant-machinery/Prospectus.pdf",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": "other"
+  },
+  "crop_agriculture": {
+   "level": "price",
+   "words": "crop farm farmer pmfby fasal bima weather harvest kharif rabi",
+   "sets_price": "Your share is capped by the scheme; the full rate is set by tender for each district and crop.",
+   "check": [
+    "Last date to enrol.",
+    "Report local damage within the time the scheme sets (usually 72 hours).",
+    "Whether your state pays the farmer share."
+   ],
+   "links": [
+    {
+     "name": "PMFBY: official portal",
+     "url": "https://pmfby.gov.in/"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "livestock_cattle": {
+   "level": "price",
+   "words": "cow buffalo cattle goat sheep poultry chicken animal livestock dairy",
+   "sets_price": "Animal type, age, market value and area.",
+   "check": [
+    "Ear tag must stay on.",
+    "Waiting period for disease.",
+    "Claim documents and post-mortem."
+   ],
+   "links": [
+    {
+     "name": "New India: cattle",
+     "url": "https://www.newindia.co.in/rural-insurance/cattle"
+    },
+    {
+     "name": "New India: sheep and goat",
+     "url": "https://www.newindia.co.in/rural/sheep-and-goat-insurance"
+    },
+    {
+     "name": "New India: poultry",
+     "url": "https://www.newindia.co.in/rural/poultry-insurance"
+    },
+    {
+     "name": "Animal Husbandry Department",
+     "url": "https://dahd.gov.in/"
+    }
+   ],
+   "facts": [],
+   "claims": null
+  },
+  "trade_credit": {
+   "level": "quote",
+   "words": "trade credit buyer default non payment receivables export",
+   "sets_price": "Insured turnover, home and export split, number of buyers and credit period.",
+   "check": [
+    "Percentage of each loss paid.",
+    "Buyer-wise limits.",
+    "Disputed invoices are usually excluded."
+   ],
+   "links": [
+    {
+     "name": "SBI General: all products",
+     "url": "https://www.sbigeneral.in/product"
+    },
+    {
+     "name": "ECGC (export credit)",
+     "url": "https://www.ecgc.in/"
+    }
+   ],
+   "facts": [],
+   "claims": "other"
+  },
+  "surety_bonds": {
+   "level": "quote",
+   "words": "surety bond bid performance advance retention contract guarantee",
+   "sets_price": "Bond type and amount, contract value, duration and the contractor financials.",
+   "check": [
+    "Conditional or unconditional.",
+    "Whether the project owner accepts an insurer bond.",
+    "Indemnity you sign back to the insurer."
+   ],
+   "links": [
+    {
+     "name": "SBI General: surety bond",
+     "url": "https://www.sbigeneral.in/surety-bond-bima"
+    }
+   ],
+   "facts": [],
+   "claims": "other"
+  },
+  "event_cancellation": {
+   "level": "facts",
+   "words": "wedding event concert cancellation marriage function show",
+   "sets_price": "Kind of event, budget, guests, venue and indoor or outdoor.",
+   "check": [
+    "Weather and performer absence may be excluded.",
+    "Buy before the risk is known.",
+    "Public liability is a separate section."
+   ],
+   "links": [
+    {
+     "name": "New India: event cancellation",
+     "url": "https://www.newindia.co.in/traditional-business/event-cancellation"
+    }
+   ],
+   "facts": [
+    {
+     "label": "What it covers",
+     "text": "Net loss if a social event is cancelled, postponed or moved for a cause beyond your control. Fire and allied perils in section I; public liability optional.",
+     "source": {
+      "title": "New India event cancellation page",
+      "source_url": "https://www.newindia.co.in/traditional-business/event-cancellation",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    },
+    {
+     "label": "Excluded",
+     "text": "Performers or guests not turning up, bad weather for outdoor events, venue unavailable, lack of money, disputes.",
+     "source": {
+      "title": "New India event cancellation page",
+      "source_url": "https://www.newindia.co.in/traditional-business/event-cancellation",
+      "checked_on": "2026-12-23",
+      "basis": "published"
+     }
+    }
+   ],
+   "claims": null
+  }
+ },
+ "claims": {
+  "title": "IRDAI Handbook on Indian Insurance Statistics 2024-25, Table 44",
+  "source_url": "https://irdai.gov.in/documents/37343/825690/Handbook+on+Indian+Insurance+Statistics+2024-25.zip/c754826c-a24f-6adf-65d9-bba0e1bb8d2a?version=1.1&t=1770357151427&download=true",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "lines": {
+   "fire": [
+    "Fire insurance",
+    72.93
+   ],
+   "marine": [
+    "Marine insurance",
+    73.63
+   ],
+   "health": [
+    "Health and personal accident",
+    85.34
+   ],
+   "other": [
+    "The \"other segments\" group (everything except fire, marine, motor and health)",
+    68.62
+   ]
+  }
+ }
+}

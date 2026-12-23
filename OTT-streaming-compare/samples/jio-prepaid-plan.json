@@ -1,0 +1,151 @@
+{
+ "url": "https://www.jio.com/api/jio-mdmdata-service/mdmdata/recharge/plans?productType=mobility&billingType=1",
+ "category": "Popular Plans",
+ "subCategory": "Top Trending Plans",
+ "plan": {
+  "name": "200",
+  "amount": "200",
+  "id": "1032484",
+  "description": "Benefits: \n1) Unlimited 5G data with active base plan validity, \n2) 30GB  4G/5G data thereafter unlimited at 64Kbps.\n3) 15 Premium OTTs and Jio apps: YouTube Premium, Amazon PVME, JioHotstar Mobile + Hollywood, & OTTs Via JioTV: SonyLiv, Zee5, LionsGateplay, Discovery+, Sun NXT, FANCODE, Kancha Lakha, Planet Marathi, Chaupal, Hoichoi, Tarang Plus, Times Play.\n4) Premium live TV channels on mobile: JioStar, Sony Entertainment, SUN TV Network, Warner Bros. Discovery, ETV Channels and more\n5) Validity - 28 Days\nT&C Apply",
+  "primeData": {
+   "plan": "30GB + 15OTT + 100% Cashback|#E5F1F7|#0C5273",
+   "freeData": 0,
+   "freeDataUnits": "GB",
+   "totalFreeData": 0,
+   "totalPlanAmount": 0,
+   "planName1": "`",
+   "planName2": "200",
+   "offerBenefits1": "30",
+   "offerBenefits2": "GB",
+   "offerBenefits3": "28",
+   "offerBenefits4": "Days",
+   "subscriptions": "Z0200.svg~Z0071.svg~Z0127.svg|+12 more OTT",
+   "descChars": [
+    {
+     "name": "DESC_16",
+     "value": "5G"
+    }
+   ]
+  },
+  "primeFlag": "0",
+  "key": "1032484#1Z0002#Z0006RECHARGE1cb20",
+  "planName": "Rs200_30GB_OTT_28D",
+  "categoryLabel": "Popular Plans",
+  "misc": {
+   "subscriptions": [
+    {
+     "title": "YouTube Premium",
+     "image": "Z0200.svg"
+    },
+    {
+     "title": "Prime Video Mobile",
+     "image": "Z0071.svg"
+    },
+    {
+     "title": "JioHotstar",
+     "image": "Z0127.svg"
+    },
+    {
+     "title": "Sony LIV",
+     "image": "Z0073.svg"
+    },
+    {
+     "title": "ZEE 5",
+     "image": "Z0074.svg"
+    },
+    {
+     "title": "Lionsgate Play",
+     "image": "Z0125.svg"
+    },
+    {
+     "title": "Discovery+",
+     "image": "Z0115.svg"
+    },
+    {
+     "title": "Sun NXT",
+     "image": "Z0082.svg"
+    },
+    {
+     "title": "Kanccha Lannka",
+     "image": "Z0179.svg"
+    },
+    {
+     "title": "ETVWin",
+     "image": "Z0229.svg"
+    },
+    {
+     "title": "Chaupal",
+     "image": "Z0191.svg"
+    },
+    {
+     "title": "Hoichoi",
+     "image": "Z0113.svg"
+    },
+    {
+     "title": "FanCode",
+     "image": "Z0177.svg"
+    },
+    {
+     "title": "Times Play",
+     "image": "Z0230.svg"
+    },
+    {
+     "title": "Tarang Plus",
+     "image": "Z0231.svg"
+    },
+    {
+     "title": "JioTV",
+     "image": "ic_jiotv-n.svg"
+    }
+   ],
+   "notes": [
+    "Claim YouTube Premium & Amazon Prime Video Mobile Edition via MyJio.",
+    "Mobile subscription of  SonyLIV, Zee 5, SunNXT, Liongate Play, Discovery+, Kanccha Lannka, ETVWin, Chaupal, FanCode, Tarang Plus, Times Play & Hoichoi on JioTV.",
+    "Enjoy 1000+ live TV channels (JioStar, Sony, Sun TV, Warner Bros. Discovery, ETV & more; sports excluded) on JioTV.",
+    "JioMart: Get Rs. 200 JioMart Wallet.",
+    "Login to JioMart/JioHotstar App with your Jio Number to claim offer.",
+    "Kuku TV App subscription via coupon code credited in MyJio. Go to Coupons > My Winnings > Kuku TV Coupon ",
+    "District Offer:<ul><li>Flat Rs.150 off 2 movie tickets (min Rs.750) via District App. Claim coupons in MyJio > Coupons.T&Cs apply. </li></ul>",
+    "This pack contains Data only benefits.",
+    "<a href=\"https://www.jio.com/jcms/en-in/terms-conditions\">Click here</a> for coupon & OTT T&Cs."
+   ],
+   "star": [
+    "Then unlimited @ 64 Kbps",
+    "Unlimited 5G eligible on 1GB/day & 1.5GB/day active plans (up to 28 days) with a 5G device."
+   ],
+   "details": [
+    {
+     "header": "Pack validity",
+     "value": "28 Days"
+    },
+    {
+     "header": "Total data",
+     "value": "30 GB"
+    },
+    {
+     "header": "Data at high speed*",
+     "value": "30 GB"
+    }
+   ],
+   "priority": "notes"
+  },
+  "quantity": 0,
+  "transferEligibleflag": false,
+  "transferQuantity": 0,
+  "redeemEligibleflag": false,
+  "expiryDays": 0,
+  "wrapperPlan": false,
+  "postOverPreFlag": false,
+  "billingType": "1",
+  "upselling": false,
+  "filterKeys": {
+   "data": "30",
+   "validity": "28",
+   "validityRange": "1030",
+   "price": "200",
+   "priceRange": "149300",
+   "ott": "zee5,lionsgateplay,hotstar,jiotv,discovery,sony liv,hoichoi,prime video,fancode,sunnxt,true5g"
+  },
+  "voucherId": "1032484"
+ }
+}

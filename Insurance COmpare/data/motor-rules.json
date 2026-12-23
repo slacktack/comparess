@@ -1,0 +1,126 @@
+{
+ "idv_depreciation": {
+  "source_url": "https://www.sbigeneral.in/buy-online/uploads/policy_pdf/MotorprivateCarPolicyWording.pdf",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "pct_by_age": [
+   {
+    "age_upto_months": 6,
+    "depreciation_pct": 5
+   },
+   {
+    "age_upto_months": 12,
+    "depreciation_pct": 15
+   },
+   {
+    "age_upto_months": 24,
+    "depreciation_pct": 20
+   },
+   {
+    "age_upto_months": 36,
+    "depreciation_pct": 30
+   },
+   {
+    "age_upto_months": 48,
+    "depreciation_pct": 40
+   },
+   {
+    "age_upto_months": 60,
+    "depreciation_pct": 50
+   }
+  ],
+  "beyond_5_years": "agreed between insurer and owner",
+  "applies_to": "manufacturer listed selling price at policy start",
+  "note": "India Motor Tariff schedule as printed in insurer wording"
+ },
+ "no_claim_bonus": {
+  "source_url": "https://www.americanexpress.com/content/dam/amex/in/Insurance/car-insurance-policy-wordings-icici.pdf",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "applies_to": "own-damage premium only",
+  "slabs": [
+   {
+    "claim_free_years": 1,
+    "discount_pct": 20
+   },
+   {
+    "claim_free_years": 2,
+    "discount_pct": 25
+   },
+   {
+    "claim_free_years": 3,
+    "discount_pct": 35
+   },
+   {
+    "claim_free_years": 4,
+    "discount_pct": 45
+   },
+   {
+    "claim_free_years": 5,
+    "discount_pct": 50
+   }
+  ],
+  "note": "Lost on a claim unless an NCB-protect add-on applies"
+ },
+ "compulsory_pa_owner_driver": {
+  "source_url": "https://www.sbigeneral.in/buy-online/uploads/policy_pdf/MotorprivateCarPolicyWording.pdf",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "sum_insured": 1500000,
+  "premium": null,
+  "premium_null_reason": "Insurer-filed. IRDAI set Rs 750/year in 2018 per press reports only; not verified on a regulator page.",
+  "exemption": "Not required if owner already holds a PA cover of at least Rs 15 lakh (per press reports of the 2018-19 IRDAI direction)"
+ },
+ "four_layer_structure": {
+  "source_url": "https://irdai.gov.in/circulars",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "circular": "IRDAI/NL/CIR/MISC/145/11/2026, 2 Nov 2026",
+  "effective": "2026-12-15",
+  "applies_to": "private cars and two-wheelers",
+  "sections": [
+   {
+    "name": "Third-party liability",
+    "mandatory": true
+   },
+   {
+    "name": "Legal liability to occupants / pillion",
+    "mandatory": false
+   },
+   {
+    "name": "Personal accident: owner-insured",
+    "mandatory": true
+   },
+   {
+    "name": "Personal accident: occupants / other drivers",
+    "mandatory": false
+   },
+   {
+    "name": "Own damage",
+    "mandatory": false
+   }
+  ],
+  "note": "Premium must be shown per section; the TP gazette premium does not include the optional occupant liability section."
+ },
+ "own_damage_zones": {
+  "source_url": "https://www.acko.com/car-insurance/does-car-insurance-premium-change-according-to-different-regions",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "basis_note": "insurer article, not the tariff itself",
+  "zone_a": [
+   "Ahmedabad",
+   "Bengaluru",
+   "Chennai",
+   "Hyderabad",
+   "Kolkata",
+   "Mumbai",
+   "New Delhi",
+   "Pune"
+  ],
+  "zone_b": "all other places"
+ },
+ "own_damage_price": {
+  "premium": null,
+  "reason": "De-tariffed: each insurer prices own damage and discounts off the old tariff. Exact figure only from a quote for that vehicle."
+ }
+}

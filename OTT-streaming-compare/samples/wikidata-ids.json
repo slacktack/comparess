@@ -1,0 +1,21 @@
+{
+  "head" : {
+    "vars" : [ "f", "imdb", "nf" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "f" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q20762668"
+      },
+      "imdb" : {
+        "type" : "literal",
+        "value" : "tt5074352"
+      },
+      "nf" : {
+        "type" : "literal",
+        "value" : "80166185"
+      }
+    } ]
+  }
+}

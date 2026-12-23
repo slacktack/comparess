@@ -1,0 +1,174 @@
+{
+ "checked_on": "2026-12-23",
+ "health": {
+  "labels": [
+   "Initial waiting period",
+   "Pre-existing disease wait",
+   "Specific illness wait",
+   "Room rent limit",
+   "Co-payment",
+   "Sub-limits",
+   "Main exclusions",
+   "Maximum entry age",
+   "Renewal",
+   "No-claim bonus",
+   "Before and after hospital"
+  ],
+  "plans": {
+   "The New India Assurance Co. Ltd.": {
+    "title": "New India Mediclaim prospectus",
+    "source_url": "https://www.newindia.co.in/assets/docs/know-more/health/new-india-mediclaim-policy/Prospectus%20New%20India%20Mediclaim%20Policy0608.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "Initial waiting period": "30 days for illness. Accidents are covered from the start.",
+     "Pre-existing disease wait": "36 months of continuous cover.",
+     "Specific illness wait": "90 days: diabetes, hypertension, cardiac conditions. 24 months: cataract, hernia, piles, stones, ENT, renal failure and other listed conditions. 36 months: joint replacement for wear and tear, osteoarthritis, mental illness, macular degeneration, genetic disorders.",
+     "Room rent limit": "1% of cover per day, 2% for ICU. A costlier room also cuts doctor and theatre charges in proportion.",
+     "Co-payment": "20% if you pay the zone 2 price and are treated in zone 1 (not for accidents or sub-limited treatment). Optional 20% co-payment for a 15% discount.",
+     "Sub-limits": "Cataract: 20% of cover, at most Rs 50,000 per eye. Puberty and menopause disorders: 25%, after 24 months. Age-related macular degeneration: 10%, at most Rs 75,000, after 36 months. Genetic disorders and listed mental illnesses: 25%, after 36 months. Life support in a vegetative state: 10%, for 15 days. Modern treatments such as robotic surgery, immunotherapy and oral chemotherapy have their own limits (pages 12 and 13).",
+     "Main exclusions": "Outpatient treatment; cosmetic surgery; maternity and infertility (maternity is an optional cover); obesity surgery unless conditions are met; professional adventure sports; unproven treatment; dietary supplements; admission only for tests or rest.",
+     "Maximum entry age": "65 for a new policy. Children from 3 months.",
+     "Renewal": "For life, if renewed before expiry or within the 30-day grace period.",
+     "No-claim bonus": "Cover rises 25% for each claim-free year, up to 50%.",
+     "Before and after hospital": "30 days before and 60 days after."
+    }
+   }
+  }
+ },
+ "term": {
+  "labels": [
+   "Waiting period",
+   "Exclusions",
+   "Maximum entry age",
+   "Maturity age and value",
+   "Payout",
+   "Renewal and lapse",
+   "Grace and free look"
+  ],
+  "plans": {
+   "Pramerica Life": {
+    "title": "Saral Jeevan Bima brochure, December 2024",
+    "source_url": "https://pramericalife.in/admin/assets/fileUpload/1740389925-PRAMERICA_LIFE_SARAL%20JEEVAN_BIMA_2024_DEC_BROCHURE_V5.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "Waiting period": "45 days. Only accidental death pays the cover in that time; other deaths get premiums back without taxes.",
+     "Exclusions": "Suicide within 12 months of start or revival: 80% of premiums paid is returned.",
+     "Maximum entry age": "65.",
+     "Maturity age and value": "Cover ends by age 70. Nothing is paid if you outlive the term, and there is no surrender value or loan.",
+     "Payout": "Lump sum: the highest of 10 times the yearly premium, 105% of premiums paid, or the cover amount.",
+     "Renewal and lapse": "Term of 5 to 40 years. A lapsed policy can be revived within 5 years, with interest.",
+     "Grace and free look": "30 days grace (15 if paying monthly). 30 days to return the policy."
+    }
+   },
+   "PMJJBY": {
+    "title": "PMJJBY scheme rules, from June 2022",
+    "source_url": "https://jansuraksha.gov.in/Files/PMJJBY/English/Rules.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "Waiting period": "30 days for new joiners; only accidental death is paid in that time.",
+     "Exclusions": "None other than the 30-day waiting period is stated in the rules.",
+     "Maximum entry age": "50.",
+     "Maturity age and value": "Cover ends at 55. Nothing is paid if you outlive it.",
+     "Payout": "Rs 2 lakh on death from any cause.",
+     "Renewal and lapse": "One year, 1 June to 31 May, renewed by auto-debit. It lapses if the account has too little money."
+    }
+   }
+  }
+ },
+ "travel": {
+  "labels": [
+   "Deductible",
+   "Main limits",
+   "Pre-existing disease",
+   "Co-payment",
+   "Main exclusions",
+   "Maximum entry age",
+   "Extension"
+  ],
+  "plans": {
+   "The New India Assurance Co. Ltd.": {
+    "title": "Overseas Travel Ease prospectus",
+    "source_url": "https://www.newindia.co.in/assets/docs/know-more/travel/overseas-travel-policy/Prospectus%20-%20Overseas%20Travel%20Ease%20Policy%20(Business%20%26%20Holiday)2611.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "Deductible": "USD 100 on each medical claim; USD 200 on personal liability.",
+     "Pre-existing disease": "Not covered.",
+     "Co-payment": "If you have an existing disease and the hospital bill is not itemised: 5% up to age 60, 10% from 61.",
+     "Main exclusions": "Existing conditions; travel against medical advice or to get treatment; suicide, self-injury, anxiety or depression; alcohol or drugs; war and terrorism; military service; crime or riot; pregnancy.",
+     "Maximum entry age": "90. Above 70 the claim limit for any one incident is lower.",
+     "Extension": "Up to 180 days, extendable once by up to 180 more.",
+     "Main limits": "Medical: the cover amount. Dental USD 100 to 500, accident death or disability USD 2,500 to 50,000, checked-in baggage USD 300 to 1,000, baggage delay USD 25 to 200, personal liability USD 12,500 to 250,000, trip cancellation USD 200 to 750; each rises with the cover amount."
+    }
+   }
+  }
+ },
+ "accident": {
+  "labels": [
+   "What it pays",
+   "Waiting period",
+   "Main exclusions",
+   "Maximum entry age",
+   "Renewal",
+   "No-claim bonus"
+  ],
+  "plans": {
+   "Universal Sompo General Insurance Co. Ltd.": {
+    "title": "Saral Suraksha Bima prospectus",
+    "source_url": "https://universalsompo.com/assets/file/saral-suraksha-bima/saral-suraksha-bima-prospectus.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "What it pays": "Base cover: accidental death and permanent total or partial disablement. Temporary disablement and hospital bills are extra options.",
+     "Main exclusions": "War; suicide or self-injury; being under alcohol or drugs; flying other than as a passenger; breaking the law with criminal intent; professional hazardous or adventure sports; nuclear risks.",
+     "Maximum entry age": "100.",
+     "Renewal": "For life; a one-year policy.",
+     "No-claim bonus": "Cover rises 5% for each claim-free year, up to 50%."
+    }
+   },
+   "Bajaj Allianz General Insurance Co. Ltd.": {
+    "title": "Saral Suraksha Bima policy wording",
+    "source_url": "https://www.bajajgeneralinsurance.com/download-documents/health-insurance/Saral-Suraksha-Bima/Saral-Suraksha-Bima-PW.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "What it pays": "Base cover: accidental death and permanent total or partial disablement, if it happens within 12 months of the accident. Temporary disablement and hospital bills (to 10% of cover) are extra options.",
+     "Main exclusions": "War; suicide or self-injury; being under alcohol or drugs; flying other than as a passenger; breaking the law with criminal intent; professional hazardous or adventure sports; nuclear risks.",
+     "Maximum entry age": "At least 70; the insurer may allow more.",
+     "Renewal": "One-year policy. It ends after the full cover is paid for death or total disablement.",
+     "No-claim bonus": "Cover rises 5% for each claim-free year, up to 50%."
+    }
+   },
+   "PMSBY": {
+    "title": "PMSBY scheme rules, from June 2022",
+    "source_url": "https://jansuraksha.gov.in/Files/PMSBY/English/Rules.pdf",
+    "checked_on": "2026-12-23",
+    "basis": "published",
+    "values": {
+     "What it pays": "Rs 2 lakh for death or total disablement, Rs 1 lakh for partial disablement, from an accident.",
+     "Maximum entry age": "70.",
+     "Renewal": "One year, 1 June to 31 May, renewed by auto-debit. Cover ends at 70."
+    }
+   }
+  }
+ },
+ "motor": {
+  "title": "New India standard liability-only policy, private car and two-wheeler",
+  "source_url": "https://www.newindia.co.in/assets/docs/know-more/motor/STANDARD%20FORM%20FOR%20PRIVATE%20CAR%20LIABILITY%20ONLY%20POLICY.pdf",
+  "checked_on": "2026-12-23",
+  "basis": "published",
+  "not_paid": [
+   "Any damage to or theft of your own vehicle.",
+   "Damage to property that belongs to you or is in your care. Damage to other people's property is paid only up to the limit on your policy schedule.",
+   "Injury to passengers or pillion riders, and to your own employees, beyond what the Motor Vehicles Act requires.",
+   "Claims while the vehicle is used outside its permitted use, or driven by someone not allowed to drive it.",
+   "Liability you accepted under a contract.",
+   "War and nuclear risks.",
+   "Owner-driver accident cover does not pay for suicide or self-injury, or an accident under alcohol or drugs."
+  ],
+  "two_wheeler_url": "https://www.newindia.co.in/assets/docs/know-more/motor/STANDARD%20FORM%20FOR%20TWO%20WHEELER%20LIABILITY%20ONLY%20POLICY.pdf"
+ }
+}

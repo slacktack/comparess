@@ -1,0 +1,25 @@
+{
+ "source_url": "https://mirajcinemas.com/api/v1.0/webapp/now-showing",
+ "method": "POST {}",
+ "checked_on": "2026-12-23",
+ "data": [
+  {
+   "Film_strCode": "HO00012689",
+   "Film_strTitle": "Athimanoharam (Malayalam)",
+   "language_name": "Malayalam",
+   "Film_strCensor": "U/A"
+  },
+  {
+   "Film_strCode": "HO00012690",
+   "Film_strTitle": "King (Hindi)",
+   "language_name": "Hindi",
+   "Film_strCensor": "U/A"
+  },
+  {
+   "Film_strCode": "HO00012691",
+   "Film_strTitle": "King (Atmos) (Hindi)",
+   "language_name": "Hindi",
+   "Film_strCensor": "U/A"
+  }
+ ]
+}

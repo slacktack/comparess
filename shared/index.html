@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-IN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>New Compares</title>
+<link rel="stylesheet" href="/shared/ui.css">
+<style>
+  .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: 0; margin: 2rem 0 0; list-style: none; }
+  .doors a { display: flex; flex-direction: column; gap: .4rem; height: 100%; padding: 1.25rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: 8px; text-decoration: none; }
+  .doors a:hover { background: var(--marker); }
+  .doors b { font-size: 1.5rem; line-height: 1.15; font-stretch: 85%; }
+  .doors span { max-width: 38ch; }
+  .doors .logos { display: flex; gap: .75rem; margin-top: auto; padding-top: .75rem; }
+  .doors .logos:empty { display: none; }
+  .doors .logo { width: 48px; height: 32px; margin: 0; background: #fff; }
+</style>
+<header class="top"></header>
+<main>
+  <h1>See the whole bill before you pay it</h1>
+  <p class="lede">Set your place once and every page uses it. GST, fees and card offers are counted, and each price links to where it came from.</p>
+  <form class="ask" onsubmit="return false"><div data-location></div></form>
+  <ul class="doors">
+    <li><a href="/broadband/"><b>Broadband</b><span>Every plan at your pincode, and what it really costs a month.</span><span class="logos" data-logos="Jio,Airtel,Tata Play Fiber,Hathway"></span></a></li>
+    <li><a href="/tickets/"><b>Movies</b><span>Live seats and prices at cinemas near you, with your card offer taken off.</span><span class="logos" data-logos="PVR INOX,Cinepolis,BookMyShow"></span></a></li>
+    <li><a href="/fuel/"><b>Fuel and EV charging</b><span>Prices around you, the cheapest place to fill, and where to stop on a trip.</span><span class="logos" data-logos="IndianOil,HPCL,Shell,Nayara"></span></a></li>
+    <li><a href="/insurance/"><b>Insurance</b><span>Published premiums, claims records and the exclusions that matter.</span><span class="logos" data-logos="The New India Assurance Co. Ltd.,Star Health &amp; Allied Insurance Co. Ltd.,HDFC Life,Niva Bupa Health Insurance Co. Ltd."></span></a></li>
+    <li><a href="/ott/"><b>Streaming</b><span>Search a film or series, see who has it, and the cheapest way to watch.</span><span class="logos" data-logos="Netflix,Prime Video,Apple TV,Discovery+"></span></a></li>
+  </ul>
+</main>
+<script type="module">
+  import { logo } from '/shared/ui.js';
+  for (const row of document.querySelectorAll('[data-logos]')) row.innerHTML = row.dataset.logos.split(',').map(logo).join('');
+</script>
+</html>

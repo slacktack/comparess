@@ -1,0 +1,11 @@
+{
+  "name": "new-compares",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "build": "node build.mjs",
+    "test": "node --test \"**/*.test.mjs\""
+  }
+}

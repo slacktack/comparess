@@ -1,0 +1,234 @@
+import { readFileSync } from 'node:fs';
+import { fetchText as sharedFetch, UserError } from '../shared/http.mjs';
+import { locate as sharedLocate, distanceKm } from '../shared/geo.mjs';
+import { BASE, CITY_SITEMAP, citiesUrl, cityCentre, cityName, citySlugs, matchCity, movieList, movieShows } from './district.mjs';
+import { CHAINS, chainOf, directUrl, findSection, matchFilms, matchTiming, parseLayout } from './direct.mjs';
+import { benefit, judge, liveOffers, offerNames, quote, platformName } from './pricing.mjs';
+
+const OFFERS = JSON.parse(readFileSync(new URL('./data/offers.json', import.meta.url))).offers;
+export const BLOCKED = [
+  { platform: 'bookmyshow', name: 'BookMyShow', url: 'https://in.bookmyshow.com/', reason: 'Price not available here. The site blocks automated requests.' },
+  { platform: 'pvrinox', name: 'PVR INOX direct', url: 'https://www.pvrcinemas.com/', reason: "Price not available here. Its data only answers its own web app." },
+  { platform: 'cinepolis', name: 'Cinepolis direct', url: 'https://cinepolisindia.com/', reason: 'Price not available here. The site blocks automated requests.' },
+];
+const istToday = () => new Date(Date.now() + 19800e3).toISOString().slice(0, 10);
+
+function match(value, pattern, message) {
+  if (!pattern.test(value ?? '')) throw new UserError(message);
+  return value;
+}
+const citySlug = v => match(v, /^[a-z0-9-]{2,60}$/, 'Pick a city first.');
+const movieId = v => match(v, /^\d{1,9}$/, 'Pick a movie from the list.');
+const fee = v => (v == null || v === '' ? null : Number(match(v, /^\d{1,4}(\.\d{1,2})?$/, 'Type the fee as an amount in rupees, such as 70.80.')));
+
+// Beyond this the located point is clearly not where the user means to watch.
+const FAR_KM = 150;
+
+export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, today = istToday, now = () => Date.now() } = {}) {
+  const get = (url, ttl = 180, opts = {}) => fetchText(url, { ttl, gap: 1000, ...opts });
+  const slugs = async () => citySlugs(await get(CITY_SITEMAP, 86400));
+  const down = (name, err, url) => ({ name, url, reason: err.message });
+  const layouts = new Map(), timings = new Map();
+
+  async function movieFor(city, id) {
+    if (!(await slugs()).has(city)) throw new UserError('District does not list that city. Pick one from the city list.');
+    const html = await get(citiesUrl(city));
+    const movie = movieList(html, city).find(m => m.id === id);
+    if (!movie) throw new UserError('That movie is not in the list for this city any more. Search the city again.');
+    return { movie, centre: cityCentre(html) };
+  }
+
+  async function districtShow(movie, showId) {
+    for (const cinema of movieShows(await get(movie.url)).cinemas) {
+      const show = cinema.shows.find(s => s.id === showId);
+      if (show) return { cinema, show };
+    }
+    throw new UserError('That show is no longer listed. Load the shows again.');
+  }
+
+  // Finds the chain's own session for a District show. Kept 10 minutes: the session list is megabytes.
+  async function findTiming(chain, movie, cinema, show) {
+    const key = `${chain} ${show.id}`;
+    const hit = timings.get(key);
+    if (hit && hit.until > now()) return hit.timing;
+    const post = { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } };
+    const films = matchFilms(JSON.parse(await get(directUrl(chain, 'now-showing'), 180, post)).data ?? [], movie.name, show);
+    if (!films.length) throw new Error('Could not match this film on the chain’s own site.');
+    for (const film of films) {
+      const code = String(film.Film_strCode).replace(/[^A-Za-z0-9]/g, '');
+      const data = JSON.parse(await get(directUrl(chain, `session/${code}/${show.date}`), 180, { timeout: 45000 })).data;
+      const timing = matchTiming(data, cinema, show);
+      if (!timing) continue;
+      if (timings.size > 500) timings.clear();
+      timings.set(key, { timing, until: now() + 600e3 });
+      return timing;
+    }
+    throw new Error('Could not match this cinema and show time on the chain’s own site.');
+  }
+
+  async function directMap(chain, movie, cinema, show) {
+    const timing = await findTiming(chain, movie, cinema, show);
+    const source_url = directUrl(chain, `seat_layout/${timing.sessionId}/${String(timing.cinemaId).replace(/[^A-Za-z0-9]/g, '')}`);
+    const hit = layouts.get(source_url);
+    if (hit && hit.until > now()) return hit.map;
+    const layout = parseLayout(JSON.parse(await get(source_url, 0)).data);
+    if (!layout) throw new Error('The chain’s own site sent no seat positions for this show.');
+    const map = { ...layout, platform: chain, name: CHAINS[chain].name, url: CHAINS[chain].home, source_url, read_at: new Date(now()).toISOString() };
+    if (layouts.size > 200) layouts.clear();
+    layouts.set(source_url, { map, until: now() + 180e3 });
+    return map;
+  }
+
+  // "0-2-14" is section 0, row 2, grid column 14.
+  function pickedSeats(map, ids) {
+    const counts = new Map();
+    for (const id of ids) {
+      const [s, r, col] = id.split('-').map(Number);
+      const section = map.sections[s], row = section?.rows[r], seat = row?.seats.find(x => x.col === col);
+      if (!seat || !section.price) throw new UserError('One of those seats is not on this map. Load the show again.');
+      if (seat.status !== 'free') throw new UserError(`Row ${row.name}, seat ${seat.n} is not free any more. Pick another seat.`);
+      counts.set(section, (counts.get(section) ?? 0) + 1);
+    }
+    return [...counts].map(([section, count]) => ({ label: section.label, price: section.price, tax: section.tax, count }));
+  }
+
+  return {
+    async cities() {
+      try {
+        return { cities: [...await slugs()].map(slug => ({ slug, name: cityName(slug) })).sort((a, b) => a.name.localeCompare(b.name)), unavailable: [] };
+      } catch (err) { return { cities: [], unavailable: [down('District', err, `${BASE}/movies/`)] }; }
+    },
+
+    async movies({ q = '', city = '' }) {
+      if (!q.trim() && !city.trim()) throw new UserError('Enter a pincode, an address or coordinates, or pick a city.');
+      if (q.length > 200 || city.length > 60) throw new UserError('That is too long.');
+      let place = null;
+      if (q.trim()) {
+        try { place = await locate(q); } catch (err) { if (!city.trim()) throw err; }
+      }
+      let known;
+      try { known = await slugs(); } catch (err) { return { movies: [], unavailable: [down('District', err, `${BASE}/movies/`)] }; }
+      const located = matchCity(known, [place?.city, place?.district, place?.state]);
+      const slug = city.trim() ? (known.has(city) ? city : matchCity(known, [city])) : located;
+      if (!slug) throw new UserError(city.trim() ? 'District does not list that city. Pick one from the city list.' : `District lists no city called "${place?.city}". Pick the nearest big city from the city list.`);
+      const out = { city: slug, city_name: cityName(slug), from: located, point: place?.lat != null ? { lat: place.lat, lon: place.lon } : null, movies: [], unavailable: [] };
+      try { out.movies = movieList(await get(citiesUrl(slug)), slug); } catch (err) { out.unavailable.push(down('District', err, citiesUrl(slug))); }
+      return out;
+    },
+
+    async shows({ city, movie, lat, lon, from }) {
+      const { movie: picked, centre } = await movieFor(citySlug(city), movieId(movie));
+      let point = lat && lon ? { lat: Number(lat), lon: Number(lon) } : null;
+      if (point && !(point.lat >= 6 && point.lat <= 38 && point.lon >= 68 && point.lon <= 98)) throw new UserError('Those coordinates are outside India.');
+      const out = { movie: picked, info: {}, cinemas: [], languages: [], origin: null, distance_note: null, blocked: BLOCKED,
+        unavailable: [], source: { basis: 'live', source_url: picked.url, checked_on: today() } };
+      try {
+        const data = movieShows(await get(picked.url));
+        const places = data.cinemas.filter(c => c.lat != null && c.lon != null);
+        const elsewhere = point && ((from && from !== city) || (places.length && Math.min(...places.map(c => distanceKm(point, c))) > FAR_KM));
+        if (point && !elsewhere) out.origin = { ...point, kind: 'you' };
+        else if (centre) {
+          out.origin = { lat: centre.lat, lon: centre.lon, kind: 'centre' };
+          out.distance_note = `Distances are from central ${cityName(city)}.`;
+        }
+        Object.assign(out, { languages: data.languages, info: data.movie });
+        out.cinemas = data.cinemas
+          .map(c => ({ ...c, km: out.origin && c.lat != null && c.lon != null ? Math.round(distanceKm(out.origin, c) * 10) / 10 : null }))
+          .sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity) || a.name.localeCompare(b.name));
+      } catch (err) { out.unavailable.push(down('District', err, picked.url)); }
+      return out;
+    },
+
+    async seats({ city, movie, show }) {
+      const showId = match(show, /^\d{1,10}-\d{1,10}$/, 'Pick a show.');
+      const { movie: picked } = await movieFor(citySlug(city), movieId(movie));
+      let found;
+      try { found = await districtShow(picked, showId); } catch (err) {
+        if (err instanceof UserError) throw err;
+        return { map: null, sections: [], unavailable: [down('District', err, picked.url)] };
+      }
+      const chain = chainOf(found.cinema.name);
+      const out = { cinema: found.cinema.name, show: found.show, link: found.show.link ?? picked.url, sections: found.show.areas, map: null, unavailable: [],
+        source: { basis: 'live', source_url: picked.url, checked_on: today() } };
+      if (chain) {
+        try { out.map = await directMap(chain, picked, found.cinema, found.show); }
+        catch (err) { out.unavailable.push(down(CHAINS[chain].name, err, CHAINS[chain].home)); }
+      }
+      return out;
+    },
+
+    async offers() {
+      const live = liveOffers(OFFERS, today());
+      const names = offerNames(live);
+      return { offers: live.map(o => ({ id: o.id, name: names.get(o.id), platform: platformName(o.platform), key: o.platform,
+        bank: o.provider, card: o.instrument.replace(/ (Kotak )?credit card.*/, ''), benefit: benefit(o), image: o.image ?? null })) };
+    },
+
+    // Either seats (ids from the seat map) or picks ("code:count" per District section).
+    async price(p) {
+      const city = citySlug(p.city), id = movieId(p.movie);
+      const showId = match(p.show, /^\d{1,10}-\d{1,10}$/, 'Pick a show.');
+      let ids = null, picks = null;
+      if (p.seats) {
+        ids = match(p.seats, /^\d{1,2}-\d{1,3}-\d{1,3}(,\d{1,2}-\d{1,3}-\d{1,3}){0,9}$/, 'Pick 1 to 10 seats.').split(',');
+        if (new Set(ids).size !== ids.length) throw new UserError('The same seat was picked twice.');
+      } else {
+        picks = match(p.picks, /^[A-Za-z0-9_]{1,12}:([1-9]|10)(,[A-Za-z0-9_]{1,12}:([1-9]|10)){0,9}$/, 'Pick a seat section and 1 to 10 tickets.')
+          .split(',').map(x => x.split(':'));
+        if (picks.reduce((n, [, c]) => n + Number(c), 0) > 10) throw new UserError('Choose 1 to 10 tickets.');
+      }
+      // A saved card whose offer has since been removed is ignored.
+      const cards = String(p.cards ?? '').split(',');
+      const live = liveOffers(OFFERS, today());
+      const held = live.filter(o => cards.includes(o.id)), names = offerNames(live);
+      const fees = { district: fee(p.fee_district), miraj: fee(p.fee_miraj), moviemax: fee(p.fee_moviemax) };
+      const { movie } = await movieFor(city, id);
+
+      let cinema, show;
+      try { ({ cinema, show } = await districtShow(movie, showId)); } catch (err) {
+        if (err instanceof UserError) throw err;
+        return { options: [], unavailable: [down('District', err, movie.url)] };
+      }
+      const option = (platform, name, url, source_url, items) => ({
+        platform, name, url, items, source: { basis: 'live', source_url, checked_on: today() },
+        ...quote({ items, fee: fees[platform], offers: held, names, platform, date: show.date, today: today() }),
+        cards: Object.fromEntries(live.map(o => judge(o, { platform, prices: items.flatMap(i => Array(i.count).fill(i.price)), date: show.date, today: today() }))
+          .filter(r => r.offer.platform === platform).map(r => [r.offer.id, { saving: r.saving, reason: r.reason }])),
+      });
+      const chain = chainOf(cinema.name);
+      const unavailable = [], options = [];
+      let map = null;
+      if (chain) {
+        try { map = await directMap(chain, movie, cinema, show); }
+        catch (err) { unavailable.push(down(CHAINS[chain].name, err, CHAINS[chain].home)); }
+      }
+      if (ids && !map) throw new UserError('The seat map for this show cannot be read now. Pick a section instead.');
+
+      const wanted = ids ? pickedSeats(map, ids) : picks.map(([code, count]) => {
+        const area = show.areas.find(a => a.code === code);
+        if (!area) throw new UserError('That seat section is no longer listed. Load the show again.');
+        return { label: area.label, price: area.price, count: Number(count) };
+      });
+
+      // District by section name; the direct figures come from the map itself.
+      const fromDistrict = wanted.map(w => {
+        const area = ids ? findSection(show.areas, w.label) : w;
+        return area?.price > 0 ? { label: w.label, price: area.price, count: w.count } : null;
+      });
+      if (fromDistrict.every(Boolean)) options.push(option('district', 'District', show.link ?? movie.url, movie.url, fromDistrict));
+      else unavailable.push({ name: 'District', url: show.link ?? movie.url, reason: 'No published price for one of these sections, or District names it differently.' });
+      if (map) {
+        const fromChain = ids ? wanted : wanted.map(w => {
+          const s = findSection(map.sections, w.label);
+          return s && { label: w.label, price: s.price, tax: s.tax, count: w.count };
+        });
+        if (fromChain.every(Boolean)) options.push(option(map.platform, map.name, map.url, map.source_url, fromChain));
+        else unavailable.push({ name: map.name, url: map.url, reason: 'This section has a different name or several prices on the chain’s own site.' });
+      }
+      options.sort((a, b) => a.slip.total - b.slip.total);
+      return { movie: movie.name, cinema: cinema.name, show, options, unavailable };
+    },
+  };
+}
+
+export default createRoutes();

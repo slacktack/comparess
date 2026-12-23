@@ -1,0 +1,134 @@
+{
+ "public": [
+  {
+   "operator": "BPCL eDrive",
+   "plan": "flat, all India, promotional",
+   "rate_inr_per_kwh_excl_gst": 14,
+   "gst_percent": 18,
+   "session_fee_inr": null,
+   "idle_fee_inr_per_min": null,
+   "fee_reason": "not published",
+   "source_url": "https://www.bharatpetroleum.in/our-businesses/fuels-and-services/edrive",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "operator": "Jio-bp pulse",
+   "plan": "Festive Max Pack subscription",
+   "rate_inr_per_kwh_excl_gst": 18.25,
+   "gst_percent": 18,
+   "session_fee_inr": null,
+   "idle_fee_inr_per_min": null,
+   "fee_reason": "not published",
+   "pack_kwh": 600,
+   "validity_days": 150,
+   "source_url": "https://www.jiobp.com/products-and-services/ev-charging",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Subscription rate, not pay-as-you-go. Jio-bp FAQ: GST 18% extra."
+  },
+  {
+   "operator": "Jio-bp pulse",
+   "plan": "Festive Lite Pack subscription",
+   "rate_inr_per_kwh_excl_gst": 19.75,
+   "gst_percent": 18,
+   "session_fee_inr": null,
+   "idle_fee_inr_per_min": null,
+   "fee_reason": "not published",
+   "pack_kwh": 300,
+   "validity_days": 90,
+   "source_url": "https://www.jiobp.com/products-and-services/ev-charging",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Subscription rate, not pay-as-you-go."
+  }
+ ],
+ "home": [
+  {
+   "state": "Delhi",
+   "licensee": "BRPL/BYPL/TPDDL/NDMC domestic",
+   "slabs": [
+    [
+     200,
+     3
+    ],
+    [
+     400,
+     4.5
+    ],
+    [
+     800,
+     6.5
+    ],
+    [
+     1200,
+     7
+    ],
+    [
+     null,
+     8
+    ]
+   ],
+   "excludes": "fixed charges, PPAC surcharge, electricity duty, subsidy",
+   "source_url": "https://www.bsesdelhi.com/documents/55701/92678/Tariff_Schedule_for_FY_2021_22.pdf/e862f0b1-cbfe-2f63-84b1-e478c5021a0e?t=1633426006962",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "FY 2021-22 schedule; check for a newer order."
+  },
+  {
+   "state": "Maharashtra",
+   "licensee": "Tata Power-D Mumbai residential FY2026-27",
+   "slabs": [
+    [
+     100,
+     4.3
+    ],
+    [
+     300,
+     7.1
+    ],
+    [
+     500,
+     11.64
+    ],
+    [
+     null,
+     12.64
+    ]
+   ],
+   "excludes": "fixed charges, duty, fuel surcharge",
+   "source_url": "https://merc.gov.in/wp-content/uploads/2025/03/Press-Note_MYT-Order_TPC_English.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  }
+ ],
+ "station_supply": [
+  {
+   "state": "Delhi",
+   "voltage": "LT",
+   "rate_inr_per_kwh": 4.5,
+   "source_url": "https://www.bsesdelhi.com/documents/55701/92678/Tariff_Schedule_for_FY_2021_22.pdf/e862f0b1-cbfe-2f63-84b1-e478c5021a0e?t=1633426006962",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Price the charging operator pays, not the driver."
+  },
+  {
+   "state": "Delhi",
+   "voltage": "HT",
+   "rate_inr_per_kvah": 4,
+   "source_url": "https://www.bsesdelhi.com/documents/55701/92678/Tariff_Schedule_for_FY_2021_22.pdf/e862f0b1-cbfe-2f63-84b1-e478c5021a0e?t=1633426006962",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "state": "Maharashtra",
+   "licensee": "Tata Power-D Mumbai FY2026-27",
+   "voltage": "HT",
+   "rate_inr_per_unit": 7.61,
+   "source_url": "https://merc.gov.in/wp-content/uploads/2025/03/Press-Note_MYT-Order_TPC_English.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "Supply to operator; includes wheeling."
+  }
+ ]
+}

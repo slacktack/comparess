@@ -1,0 +1,25 @@
+{
+ "source_url": "https://moviemax.co.in/api/v1.0/webapp/now-showing",
+ "method": "POST {}",
+ "checked_on": "2026-12-23",
+ "data": [
+  {
+   "Film_strCode": "MM00004036",
+   "Film_strTitle": "3D AVENGERS: DOOMSDAY (HINDI)",
+   "language_name": "Hindi",
+   "Film_strCensor": "U/A"
+  },
+  {
+   "Film_strCode": "MM00004123",
+   "Film_strTitle": "KING (HINDI)",
+   "language_name": "Hindi",
+   "Film_strCensor": "U/A"
+  },
+  {
+   "Film_strCode": "HO00000847",
+   "Film_strTitle": "AGENT (TELUGU)",
+   "language_name": "Telugu",
+   "Film_strCensor": "U/A"
+  }
+ ]
+}

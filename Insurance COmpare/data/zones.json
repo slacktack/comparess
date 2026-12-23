@@ -1,0 +1,48 @@
+{
+ "note": "Health zones are per insurer. Never reuse one insurer zone list for another.",
+ "health": [
+  {
+   "insurer": "The New India Assurance Co. Ltd.",
+   "product": "New India Mediclaim",
+   "zones": {
+    "1": [
+     "state:Maharashtra",
+     "state:Gujarat"
+    ],
+    "2": "rest of India"
+   },
+   "source_url": "https://www.newindia.co.in/assets/docs/know-more/health/new-india-mediclaim-policy/Premium%20Chart%20New%20India%20Mediclaim.pdf",
+   "checked_on": "2026-12-23",
+   "basis": "published"
+  },
+  {
+   "insurer": "Aditya Birla Health",
+   "zones": {
+    "1": [
+     "Delhi/NCR",
+     "Mumbai",
+     "Navi Mumbai",
+     "Thane",
+     "Kalyan"
+    ],
+    "2": [
+     "Hyderabad",
+     "Secunderabad",
+     "Bengaluru",
+     "Kolkata",
+     "Ahmedabad",
+     "Vadodara",
+     "Surat",
+     "Chennai",
+     "Pune"
+    ],
+    "3": "rest of India"
+   },
+   "source_url": "https://www.adityabirlacapital.com/healthinsurance/health-insurance-guide/zonal-health-insurance-decoded",
+   "checked_on": "2026-12-23",
+   "basis": "published",
+   "note": "insurer guide page; may differ by product"
+  }
+ ],
+ "motor_own_damage": "see motor-rules.json own_damage_zones"
+}

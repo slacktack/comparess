@@ -1,0 +1,6 @@
+AHMEDABAD,Unlimited Plan,UN 200 Mbps,200 Mbps Plans,200 Mbps,1112,3.5 TB/Month,30 days,200 Mbps,204800,30,2 Mbps,
+AHMEDABAD,Unlimited Plan,UN 200 Mbps,200 Mbps Plans,200 Mbps,2749,3.5 TB/Month,90 days,200 Mbps,204800,90,2 Mbps,
+AHMEDABAD,Unlimited Plan,UN 200 Mbps,200 Mbps Plans,200 Mbps,4598,3.5 TB/Month,180 days,200 Mbps,204800,180,2 Mbps,
+AHMEDABAD,Unlimited Plan,UN 200 Mbps,200 Mbps Plans,200 Mbps,9099,3.5 TB/Month,360 days,200 Mbps,204800,360,2 Mbps,
+AHMEDABAD,Unlimited Plan,UN 100 Mbps,100 Mbps Plans,100 Mbps,876,3.5 TB/Month,30 days,100 Mbps,102400,30,2 Mbps,
+AHMEDABAD,Unlimited Plan,UN 100 Mbps,100 Mbps Plans,100 Mbps,2628,3.5 TB/Month,90 days,100 Mbps,102400,90,2 Mbps,

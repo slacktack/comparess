@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { bill, percent, round } from './money.mjs';
+import { parsePoint, distanceKm, suggest } from './geo.mjs';
+import { server } from '../server.mjs';
+
+test('money is exact to the paisa', () => {
+  assert.equal(round(1.005), 1.01);
+  assert.equal(round(-1.005), -1.01);
+  assert.equal(percent(499, 18), 89.82);
+  assert.equal(bill([{ label: 'a', amount: 0.1 }, { label: 'b', amount: 0.2 }]).total, 0.3);
+  assert.throws(() => bill([{ label: 'x', amount: null }]));
+});
+
+test('coordinates', () => {
+  assert.deepEqual(parsePoint('12.97, 77.59'), { lat: 12.97, lon: 77.59 });
+  assert.equal(parsePoint('MG Road, Bengaluru'), null);
+  assert.throws(() => parsePoint('51.5, -0.12'), /outside India/);
+  assert.ok(Math.abs(distanceKm({ lat: 28.61, lon: 77.21 }, { lat: 19.08, lon: 72.88 }) - 1150) < 20);
+});
+
+test('server serves pages and refuses to leave its folders', async t => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const status = async p => (await fetch(base + p)).status;
+  assert.equal(await status('/'), 200);
+  assert.equal(await status('/shared/ui.css'), 200);
+  assert.equal(await status('/shared/..%2fpackage.json'), 404);
+  assert.equal(await status('/broadband/..%2fdata%2fplans.json'), 404);
+  assert.equal(await status('/api/geo/constructor'), 404);
+  assert.equal(await status('/api/geo/locate?q=1'), 400);
+});
+
+test('place suggestions come from the stored pincode list', () => {
+  assert.equal(suggest('560034')[0].main, '560034');
+  assert.ok(suggest('5600').length === 8 && suggest('5600').every(p => p.main.startsWith('5600')));
+  assert.ok(suggest('korama').some(p => /^Koramangala, Bengaluru 560\d{3}$/.test(p.text)));
+  assert.ok(suggest('koramangala bengaluru').length);
+  assert.equal(suggest('Bangalore')[0].main, 'Bengaluru');
+  assert.deepEqual(suggest('12.97, 77.59'), []);
+  assert.deepEqual(suggest('a'), []);
+});

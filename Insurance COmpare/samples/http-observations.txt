@@ -1,0 +1,9 @@
+# GET https://www.bimasugam.co.in/robots.txt -> 200 (2026-12-23)
+User-agent: *
+Allow: /
+
+Sitemap: https://www.bimasugam.co.in/sitemap.xml
+
+# GET https://www.bimasugam.co.in/ and /sitemap-en.xml -> 404, 9284-byte Next.js page
+
+# GET https://www.policybazaar.com/robots.txt -> 403 Access Denied (stopped there)
