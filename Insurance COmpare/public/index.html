@@ -8,12 +8,22 @@
   .find { display: block; max-width: 30rem; margin-top: 1.5rem; }
   .find input { width: 100%; }
   .who { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
-  .who button:not([aria-pressed=true]), ul.kinds button { background: transparent; color: var(--ink); }
-  ul.kinds { list-style: none; padding: 0; margin: .5rem 0 1.5rem; }
-  ul.kinds li { margin: .4rem 0; }
-  ul.kinds button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; width: 100%; text-align: left; }
-  ul.kinds button small { font-weight: 400; }
-  ul.kinds button[aria-expanded=true] { border-width: 2px; }
+  .who button:not([aria-pressed=true]), ul.kinds button[data-id] { background: transparent; color: var(--ink); }
+  [data-group] { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+  [data-group][hidden] { display: none; }
+  [data-group] > h2 { margin: .6rem 0 0; font-size: 1.25rem; }
+  ul.kinds { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: .6rem; }
+  ul.kinds > li:not([hidden]) { display: grid; min-width: 0; }
+  ul.kinds > li:has(> [aria-expanded=true]) { grid-column: 1 / -1; }
+  ul.kinds button[data-id] { display: grid; align-content: space-between; gap: .35rem; width: 100%; min-height: 4.75rem; padding: .7rem .9rem; text-align: left; line-height: 1.25; background: var(--sheet); border: 1px solid var(--rule); border-left: 5px solid var(--rule); border-radius: 6px; }
+  ul.kinds button[data-level=price] { border-left-color: var(--marker); }
+  ul.kinds button[data-level=facts] { border-left-color: var(--ink); }
+  ul.kinds button[data-id]:hover { border-color: var(--ink); }
+  ul.kinds button small { display: block; font-weight: 400; color: var(--ink-soft); }
+  ul.kinds button[aria-expanded=true] { min-height: 0; color: #fff; background: var(--ink); border-color: var(--ink); }
+  ul.kinds button[aria-expanded=true] small { color: inherit; }
+  @media (max-width: 45rem) { [data-group] { grid-template-columns: 1fr; gap: .6rem; } [data-group] > h2 { margin: 0; } ul.kinds { grid-template-columns: 1fr 1fr; } }
+  .panel h3 { margin: 1.5rem 0 .3rem; } .panel .option h3 { margin: 0; } .panel ul:not([class]) { list-style: disc; padding-left: 1.25rem; margin: .3rem 0; }
   .panel { min-width: 0; padding: .5rem 0 1rem; border-bottom: 2px solid var(--rule); }
   label.sort { display: block; max-width: 22rem; margin-top: 1.5rem; }
   .flag { color: var(--alarm); font-weight: 600; }
@@ -31,8 +41,7 @@
 <header class="top"></header>
 <main>
   <h1>What insurance costs, and how insurers have performed</h1>
-  <p class="lede">Prices only where a regulator or insurer publishes them. No name, phone, registration number or date of birth needed.</p>
-  <p class="notice">This page is information, not advice or a sale.</p>
+  <p class="lede">Prices only where a regulator or insurer publishes them. No name, phone, registration number or date of birth needed. This is information, not advice or a sale.</p>
   <label class="find">What do you want to insure?<input type="search" id="find" placeholder="phone, shop fire, dog" autocomplete="off"></label>
   <div class="who" role="group" aria-label="Who it is for">
     <button type="button" data-who="me" aria-pressed="true">For me</button>

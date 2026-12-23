@@ -175,5 +175,7 @@ const PAGES = { broadband: 'Broadband', tickets: 'Movies and events', fuel: 'Fue
 const here = location.pathname.split('/')[1];
 $('header.top')?.insertAdjacentHTML('beforeend', `<a class="brand" href="/">New Compares</a><nav aria-label="Departments">${
   Object.entries(PAGES).map(([slug, name]) => `<a href="/${slug}/"${slug === here ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`);
+const page = $('nav [aria-current]');
+if (page) page.parentNode.scrollLeft = page.offsetLeft - page.parentNode.offsetLeft - 16;
 document.querySelectorAll('[data-location]').forEach(locationField);
 $('main')?.insertAdjacentHTML('afterend', '<footer>Prices can change after we check them, so confirm on the seller’s page before you pay. <a href="/shared/credits.html">Data and logo credits</a></footer>');

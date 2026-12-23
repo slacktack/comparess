@@ -122,7 +122,7 @@ function motorView(r, key, picks) {
   const idv = !r.idv ? '' : r.idv.amount == null ? `<p>Insured value (IDV): ${esc(r.idv.reason)}</p>`
     : `<p>Insured value (IDV): <b>${rupees(r.idv.amount)}</b>. ${esc(r.idv.formula)}. ${source(r.idv)}</p>`;
   return [
-    r.notes.map(n => notice(n, 'warn')).join(''), policies,
+    policies, r.notes.map(n => notice(n, 'warn')).join(''),
     `<h2>What third-party cover does not pay for</h2><ul>${r.notPaid.list.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${source(r.notPaid)}`,
     '<h2>Parts with no published price</h2>',
     `<p>Accident cover for the owner-driver: ${rupees(r.accidentCover.premium)}. ${esc(r.accidentCover.status)}</p>`,
@@ -307,11 +307,18 @@ list.onclick = ({ target }) => {
   if (button) open(button);
 };
 
+const GROUPS = { 'Specialized Health': 'Health', 'Commercial Motor': 'Vehicles', 'Life & Savings': 'Life and savings', 'Travel & Accident': 'Travel and accident', 'Personal Property & Assets': 'Home and belongings',
+  'Commercial Property': 'Property and goods', 'Marine & Logistics': 'Property and goods', 'Engineering & Industrial': 'Property and goods', Liability: 'Liability and staff', 'Liability & Employee Benefits': 'Liability and staff',
+  'Cyber & Specialty': 'Cyber, events and credit', 'Financial & Credit': 'Cyber, events and credit', 'Rural & Agriculture': 'Farming' };
+
 api('insurance/catalog', {}).then(r => {
   ({ entries, claims } = r);
-  const groups = [...new Set(entries.map(e => e.category))];
-  list.innerHTML = groups.map(g => `<section data-group><h2>${esc(g)}</h2><ul class="kinds">${entries.filter(e => e.category === g).map(e =>
-    `<li data-id="${e.id}"><button type="button" data-id="${e.id}" aria-expanded="false">${esc(e.label)}<small>${LEVELS[e.level][0]}</small></button></li>`).join('')}</ul></section>`).join('')
+  const groupOf = e => GROUPS[e.category] ?? e.category;
+  const groups = [...new Set(entries.map(groupOf))];
+  // "Pet Insurance (Dogs & Cats)" becomes a name and a smaller line.
+  const title = label => { const [, name, extra] = label.match(/^(.*?)(?: \((.+)\))?$/); return `<span><b>${esc(name)}</b>${extra ? `<small>${esc(extra)}</small>` : ''}</span>`; };
+  list.innerHTML = groups.map(g => `<section data-group><h2>${esc(g)}</h2><ul class="kinds">${entries.filter(e => groupOf(e) === g).map(e =>
+    `<li data-id="${e.id}"><button type="button" data-id="${e.id}" data-level="${e.level}" aria-expanded="false">${title(e.label)}<small>${LEVELS[e.level][0]}</small></button></li>`).join('')}</ul></section>`).join('')
     + '<p id="none" hidden>Nothing matches. Try a simpler word.</p>';
   filter();
 }, error => { list.innerHTML = notice(error.message, 'error'); });
