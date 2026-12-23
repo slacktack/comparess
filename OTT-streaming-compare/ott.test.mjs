@@ -290,3 +290,17 @@ test('a list of 24 stays exact and fast, and 25 is refused', () => {
   assert.ok(performance.now() - started < 1000);
   assert.throws(() => run({ network: 'none' }, { titleNeeds: [...needs, { title: true, label: 'x', key: 'x', anyOf: ['netflix'], unsure: [] }] }), /at most 24/);
 });
+
+test('the serial comes first for anupama, anupam and anupamaa', async () => {
+  for (const q of ['anupama', 'anupam', 'anupamaa']) {
+    const [first] = (await api.titles({ q })).results;
+    assert.equal(first.key, 'anupama~series~2020~Q86752959', q);
+  }
+});
+
+test('the titles shown before a search all exist and have a confirmed service', async () => {
+  const { results, sports } = await api.browse({});
+  assert.ok(results.length >= 12 && results.length <= 20, String(results.length));
+  for (const t of results) assert.ok(t.listings.some(l => l.basis === 'listed'), t.name);
+  assert.equal(sports[0].name, 'IPL');
+});

@@ -9,15 +9,18 @@
 <main>
   <h1>What do you want to watch?</h1>
   <p class="lede">Add films, series, serials and sports. We tell you what to buy.</p>
-  <form class="ask" id="ask">
-    <div class="wide combo">
+  <div class="search">
+    <div class="combo">
       <label for="title" id="title-label">Search films, series, serials or sports</label>
       <input id="title" maxlength="100" autocomplete="off" placeholder="Try Dangal, Anupamaa or cricket" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-titles">
       <ul id="q-titles" role="listbox" aria-label="Matches" hidden></ul>
       <small id="hint" role="status"></small>
     </div>
-    <div class="wide" id="listbar" hidden><h2 id="count"></h2><button type="button" class="quiet" id="clear">Clear all</button></div>
-    <ul class="cards wide" id="chips" aria-label="Your list"></ul>
+    <div id="listbar" hidden><b id="count"></b><button type="button" class="quiet small" id="clear">Clear all</button></div>
+    <ul class="rows" id="chips" aria-label="Your list"></ul>
+  </div>
+  <div id="out" aria-live="polite"></div>
+  <form class="ask" id="settings" aria-label="Settings">
     <label>Screens at once<select name="screens"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
     <label>Lowest picture quality<select name="res"><option value="0">Any</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="2160">4K</option></select></label>
     <label>Ads<select name="ads"><option value="yes">Ads are fine</option><option value="no">No ads</option></select></label>
@@ -31,7 +34,6 @@
     </div></details>
     <details class="wide"><summary>Add whole services</summary><fieldset id="services"><legend>Services you want</legend></fieldset></details>
   </form>
-  <div id="out" aria-live="polite"></div>
   <section id="browse" aria-labelledby="browse-h">
     <h2 id="browse-h">Or pick from these</h2>
     <div class="filters">

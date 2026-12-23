@@ -2,7 +2,7 @@ import { $, api, run, esc, link, rupees, source, billSlip, notice, badge } from 
 import { readState, writeState } from './state.js';
 import { buyList, shortRupees, per } from './answer.js';
 
-const form = $('#ask'), out = $('#out'), input = $('#title'), menu = $('#q-titles'), hint = $('#hint');
+const form = $('#settings'), out = $('#out'), input = $('#title'), menu = $('#q-titles'), hint = $('#hint');
 const titles = new Map(), sports = new Set(), services = new Set();
 const info = new Map();
 const STORE = 'ott-search', MAX = 24;
@@ -25,7 +25,7 @@ const about = t => [t.year, kindName(t.type), t.lang].filter(Boolean).join(', ')
 // Where there is no picture: a poster-shaped card, coloured from the title.
 const tile = (name, sub = '') => `<span class="art tile" style="--hue:${[...name].reduce((n, c) => (n * 31 + c.codePointAt(0)) % 360, 7)}" role="img" aria-label="${esc(name)}"><b aria-hidden="true">${esc(name)}</b><small aria-hidden="true">${esc(sub)}</small></span>`;
 const art = (name, url, sub) => (/^https:\/\//.test(url ?? '')
-  ? `<img class="art" src="${esc(url)}" alt="${esc(name)}" data-sub="${esc(sub ?? '')}" width="200" height="300" loading="lazy" referrerpolicy="no-referrer">`
+  ? `<img class="art" src="${esc(url)}" alt="${esc(name)}" data-sub="${esc(sub ?? '')}" width="160" height="90" loading="lazy" referrerpolicy="no-referrer">`
   : tile(name, sub));
 document.addEventListener('error', ({ target }) => {
   if (target.matches?.('img.art')) target.outerHTML = tile(target.alt, target.dataset.sub);
@@ -67,13 +67,13 @@ function factRows(t) {
 }
 
 const logos = t => `<span class="logos">${t.listings.length ? t.listings.map(l => chip(l.name)).join('') : UNKNOWN}</span>`;
-const remove = (kind, id, name) => `<button type="button" class="quiet" data-kind="${kind}" data-remove="${esc(id)}" aria-label="Remove ${esc(name)}">Remove</button>`;
+const remove = (kind, id, name) => `<button type="button" class="quiet small" data-kind="${kind}" data-remove="${esc(id)}" aria-label="Remove ${esc(name)}">Remove</button>`;
 
-const titleCard = t => `<li>${player(t)}<div class="body"><b>${esc(t.name)}</b><small>${esc(about(t))}</small>${logos(t)}
-  <details data-key="${esc(t.key)}"><summary>More about it</summary>${factRows(t)}</details>${remove('title', t.key, t.name)}</div></li>`;
+const titleCard = t => `<li>${player(t)}<div class="body"><b>${esc(t.name)}</b><small>${esc([t.year, kindName(t.type)].filter(Boolean).join(', '))}</small>${logos(t)}
+  <details data-key="${esc(t.key)}"><summary>More about it</summary><small>${esc(t.lang ?? '')}</small>${factRows(t)}</details></div>${remove('title', t.key, t.name)}</li>`;
 
 const plainCard = (kind, id, name, sub, list) => `<li>${tile(name)}<div class="body"><b>${esc(name)}</b><small>${esc(sub)}</small>
-  <span class="logos">${list}</span>${remove(kind, id, name)}</div></li>`;
+  <span class="logos">${list}</span></div>${remove(kind, id, name)}</li>`;
 
 const size = () => titles.size + sports.size + services.size;
 
@@ -86,8 +86,9 @@ function chips() {
   $('#count').textContent = `${size()} in your list`;
   $('#listbar').hidden = !size();
   $('#browse').hidden = !!size();
+  $('.lede').hidden = !!size();
   $('#title-label').textContent = size() ? 'Add another film, series, serial or sport' : 'Search films, series, serials or sports';
-  input.placeholder = size() ? 'Add another film, series, serial or sport' : 'Try Dangal, Anupamaa or cricket';
+  input.placeholder = size() ? 'Type a name' : 'Try Dangal, Anupamaa or cricket';
   for (const el of document.querySelectorAll('#services input')) el.checked = services.has(el.value);
 }
 
@@ -142,15 +143,11 @@ function pick(i) {
   else add('title', item.title);
   input.focus();
 }
-const GROUPS = [['Films', x => x.title?.type === 'film'], ['Series', x => x.title?.type === 'series'], ['TV serials', x => x.title?.type === 'serial'],
-  ['Other titles', x => x.title && !x.title.type], ['Sports', x => x.sport]];
-function suggest(all) {
-  // The array follows the order on screen, so the arrow keys do too.
-  found = GROUPS.flatMap(([, is]) => all.filter(is));
-  const headingOf = x => GROUPS.find(([, is]) => is(x))[0];
-  menu.innerHTML = found.map((x, i) => `${!i || headingOf(found[i - 1]) !== headingOf(x) ? `<li class="group" role="presentation">${headingOf(x)}</li>` : ''}<li id="t-${i}" data-i="${i}" class="option-row" role="option" aria-selected="false">${x.sport
-    ? `<span>${tile(x.sport.name)}</span><span><b>${esc(x.sport.name)}</b><small>${esc(x.sport.via ? `${x.sport.via} plays in this` : x.sport.priced ? x.sport.sport : x.sport.note)}</small></span>`
-    : `<span>${poster(x.title)}</span><span><b>${esc(x.title.name)}</b><small>${esc(about(x.title))}</small>${logos(x.title)}</span>`}</li>`).join('');
+// Rows stay in the order the search ranked them.
+function suggest() {
+  menu.innerHTML = found.map((x, i) => `<li id="t-${i}" data-i="${i}" class="option-row" role="option" aria-selected="false">${x.sport
+    ? `${tile(x.sport.name)}<span><b>${esc(x.sport.name)}</b><small>${esc(x.sport.via ? `Sport, ${x.sport.via} plays in this` : x.sport.priced ? `Sport, ${x.sport.sport}` : x.sport.note)}</small></span>`
+    : `${poster(x.title)}<span><b>${esc(x.title.name)}</b><small>${esc([kindName(x.title.type), x.title.year, x.title.lang].filter(Boolean).join(', '))}. ${x.title.listings.length ? x.title.listings.map(l => chip(l.name)).join(' ') : UNKNOWN}</small></span>`}</li>`).join('');
 }
 input.oninput = () => {
   clearTimeout(timer);
@@ -161,10 +158,14 @@ input.oninput = () => {
     let r;
     try { r = await api('ott/titles', { q }); } catch (err) { hint.textContent = err.message; return; }
     if (mine !== latest) return;
-    const all = [...r.results.map(title => ({ title })), ...r.sports.map(sport => ({ sport }))];
+    // A tournament or team typed by name comes first; otherwise titles lead.
+    const sportRows = r.sports.map(sport => ({ sport }));
+    const titleRows = r.results.map(title => ({ title }));
+    const all = r.sports.length && !r.results.some(t => t.listings.length) ? [...sportRows, ...titleRows] : [...titleRows, ...sportRows];
+    found = all;
     hint.textContent = all.length ? `${all.length} match${all.length > 1 ? 'es' : ''}.` : `Nothing by that name in what we could read. Not read: ${names(opts.unread.map(u => u.name))}.`;
     if (!all.length || document.activeElement !== input) return;
-    const show = () => { suggest(all); menu.hidden = false; input.setAttribute('aria-expanded', 'true'); };
+    const show = () => { suggest(); menu.hidden = false; input.setAttribute('aria-expanded', 'true'); };
     show();
     enrich(r.results.filter(t => !t.image), () => { if (mine === latest && active < 0) show(); });
   }, 200);
@@ -201,7 +202,7 @@ const uncovered = r => r.unavailable.map(x => {
 const bills = o => `${billSlip(o.today, 'Paid today')}${billSlip(o.monthly, 'Monthly equivalent')}${billSlip(o.year, 'Total over 12 months')}
   ${o.cashbackLater ? `<small>Includes ${rupees(o.cashbackLater)} card cashback that arrives later, not off today's payment.</small>` : ''}<small>${esc(o.tax)}.</small>`;
 
-const answer = buy => `<section class="answer" aria-label="What to buy">${buy.lines.map(buyCard).join('')}
+const answer = buy => `<section class="answer" aria-labelledby="buy-h"><h2 id="buy-h">What to buy</h2>${buy.lines.map(buyCard).join('')}
   <div class="total"><p>${buy.lines.length === 2 ? 'Both together' : 'In total'}: <b>${shortRupees(buy.monthly)}</b> a month${buy.estimated ? ', our estimate' : ''}. Today: <b>${shortRupees(buy.today)}</b>.</p></div>
   <details><summary>Itemised bill and price sources</summary>${bills(buy.option)}${buy.option.items.map(i => `<small>${esc(i.name)}: ${source(i)}</small>`).join('')}</details></section>`;
 
@@ -340,20 +341,28 @@ async function compare() {
   out.removeAttribute('aria-busy');
 }
 form.onsubmit = e => e.preventDefault();
-form.onchange = e => { if (e.target !== input && !e.target.closest('#services')) changed(); };
+form.onchange = e => { if (!e.target.closest('#services')) changed(); };
 
 // Shelf of titles to start from.
-let shelf = [];
+let shelf = [], shelfSports = [];
 const drawShelf = () => {
-  $('#shelf').innerHTML = shelf.map((t, i) => `<li>${poster(t)}<div class="body"><b>${esc(t.name)}</b><small>${esc(about(t))}</small>${logos(t)}
+  $('#shelf').innerHTML = shelfSports.map(s => `<li>${tile(s.name)}<div class="body"><b>${esc(s.name)}</b><small>Cricket</small><span class="logos">${s.platforms.map(chip).join('')}</span>
+    <button type="button" class="quiet" data-sport="${esc(s.id)}" aria-label="Add ${esc(s.name)}">Add</button></div></li>`).join('') + shelf.map((t, i) => `<li>${poster(t)}<div class="body"><b>${esc(t.name)}</b><small>${esc(about(t))}</small>${logos(t)}
     <button type="button" class="quiet" data-add="${i}" aria-label="Add ${esc(t.name)}">Add</button></div></li>`).join('')
     || '<li><div class="body">Nothing with a picture for that choice.</div></li>';
+  $('#browse-h').textContent = $('#lang').value || $('#by-service').value ? 'Newest for that choice' : 'Or pick from these';
 };
 async function browse() {
-  try { shelf = (await api('ott/browse', { lang: $('#lang').value, service: $('#by-service').value })).results; drawShelf(); } catch (err) { $('#shelf').innerHTML = `<li>${notice(err.message, 'error')}</li>`; }
+  try { const r = await api('ott/browse', { lang: $('#lang').value, service: $('#by-service').value }); shelf = r.results; shelfSports = r.sports; drawShelf(); enrich(shelf.filter(t => !t.image), drawShelf); } catch (err) { $('#shelf').innerHTML = `<li>${notice(err.message, 'error')}</li>`; }
 }
 $('#lang').onchange = $('#by-service').onchange = browse;
-$('#shelf').onclick = ({ target }) => { if (target.dataset.add != null) { add('title', shelf[target.dataset.add]); input.focus(); } };
+$('#shelf').onclick = ({ target }) => {
+  const { add: i, sport } = target.dataset;
+  if (i == null && !sport) return;
+  if (sport) add('sport', sport);
+  else add('title', shelf[i]);
+  input.focus();
+};
 
 // Plan browser.
 const planRows = (list, caption) => (list.length ? `<h3>${caption}</h3><div class="scroll"><table class="grid"><thead><tr>${
@@ -396,5 +405,4 @@ try {
   chips();
   if (size()) { save(); compare(); enrich([...titles.values()], () => { chips(); draw(); }); }
   await browse();
-  enrich(shelf.filter(t => !t.image), drawShelf);
 } catch (err) { out.innerHTML = notice(err.message, 'error'); }

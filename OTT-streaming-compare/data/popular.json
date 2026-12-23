@@ -1,0 +1,10 @@
+{
+ "note": "Shown before a search. Well-known titles that a service's own catalogue lists, by key from the title index.",
+ "titles": [
+  "anupama~series~2020~Q86752959", "sholay~film~1975~Q949228", "specialops~series~2020~Q86751099", "gameofthrones~series~2011~Q23572",
+  "dangal~film~2016~Q20762668", "friends~series~1994~Q79784", "sarabhaivssarabhai~series~2004~Q7421927", "houseofthedragon~series~2022~Q72930269",
+  "criminaljustice~series~2019~Q65086902", "3idiots~film~2009~Q229633", "thenightmanager~series~2023~Q116947957", "premalu~film~2024~Q124467044",
+  "arya~series~2020~Q96371360", "loki~series~2021~Q64349029", "howimetyourmother~series~2005~Q147235", "jabwemet~film~2007~Q1520721"
+ ],
+ "sports": ["ipl"]
+}

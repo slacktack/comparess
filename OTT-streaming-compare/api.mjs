@@ -1,6 +1,7 @@
 import { fetchJSON, UserError } from '../shared/http.mjs';
 import { data, SERVICES, COMPETITIONS, compare, availability, planBrowser, MAX_NEEDS } from './solver.mjs';
 import { details } from './facts.mjs';
+import { readFileSync } from 'node:fs';
 import { loadRows, group, makeIndex, search, norm } from './titles.mjs';
 import { BLOCKED } from './build-titles.mjs';
 
@@ -93,6 +94,8 @@ function picked(value) {
   return keys.map(k => index().byKey.get(k));
 }
 
+const popular = JSON.parse(readFileSync(new URL('data/popular.json', import.meta.url)));
+
 const LANGUAGES = ['Hindi', 'Tamil', 'Telugu', 'Malayalam', 'Kannada', 'Bangla', 'Marathi', 'Punjabi', 'English'];
 
 export default {
@@ -115,11 +118,17 @@ export default {
   async browse({ lang = '', service = '' }) {
     if (lang && !LANGUAGES.includes(lang)) throw new UserError('Pick a language from the list.');
     if (service && !Object.hasOwn(SERVICES, service)) throw new UserError('Pick a service from the list.');
+    if (!lang && !service) {
+      return {
+        results: popular.titles.map(k => index().byKey.get(k)).filter(Boolean).map(view),
+        sports: popular.sports.filter(id => COMPETITIONS[id]).map(id => ({ id, name: COMPETITIONS[id].competition, platforms: COMPETITIONS[id].platforms })),
+      };
+    }
     const year = new Date().getFullYear();
     const hits = index().groups.filter(g => g.image && g.listings.length && (!g.year || g.year <= year)
       && (!lang || g.lang?.split(', ').includes(lang)) && (!service || g.listings.some(l => l.service === service)));
     hits.sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || b.listings.length - a.listings.length);
-    return { results: hits.slice(0, 12).map(view) };
+    return { results: hits.slice(0, 12).map(view), sports: [] };
   },
 
   // `q` searches; `keys` reloads titles that a shared link had picked.

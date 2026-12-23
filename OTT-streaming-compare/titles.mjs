@@ -135,7 +135,10 @@ export function search(index, query, limit = 8) {
     }
     if (score != null && (!best.has(gi) || score < best.get(gi))) best.set(gi, score);
   }
-  return [...best].sort(([a, x], [b, y]) => x - y
+  // Exact names, then names starting this way; within each, titles someone lists come first.
+  const tier = score => (score === 0 ? 0 : score < 1.5 ? 1 : 2);
+  const listed = gi => (index.groups[gi].listings.length ? 0 : 1);
+  return [...best].sort(([a, x], [b, y]) => tier(x) - tier(y) || listed(a) - listed(b) || x - y
     || index.groups[b].listings.length - index.groups[a].listings.length
     || (index.groups[b].year ?? 0) - (index.groups[a].year ?? 0))
     .slice(0, limit).map(([gi]) => index.groups[gi]);

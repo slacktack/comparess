@@ -115,6 +115,7 @@ GST: no source states whether prices include tax, so `gst_included` is null and 
 | `data/bundles.json` | pages above, by hand (Jio is also live) | monthly |
 | `data/sports.json` | releases and trade press, by hand. A competition with no `platforms` has no known streamer. | each season |
 | `data/offers.json` | card pages, by hand | monthly; `valid_to` is checked |
+| `data/popular.json` | hand-picked titles shown before a search; a test checks each has a listing | when a test fails |
 | `data/titles/<service>.json` | `node build-titles.mjs` | weekly. Row: name, year, type, languages, basis, url, image, other names, Wikidata id |
 
 ## When it breaks
