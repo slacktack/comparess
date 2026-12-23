@@ -94,7 +94,7 @@ span.poster { display: grid; place-items: center; text-align: center; padding: .
 .face i { width: 1.75rem; height: 1.25rem; border-radius: 4px; background: linear-gradient(90deg, transparent 48%, rgb(0 0 0 / .35) 48% 52%, transparent 52%), #e8c76a; }
 .bankcard:hover .face, .bankcard:focus-within .face { box-shadow: 0 0 0 3px var(--marker); }
 .bankcard:has(:checked) .face { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); }
-.bankcard.none .face { opacity: .55; }
+.bankcard.none small { color: var(--ink-soft); }
 .deal { display: flex; gap: .5rem; font-size: .9375rem; line-height: 1.3; }
 .deal b, .deal small { display: block; line-height: 1.3; }
 .deal small { color: var(--ink); }

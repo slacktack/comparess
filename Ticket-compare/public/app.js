@@ -261,7 +261,7 @@ function drawSavings({ options }) {
   for (const card of panel.querySelectorAll('[data-offer]')) {
     const found = saves[card.dataset.offer], other = state.offers.find(o => o.id === card.dataset.offer);
     $('[data-saves]', card).textContent = found ? (found.saving ? `Saves ${rupees(found.saving)} on this booking` : found.reason) : `On ${other.platform}`;
-    card.classList.toggle('none', Boolean(found && !found.saving));
+    card.classList.toggle('none', !found?.saving);
   }
   deck?.append(...[...deck.children].sort((a, b) => (saves[b.dataset.offer]?.saving ?? 0) - (saves[a.dataset.offer]?.saving ?? 0)));
 }

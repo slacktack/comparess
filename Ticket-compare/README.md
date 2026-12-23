@@ -281,6 +281,10 @@ Nothing about the user is stored on the server. The browser keeps ticked cards a
 
 After a fix, add the case to `tickets.test.mjs`.
 
+## Card pictures
+
+Each offer in `data/offers.json` has `image`: `url` (the bank's own file), `page` (where we found it), and optional `zoom` and `at` to crop to the card. The browser loads them from the bank; we store no copies. If a file moves, the page draws a plain card instead: open `page`, copy the new address into `url`.
+
 ## Open issues
 
 1. **No total is final without the user.** No platform publishes its booking fee. District shows it at checkout; Miraj and MovieMax only after a seat lock. Next: note real checkout fees by hand in a browser, with date and seat price.
