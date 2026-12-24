@@ -163,3 +163,6 @@ body:has(#bar:not([hidden])) main { padding-bottom: 7rem; }
   .times li { flex: none; }
   .live iframe { margin-inline: calc(var(--side) * -1); width: 100vw; border-radius: 0; }
 }
+
+.gapbox { margin: 0 0 1rem; padding: 1rem; background: var(--sheet); border-radius: 20px; }
+.gapbox p { margin: 0 0 .8rem; }

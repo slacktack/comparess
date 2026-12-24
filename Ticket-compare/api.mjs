@@ -169,7 +169,7 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
       const at = await where(q, city, new Set([city].filter(c => /^[a-z0-9-]{2,60}$/.test(c))));
       const deadline = Date.now() + 12500;
       const unavailable = [];
-      const jobs = [['District', `${BASE}/events`, districtEvents(at.slug, deadline)], ['HighApe', 'https://highape.com/', highapeEvents(at.slug)]];
+      const jobs = [['District', districtCityUrl(at.slug), districtEvents(at.slug, deadline)], ['HighApe', 'https://highape.com/', highapeEvents(at.slug)]];
       const results = await Promise.allSettled(jobs.map(j => j[2]));
       const found = results.flatMap((r, i) => {
         const [name, url] = jobs[i];

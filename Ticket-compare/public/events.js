@@ -19,6 +19,7 @@ const card = e => `<li><button type="button" data-event="${esc(e.id)}"><span cla
 const select = (name, label, options) => `<select name="${name}" aria-label="${label}">${options.map(([v, t]) => `<option value="${v}"${v === state[name] ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
 
 function draw() {
+  if (!$('#eventlist', host)) return;
   const list = $('#eventlist', host);
   if (!list) return;
   const found = pickEvents(state.data.events, state, dayOf(new Date()));
@@ -26,6 +27,9 @@ function draw() {
   list.innerHTML = found.slice(0, state.shown).map(card).join('');
   $('#eventmore', host).hidden = found.length <= state.shown;
 }
+
+const gap = u => `<div class="gapbox"><p>${/answered (401|403|429)/.test(u.reason) ? `${esc(u.name)} does not let this site read its events, so they are missing here. They open fine on ${esc(u.name)}.` : `${esc(u.name)}: ${esc(u.reason)}`}</p>
+  <a class="cta" href="${esc(u.url)}" target="_blank" rel="noopener noreferrer">See events on ${esc(u.name)}</a></div>`;
 
 export async function showEvents(form, kind, kinds) {
   if (kind != null) state.kind = kind;
@@ -40,13 +44,15 @@ export async function showEvents(form, kind, kinds) {
     state.data = data;
     kinds(data.kinds);
     const sites = [...new Map(data.events.flatMap(e => e.listings).map(l => [l.name, l])).keys()];
+    const missing = data.unavailable.filter(u => !/^Not compared|lists no events/.test(u.reason));
+    if (!data.events.length) return missing.length ? missing.map(gap).join('') : notice(`No events listed for ${data.city_name ?? 'this city'} right now. Pick a bigger city near you above.`);
     return `<div class="eventhead"><h2>In ${esc(data.city_name ?? 'your city')}</h2><p id="eventcount" role="status"></p></div>
       <div class="shelf tune"><input type="search" name="text" placeholder="Artist, show or venue" aria-label="Search these events" autocomplete="off">
       ${select('when', 'When', [['', 'Any date'], ['today', 'Today'], ['tomorrow', 'Tomorrow'], ['weekend', 'This weekend'], ['week', 'Next 7 days']])}
       ${select('price', 'Price', [['', 'Any price'], ['free', 'Free'], ['500', 'Under ₹500'], ['1000', 'Under ₹1,000'], ['2500', 'Under ₹2,500']])}
       ${select('order', 'Order', [['soon', 'Soonest'], ['cheap', 'Cheapest'], ['near', 'Nearest']])}</div>
       <ul class="events" id="eventlist"></ul><button type="button" class="quiet" id="eventmore">Show more</button>
-      ${data.unavailable.filter(u => !/^Not compared|lists no events/.test(u.reason)).map(u => notice(`${u.name}: ${u.reason}`, 'warn') + `<p>${link(u.url, `Open ${u.name}`)}</p>`).join('')}
+      ${missing.map(gap).join('')}
       ${data.unavailable.some(u => /^Not compared/.test(u.reason)) ? `<details><summary>Sites we could not compare</summary><ul>${data.unavailable.filter(u => /^Not compared/.test(u.reason)).map(u => `<li>${link(u.url, u.name)}: ${esc(u.reason.replace('Not compared. ', ''))}</li>`).join('')}</ul></details>` : ''}
       <small class="foot">${sites.length ? `Read from ${esc(sites.join(', '))}. ` : ''}Prices are the lowest each site shows. Most add a booking fee at checkout.</small>`;
   });
@@ -75,7 +81,7 @@ async function open(id) {
       const box = dialog.querySelector(`[data-tiers="${CSS.escape(t.platform)}"]`);
       if (box) box.innerHTML = `${t.tiers.length ? `<table class="tiers">${t.tiers.map(tier).join('')}</table>` : ''}<small>${esc(t.fee_note ?? 'Any booking fee is added at checkout.')} ${source(t.source)}</small>`;
     }
-    $('#eventnote', dialog).innerHTML = d.unavailable.map(u => notice(`${u.name}: ${u.reason}`, 'warn')).join('');
+    $('#eventnote', dialog).innerHTML = d.unavailable.map(u => notice(/answered 4/.test(u.reason) ? `${u.name} does not let this site read its ticket types. Open it to see them.` : `${u.name}: ${u.reason}`, 'warn')).join('');
   } catch (err) { if (dialog.dataset.id === id) $('#eventnote', dialog).innerHTML = notice(err.message, 'warn'); }
 }
 
