@@ -19,7 +19,6 @@ const card = e => `<li><button type="button" data-event="${esc(e.id)}"><span cla
 const select = (name, label, options) => `<select name="${name}" aria-label="${label}">${options.map(([v, t]) => `<option value="${v}"${v === state[name] ? ' selected' : ''}>${t}</option>`).join('')}</select>`;
 
 function draw() {
-  if (!$('#eventlist', host)) return;
   const list = $('#eventlist', host);
   if (!list) return;
   const found = pickEvents(state.data.events, state, dayOf(new Date()));
