@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRoutes } from './api.mjs';
+import { pickEvents, range } from './public/when.js';
 import { citySlugs, cityCentre, cityName, matchCity, movieList, movieShows, safeImage, ShapeError } from './district.mjs';
 import { directUrl, findSection, matchFilms, matchTiming, chainOf, parseLayout, seatStatus } from './direct.mjs';
 import { bestSeats, describe, filterCinemas, filterOptions, fromScreen, sectionView, seatRows, time12 } from './public/seats.js';
@@ -309,4 +310,18 @@ test('card savings on a typed price', async () => {
   await assert.rejects(cards({ price: '0' }), /price of one ticket/);
   await assert.rejects(cards({ price: '250', count: '11' }), /1 to 10/);
   await assert.rejects(cards({ price: '250', date: 'x' }), /date/);
+});
+
+test('event filters: dates, price and order', () => {
+  const e = (name, starts, price, more = {}) => ({ name, starts, ends: null, kind: 'comedy', km: 1, listings: [{ price_from: price, free: price === 0 }], ...more });
+  const list = [e('Run', '2026-12-01', 300, { ends: '2027-01-30' }), e('Tonight', '2026-12-24T20:00', 700), e('Sunday', '2026-12-27T18:00', 0), e('Unknown', null, null)];
+  const names = (f, today = '2026-12-24') => pickEvents(list, f, today).map(x => x.name);
+  assert.deepEqual(names({}), ['Tonight', 'Run', 'Sunday', 'Unknown']);
+  assert.deepEqual(names({ when: 'weekend' }), ['Run', 'Sunday']);
+  assert.deepEqual(names({ when: 'today', price: '500' }), ['Run']);
+  assert.deepEqual(names({ price: 'free' }), ['Sunday']);
+  assert.deepEqual(names({ order: 'cheap' }), ['Sunday', 'Run', 'Tonight', 'Unknown']);
+  assert.deepEqual(names({ text: 'sun' }), ['Sunday']);
+  assert.deepEqual(range('weekend', '2026-12-27'), ['2026-12-27', '2026-12-27']);
+  assert.deepEqual(range('weekend', '2026-12-26'), ['2026-12-26', '2026-12-27']);
 });

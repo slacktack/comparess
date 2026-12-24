@@ -210,17 +210,48 @@ export async function cheaperNearby(you, fuel, best, eff, deps = {}) {
   return found;
 }
 
+// Pump prices in the districts around you, across state borders too, with the nearest pump in each.
+export async function nearbyDistricts(you, fuel, deps = {}) {
+  if (fuel === 'electric') return [];
+  const nearest = new Map(), size = new Map(), all = deps.stations ?? allStations();
+  for (const s of all) size.set(`${s.state}|${s.district}`, (size.get(`${s.state}|${s.district}`) ?? 0) + 1);
+  for (const s of all) {
+    if (Math.abs(s.lat - you.lat) > 0.95 || Math.abs(s.lon - you.lon) > 1.05 || !s.district || s.kind !== 'fuel' || PRIVATE.includes(s.brand) || !sells(s, fuel)) continue;
+    const key = `${s.state}|${s.district}`, km = round(distanceKm(you, s));
+    if (km <= 100 && !(nearest.get(key)?.km <= km)) nearest.set(key, { s, km });
+  }
+  // A pump on a state border can carry the wrong state, so each district keeps the state most of its pumps are in.
+  const main = ({ s }) => ![...size].some(([k, n]) => k.endsWith(`|${s.district}`) && nearest.has(k) && n > size.get(`${s.state}|${s.district}`));
+  const close = [...nearest.values()].filter(main).sort((a, b) => a.km - b.km).slice(0, 8);
+  deps.seen?.(close.map(x => x.s));
+  const book = await priceBook(close.map(x => placeOf(x.s)), deps.prices);
+  return close.map(({ s, km }) => ({ district: s.district, state: s.state, km, ...stationPrice(s, fuel, book) }))
+    .filter(x => x.price && x.kind === 'area').sort((a, b) => a.price - b.price || a.km - b.km);
+}
+
+const useful = (s, fuel) => (fuel === 'electric' ? s.kind === 'charger' : fuel === 'cng' ? s.cng : s.kind === 'fuel' && !s.only);
+export const widen = async (asked, fuel, look) => {
+  let found, radius;
+  for (radius of [asked, 10, 20, 40, 60].filter((r, i) => !i || r > asked)) {
+    found = await look(radius);
+    if (found.stations.some(s => useful(s, fuel))) return { found, radius };
+  }
+  return { found, radius };
+};
+
 async function near(p) {
-  const radius = num(p, 'radius', 'a radius in km', { min: 1, max: 20, fallback: 5 });
+  const asked = num(p, 'radius', 'a radius in km', { min: 1, max: 20, fallback: 5 });
   const place = await locate(p.q);
-  const [s, c] = await Promise.allSettled([stations(place, radius), prices(place)]);
+  const fuel = fuelOf(p).fuel;
+  const [w, c, d] = await Promise.allSettled([widen(asked, fuel, r => stations(place, r)), prices(place), nearbyDistricts(place, fuel)]);
+  const radius = w.value?.radius ?? asked, s = w.status === 'fulfilled' ? { status: w.status, value: w.value.found } : w;
   if (s.status === 'rejected' && s.reason instanceof UserError && c.status === 'rejected') throw s.reason;
   const found = s.status === 'fulfilled' ? s.value : { stations: [], unavailable: [{ name: 'Station search', reason: s.reason.message, url: 'https://www.openstreetmap.org' }], ocm: false };
   const priced = c.status === 'fulfilled' ? c.value : { prices: {}, unavailable: [{ name: 'Fuel prices', reason: c.reason.message, url: null }] };
   const ranked = await priceStations(found.stations, p, place);
   const notes = [`Distances are straight lines, not road distances. Stations are from OpenStreetMap${found.asOf ? `, copied ${found.asOf}` : ''}, so a new one may be missing.`, ...ranked.notes];
   const unavailable = [...found.unavailable, ...priced.unavailable, ...ranked.unavailable.filter(u => !priced.unavailable.some(x => x.name === u.name))];
-  return { place, radius, stations: ranked.stations, fuel: ranked.fuel, cheapest: ranked.cheapest, close: ranked.close, eff: ranked.eff, brandCards: ranked.brandCards ?? [], elsewhere: ranked.elsewhere ?? null, prices: priced.prices, region: priced.region ?? null, unavailable, notes, checked_on: today() };
+  return { place, radius, asked, districts: d.value ?? [], stations: ranked.stations, fuel: ranked.fuel, cheapest: ranked.cheapest, close: ranked.close, eff: ranked.eff, brandCards: ranked.brandCards ?? [], elsewhere: ranked.elsewhere ?? null, prices: priced.prices, region: priced.region ?? null, unavailable, notes, checked_on: today() };
 }
 
 const STOP_COST = 10;

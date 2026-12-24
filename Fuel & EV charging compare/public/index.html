@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2580">
 <title>Fuel and EV charging, compared</title>
 <link rel="stylesheet" href="/shared/ui.css">
 <link rel="stylesheet" href="page.css">
@@ -10,10 +11,8 @@
 <body>
 <header class="top"></header>
 <main>
-<h1>Where to fill, and what you really pay</h1>
-<p class="lede">Pumps and chargers near you, the bill for this fill or charge with card charges included, and cost per km.</p>
-
-<h2>Near you</h2>
+<h1>Where to fill up</h1>
+<p class="lede">Today’s price here, against every district around you.</p>
 <form class="ask" id="near">
   <div data-location></div>
   <div><label for="need">What do you need?</label><select id="need"><option value="petrol">Petrol</option><option value="diesel">Diesel</option><option value="cng">CNG</option><option value="electric">EV charging</option></select></div>
@@ -21,23 +20,22 @@
   <button>Find the cheapest</button>
 </form>
 <div id="nearout" aria-live="polite"></div>
-<div id="regionout"></div>
 <div id="found" hidden>
-  <div class="filters">
-    <div><label for="order">Order</label><select id="order"><option value="cheap">Cheapest for you</option><option value="near">Nearest</option></select></div>
-  </div>
+  <div class="bar2"><div><h2>Pumps and chargers</h2><p id="count" role="status"></p></div>
+    <label class="sr" for="order">Order</label><select id="order"><option value="cheap">Cheapest first</option><option value="near">Nearest first</option></select></div>
   <p id="verdict" role="status"></p>
-  <div class="chips" id="brands" role="group" aria-label="Show one brand or operator"></div>
-  <p id="count" role="status"></p>
+  <div class="shelf" id="brands" role="group" aria-label="Show one brand or operator"></div>
   <div class="split">
     <div id="maphost"></div>
     <div><ul class="options" id="list"></ul><button type="button" class="quiet" id="more">Show more</button></div>
   </div>
   <div id="changes"></div>
+  <div id="regionout"></div>
   <small>Station data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). District borders from geoBoundaries (DataMeet, CC BY 2.5 IN; Pathways Data, ODbL). City prices from The Core’s India Energy Tracker (CC BY 4.0).</small>
 </div>
 
-<h2>This fill or charge</h2>
+<h2>Work it out for your vehicle</h2>
+<details class="tool" id="billbox"><summary>The bill for one fill or charge</summary>
 <form class="ask" id="fill" novalidate>
   <div><label for="vtype">Vehicle type</label><select id="vtype"><option value="car">Car</option><option value="two-wheeler">Two-wheeler</option></select></div>
   <div><label for="make">Make</label><select id="make"></select></div>
@@ -75,9 +73,10 @@
   <button>Work out the bill</button>
 </form>
 <div id="fillout" aria-live="polite"></div>
+</details>
 
-<details id="tripbox">
-<summary>Advanced: plan a trip and where to fill on the way</summary>
+<details class="tool" id="tripbox">
+<summary>Plan a trip and where to fill on the way</summary>
 <p>Uses the vehicle, mileage and tank size chosen above.</p>
 <form class="ask" id="trip" novalidate>
   <div data-location="from" data-label="Starting from"></div>
@@ -92,7 +91,7 @@
 <small id="tripcredit" hidden>Route by the FOSSGIS OSRM server, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL). <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">Report a map error</a>.</small>
 </details>
 
-<h2>Cost per km</h2>
+<details class="tool"><summary>Petrol, diesel, CNG or electric: cost per km</summary>
 <form class="ask" id="running" novalidate>
   <div><label for="km">Km you drive a month</label><input id="km" name="km" inputmode="decimal"></div>
   <div><label for="p_petrol">Petrol price per litre</label><input id="p_petrol" name="p_petrol" inputmode="decimal"></div>
@@ -109,6 +108,7 @@
   <small class="wide">Compare like with like: use mileage for cars of a similar size. Claimed figures are optimistic.</small>
 </form>
 <div id="runout" aria-live="polite"></div>
+</details>
 </main>
 <script type="module" src="app.js"></script>
 </body>

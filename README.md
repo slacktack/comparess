@@ -38,7 +38,7 @@ Each folder has an `api.mjs` (its routes), a `public/` folder (its page), `data/
 | `http.mjs` | Fetching with a time limit, a short memory and a gap between calls to one site |
 | `money.mjs` | Exact rupees and paise |
 | `places.mjs` | Old and new names of Indian places |
-| `ui.js`, `ui.css` | Location picker, bill slips, notices, logos and the look |
+| `ui.js`, `ui.css` | Location picker, bill slips, notices, logos, icons, the phone menu and the look |
 | `map.js`, `map-style.js` | Maps, pins, routes and the pin picker |
 
 ### Shared outside sources
@@ -64,3 +64,7 @@ A test build passed on 2026-12-23 (`vercel build`). It has not been deployed. Be
 3. **Some sites may refuse Vercel's servers** even though they answer a home connection. Check every department after the first deploy.
 4. **Typed addresses reach the server in the web address**, so they can appear in Vercel's request logs.
 5. **The memory of recent answers is per server copy**, so the one-a-second limit for Nominatim is not kept across copies. With real traffic, use a paid or self-hosted service.
+
+## Your own server instead of Vercel
+
+Every ticketing call, and what to check before moving, is in [Ticket-compare/PARTNER-CALLS.md](Ticket-compare/PARTNER-CALLS.md). Run `node Ticket-compare/check-partners.mjs` on the new server first.

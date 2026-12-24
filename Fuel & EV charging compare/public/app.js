@@ -266,15 +266,17 @@ function renderList() {
   if (!data) return;
   const typed = filterStations(data.stations, { type: TYPES[data.fuel] });
   if (brand && !typed.some(s => s.brand === brand)) brand = '';
+  $('#brands').hidden = brandCounts(typed).length < 2;
+  $('.split').hidden = !typed.length;
   $('#brands').innerHTML = [['', typed.length], ...brandCounts(typed)].map(([name, n]) =>
-    `<button type="button" data-brand="${esc(name)}" aria-pressed="${name === brand}">${name && name !== 'Not listed' ? badge(name) : ''}${esc(name === '' ? 'All brands' : name === 'Not listed' ? 'Brand not known' : name)} ${n}</button>`).join('');
+    `<button type="button" class="pill" data-brand="${esc(name)}" aria-pressed="${name === brand}">${name && name !== 'Not listed' ? badge(name) : ''}${esc(name === '' ? 'All brands' : name === 'Not listed' ? 'Brand not known' : name)} ${n}</button>`).join('');
   const all = orderStations(filterStations(typed, { brand }), $('#order').value);
   const call = verdict(all);
   data.best = call.best?.id ?? null;
   const grouped = $('#order').value === 'cheap' && all.some(s => s.cost);
   const page = grouped ? all : all.slice(0, shown);
   if (!page.some(s => s.id === picked)) picked = null;
-  $('#count').textContent = all.length ? `${all.length} found within ${data.radius} km.` : 'Nothing matches. Widen the radius or change a filter.';
+  $('#count').textContent = all.length ? `${data.radius > data.asked ? `None marked within ${data.asked} km, so we looked further. ` : ''}${all.length} within ${data.radius} km` : 'None on the map we use, even 60 km out.';
   $('#verdict').textContent = !call.best ? '' : `Fill at ${call.best.name}, ${call.best.km} km away: ${rupees(call.best.price.price)} a ${unitName()}.${call.close ? ' Other state-run pumps here cost about the same, so do not drive further.' : ''}`;
   $('#changes').innerHTML = changes();
   list.innerHTML = grouped ? groupedList(all) : page.map(stationRow).join('');
@@ -349,6 +351,36 @@ function regionTable(r) {
     <div class="scroll"><table class="grid"><thead><tr><th>Place</th><th class="num">Petrol</th><th class="num">Diesel</th></tr></thead><tbody>${r.places.map(row).join('')}</tbody></table></div>${source(r)}</details>`;
 }
 
+const NAMES = { petrol: 'Petrol', diesel: 'Diesel', cng: 'CNG' };
+function priceTiles() {
+  const known = Object.keys(NAMES).filter(f => data.prices[f]?.price);
+  return `<ul class="prices">${Object.keys(NAMES).map(f => {
+    const p = data.prices[f];
+    return `<li${f === data.fuel ? ' class="on"' : ''}><h3>${NAMES[f]}</h3>${p?.price ? `<b>${rupees(p.price)}</b><small>a ${f === 'cng' ? 'kg' : 'litre'}</small>` : '<small>Not published here</small>'}</li>`;
+  }).join('')}</ul>
+  <details class="fine"><summary>Where these prices come from</summary>${known.map(f => `<small>${NAMES[f]}: ${esc(data.prices[f].label)}. ${source(data.prices[f])}</small>`).join('')}
+    <small>These are district prices. Private pumps such as Shell, Nayara and Jio-bp may charge differently.</small>${data.notes.map(n => `<small>${esc(n)}</small>`).join('')}</details>`;
+}
+
+// The same Rs 2,000 fill in every district around, and whether the drive eats the saving.
+function districtTable() {
+  const rows = data.districts, here = data.prices[data.fuel]?.price;
+  if (!here || rows.length < 2) return '';
+  const unit = unitName(), litres = 2000 / here, eff = data.eff ?? 15, top = Math.max(here, ...rows.map(d => d.price)), low = rows[0].price;
+  const home = data.place.district ?? data.place.city, save = d => litres * (here - d.price);
+  const best = rows.map(d => ({ d, net: save(d) - 2 * d.km / eff * d.price })).sort((a, b) => b.net - a.net)[0], cheap = rows[0];
+  const call = best.net > 0 ? `Worth the drive: ${best.d.district} saves about ${rupees(best.net)} on a ₹2,000 fill after the fuel to get there.`
+    : low < here - 0.05 ? `${cheap.district} is cheapest, ${rupees(here - low)} a ${unit} less. That is ${rupees(save(cheap))} on a ₹2,000 fill, so top up if you are passing. A special trip costs more than it saves.`
+      : 'You are already at the cheapest price around.';
+  return `<section class="around"><h2>${esc(NAMES[data.fuel])} around ${esc(data.place.label.split(',')[0].replace(/^\d{6}$/, home ?? 'you'))}</h2><p class="call">${esc(call)}</p>
+    <ol>${rows.map(d => {
+      const gap = d.price - here, mine = Math.abs(gap) < 0.005;
+      return `<li${d.price === low ? ' class="low"' : ''}><span><b>${esc(d.district)}</b><small>${esc(d.state)}, ${Math.round(d.km)} km away</small></span>
+        <span class="track" style="--v:${Math.round(20 + 80 * (d.price - low) / Math.max(top - low, 0.01))}"></span>
+        <span class="amt"><b>${rupees(d.price)}</b><small>${mine ? 'Same as here' : `${rupees(Math.abs(gap))} ${gap < 0 ? 'less' : 'more'}`}</small></span></li>`;
+    }).join('')}</ol><small>State-run pump prices for each district. ${source(rows[0])}. Drive worked out in a straight line at ${eff} km a ${unit}${data.eff ? '' : ', our assumption'}.</small></section>`;
+}
+
 $('#near').onsubmit = async event => {
   event.preventDefault();
   $('#found').hidden = true;
@@ -364,17 +396,11 @@ $('#near').onsubmit = async event => {
     applyPrice();
     tariffs();
     $('#regionout').innerHTML = regionTable(data.region);
-    const priced = ['petrol', 'diesel', 'cng'].map(f => {
-      const p = data.prices[f], name = f === 'cng' ? 'CNG' : f[0].toUpperCase() + f.slice(1);
-      return `<li><h3>${name}</h3>${p?.price ? `<b>${rupees(p.price)}</b> a ${f === 'cng' ? 'kg' : 'litre'}<small>${esc(p.label)}. ${source(p)}</small>`
-        : `<small>${esc(p?.reason ?? 'Not found')} ${p?.url ? link(p.url, 'Check the source') : ''}</small>`}</li>`;
-    }).join('');
-    return `<p>${esc(data.place.label)}</p><ul class="prices">${priced}</ul>${data.notes.map(n => `<small>${esc(n)}</small>`).join('')}
-      <small>These are city prices. Private pumps such as Shell, Nayara and Jio-bp may charge differently.</small>
-      ${data.unavailable.map(u => `<p class="notice notice-warn">${esc(u.name)} did not answer. ${u.url ? link(u.url, 'Check it yourself') : ''}</p>`).join('')}`;
+    return `${priceTiles()}${districtTable()}${data.unavailable.map(u => `<p class="notice notice-warn">${esc(u.name)} did not answer. ${u.url ? link(u.url, 'Check it yourself') : ''}</p>`).join('')}`;
   });
   if (data) { $('#found').hidden = false; renderList(); }
 };
+document.addEventListener('click', e => { if (e.target.closest('a[href="#fill"]')) $('#billbox').open = true; });
 $('#radius').onchange = $('#need').onchange = () => data && $('#near').requestSubmit();
 $('#order').onchange = () => { shown = PAGE; renderList(); };
 $('#brands').onclick = ({ target }) => {
@@ -431,3 +457,4 @@ try {
   tariffs();
   modeChanged();
 } catch (err) { $('#fillout').innerHTML = notice(err.message, 'error'); }
+if ($('#q').value) $('#near').requestSubmit();

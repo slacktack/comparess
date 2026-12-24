@@ -2,13 +2,14 @@
 
 ## What it does
 
-Pick a city, a movie, a show and seats or a seat section, and get the bill line by line: ticket price, GST, card offer and the booking fee you type from checkout. Prices come from District for every cinema it lists, and also from Miraj's and MovieMax's own sites. Nothing is booked, locked or paid here.
+Pick a city, a movie, a show and seats or a seat section, and get the bill line by line: ticket price, GST, card offer and the booking fee you type from checkout. Prices come from District for every cinema it lists, and also from Miraj's and MovieMax's own sites. Nothing is booked, locked or paid here. Its API also lists events (comedy, music, theatre and more) from District and HighApe, with the same event on both merged.
 
 From the repository root (Node 22, no dependencies):
 
 ```bash
 node server.mjs                                # http://localhost:4100/tickets/  (PORT overrides)
-node --test Ticket-compare/tickets.test.mjs    # 23 offline tests
+node --test Ticket-compare/*.test.mjs          # offline tests
+node Ticket-compare/check-partners.mjs         # one request per partner: is this server accepted?
 ```
 
 ## Files
@@ -18,13 +19,16 @@ node --test Ticket-compare/tickets.test.mjs    # 23 offline tests
 | `api.mjs` | Our routes, input checks, District to direct matching, caches |
 | `district.mjs` | Parsers for District's sitemap and pages; image host check; show links |
 | `direct.mjs` | Miraj and MovieMax: path allowlist, film, cinema and time matching, seat layout parser |
+| `events.mjs` | District and HighApe events: URLs, parsers, kinds, merging, id check |
+| `PARTNER-CALLS.md` | Every partner call with curl, and moving to your own server |
+| `check-partners.mjs` | The partner check |
 | `pricing.mjs` | GST split, card offer rules, the bill |
 | `public/index.html`, `app.js`, `page.css` | The page |
 | `public/seats.js` | Page logic without DOM (filters, section order, seat facts, best seats); imported by tests |
 | `data/offers.json` | Card offers |
 | `data/fees.json` | GST and fee notes. No code reads it |
 | `samples/` | Trimmed source responses used by tests |
-| `tickets.test.mjs` | Tests |
+| `tickets.test.mjs`, `events.test.mjs` | Tests |
 
 The map is `../shared/map.js` with `../shared/map-style.js`. Location lookup is `../shared/geo.mjs`.
 
@@ -36,12 +40,27 @@ All are `GET /api/tickets/<name>`. A bad parameter gives HTTP 400 with `{"error"
 |---|---|---|
 | `cities` | none | |
 | `offers` | none | |
+| `events` | `q` or `city`, optional `kind` | As in `movies`. `kind`: `comedy`, `music`, `theatre`, `festival`, `workshop`, `sport`, `nightlife`, `other` |
+| `event` | `id` | An id from `events`: `district~slug`, `highape~city~slug`, or both joined by a comma |
 | `movies` | `q`, `city` (at least one) | `q`: pincode, address or `lat, lon`, up to 200 characters. `city`: District slug. `city` wins over the city of `q` |
 | `shows` | `city`, `movie`, optional `lat`, `lon`, `from` | `movie`: 1 to 9 digits. `lat` 6 to 38, `lon` 68 to 98. `from`: slug of the located city |
 | `seats` | `city`, `movie`, `show` | `show`: `cid-sid`, as in `52080-48912` |
 | `price` | `city`, `movie`, `show`, then `seats` or `picks`; optional `cards`, `fee_district`, `fee_miraj`, `fee_moviemax` | `seats`: 1 to 10 distinct `section-row-column` ids from the seat map. `picks`: `code:count` pairs, District section codes, 10 tickets in total. `cards`: ids from `offers`, comma separated. Fees: rupees, up to 4 digits and 2 decimals |
 
 ```
+GET /api/tickets/events?city=bengaluru
+{"city":"bengaluru","city_name":"Bengaluru","point":null,"kinds":[{"id":"comedy","label":"Comedy","count":15}],
+ "events":[{"id":"district~...,highape~bangalore~...","name":"La Noche Celeste 2027","kind":"nightlife","image":"https://cdn.district.in/...",
+   "starts":"2026-12-31T20:00","ends":"2027-01-01T00:30","venue":"Finn - The Luxury Club","area":"Koramangala 7th Block","lat":12.933825,"lon":77.614883,"km":null,
+   "languages":[],"age":null,"listings":[{"platform":"district","name":"District","url":"...","price_from":1499,"price_to":null,"free":false,"sold_out":null,
+     "source":{"basis":"live","source_url":"...","checked_on":"2026-12-24"}}]}],
+ "unavailable":[{"name":"BookMyShow","url":"https://in.bookmyshow.com/","reason":"..."}]}
+
+GET /api/tickets/event?id=district~vaibhav-sethia-experimental-show-apr12-2026
+{"id":"...","name":"The Boibhob Show","kind":"comedy","languages":["English","Hindi"],"about":"Comedy at The Comedy Theatre - Indiranagar, Bangalore. In English, Hindi.",
+ "listings":[...],"tickets":[{"platform":"district","name":"District","url":"...","tiers":[{"label":"Regular Ticket - Admits 1","price":799,"sold_out":false}],
+   "fee_note":"District adds its booking fee at checkout.","source":{...}}],"unavailable":[]}
+
 GET /api/tickets/cities
 {"cities":[{"slug":"abohar","name":"Abohar"}],"unavailable":[]}
 
@@ -77,6 +96,8 @@ GET /api/tickets/price?city=bengaluru&movie=208857&show=52080-48912&seats=1-3-13
 ```
 
 `shows` distances: measured from `lat,lon`; from District's city centre instead when no point is given, `from` differs from `city`, or the nearest cinema is over 150 km away.
+
+`events` rules: sorted by start; past events dropped; unknown is `null`; `price_from` is that site's lowest ticket (it can be a child ticket or one of several phases); `km` only when `q` gave a point within 150 km. Two sites' listings are one event only if same day, start within 90 minutes, same place (within 300 m or matching venue name) and the same name, the same opening three words, or the same headline before the first dash. Cards offers are not applied to events: no stored offer says it covers them.
 
 `price` rules: `final` is true only when a fee was typed for that platform. One offer per booking (the largest saving). Offers apply only on their own platform. A one-ticket discount counts against the cheapest ticket. GST split: price up to 105 is 5%, over 118 is 18% (both inclusive of GST); in between is left unsplit. A tax figure reported by the chain is used as is.
 
@@ -138,7 +159,6 @@ but only for some shows (50 of 497 on one page). `seatLinks()` replaces the `enc
 
 - `GET https://www.district.in/movies/{slug}-CD{id}`: cinema page, 200, has lat/lon, sessions and `areas[]` for 5 dates. A way to get later dates without a query string.
 - `https://cdn.district.in/sitemap/sitemap-movies.xml` and children: 200, city, cinema and movie+city page lists.
-- `https://cdn.district.in/sitemap/sitemap-events.xml`: index 200; event pages not tested.
 - `https://ticketnew.com/movies`: 200, a District front end (assets on `cdn.district.in`). Not a second price.
 
 **Section order.** District sends no section positions. For cinemas without a seat map the page draws sections under a screen and orders them by name (`fromScreen()` in `public/seats.js`: classic/silver, then classic plus/executive, prime/gold, prime plus, recliner/platinum). This is a guess from the usual hall layout, and the page says so. If any name is unknown, District's order is kept.
@@ -238,10 +258,25 @@ PVR, INOX and Cinepolis cinemas still appear with District's price. That is Dist
 | Wave `https://wavecinemas.com/` | Pages 200; showtimes are POSTs with a CSRF token, not fetched |
 | Justickets `https://www.justickets.in/` | Page 200; a guessed data URL gave 404 |
 | Mukta A2 `https://www.muktaa2cinemas.com/` | Redirects to the Bahrain site |
-| Skillbox `https://skillboxes.com/events` (events) | 200, not parsed, terms not reviewed |
 | Wikidata `https://query.wikidata.org/sparql` | Works (CC0); not used |
 | TMDB `https://api.themoviedb.org/3` | 401 without a key. Free for non-commercial use with attribution: themoviedb.org/settings/api |
 | OMDb `https://www.omdbapi.com/` | 401 without a key. Free 1,000 a day: omdbapi.com/apikey.aspx |
+
+### Events
+
+Exact calls, fields, samples and curl commands: `PARTNER-CALLS.md`. Checked 2026-12-24.
+
+| Source | Used | robots.txt and terms |
+|---|---|---|
+| District event sitemaps, city, category and event pages | Yes | As under District above: no query URLs; personal, non-commercial use |
+| HighApe `https://highape.com/{city}` and event pages | Yes | Allows all but `/api/`, `/account/`, `/ticket/`; no clause on automated access in its terms |
+| AllEvents `https://allevents.in/{city}/{category}` | No | `robots.txt` says collecting its data is not permitted; official API at developer.allevents.in |
+| Skillbox `https://www.skillboxes.com/events-{city}` | No | 200, but an app shell with no event data; terms render only in the app |
+| Eventbrite | No | Terms page answered 403 |
+| SortMyScene | No | 403 |
+| MeraEvents | No | `robots.txt` refuses AI crawlers |
+
+District events are cached 30 min, HighApe the same. A cold city took 9 to 11 s for Bengaluru and Mumbai and 3 s for Mysuru.
 
 ### Used by the page, outside this folder
 
@@ -260,7 +295,7 @@ Official bank or District pages; the URL for each is in `data/offers.json`. Not 
 |---|---|---|
 | `data/offers.json` (13 entries) | Each entry's `source_url` | Monthly, and before 2026-12-31 when the HSBC offers end. Open the URL, correct the fields, set `checked_on`. Where two documents disagree, keep the lower limit. `flat_fnb` and expired entries are hidden |
 | `data/fees.json` | GST Council release, chain tax fields, District booking terms | When GST changes. The rates that run are in `gstSplit()` in `pricing.mjs`; change both |
-| `samples/*` | Trimmed live responses | When a source changes shape. Keep only fields the code reads; never add a `cinemas` response. `*_now_showing.json` and `wikidata.json` are not used by any test |
+| `samples/*` | Trimmed live responses (`*_event*`, `highape_city` for events) | When a source changes shape. Keep only fields the code reads; never add a `cinemas` response. `*_now_showing.json` and `wikidata.json` are not used by any test |
 
 Nothing about the user is stored on the server. The browser keeps ticked cards and ticket count in `localStorage` under `tickets`.
 
@@ -276,6 +311,9 @@ Nothing about the user is stored on the server. The browser keeps ticked cards a
 | `Could not match this cinema and show time...` | No pincode in an address, two candidates, show already dropped | Read the `session` response for that film and date | `matchTiming()` |
 | `...sent no seat positions` | Layout changed | Read `seat_layout` for that show | `parseLayout()` |
 | Seats marked `?` | New status code | Find the code in the chain site's seat script | `STATUS` in `direct.mjs` |
+| `District events page changed shape` or `...event page changed shape` | Page data moved | Look for `EventData` or JSON-LD `Event` | `districtList()`, `districtEvent()` |
+| `HighApe ... changed shape` | Page data moved | Look for `initialListing` | `highapeList()`, `highapeEvent()` |
+| One event shows twice | Names or venues differ between sites | Compare the two listings | `sameEvent()`; prefer a missed merge to a wrong one |
 | Poster tiles without images | Image moved to another host | Check the image URL's host | `IMAGE_HOSTS` |
 | Map does not load | CDN or tile host down | Browser console | The list still works; `../shared/map.js` |
 
@@ -304,3 +342,6 @@ Each offer in `data/offers.json` has `image`: `url` (the bank's own file), `page
 11. **Axis SELECT spend condition** is unconfirmed (see its `notes`). GST on the booking fee and state ticket caps are unverified.
 12. **The `cinemas` call** is off limits for the reason given under Sources.
 13. **Section order in the section view is a guess** from the names, with the screen drawn at the top.
+14. **Event coverage is partial.** District category pages give only their first events; HighApe covers seven city areas; no comedy-only or concert-only specialist is read. Next: partner access.
+15. **Some events appear twice** when sites spell names differently (House of Bandana Ft. Khyber and Khybier).
+16. **Kinds are partly guessed from names**, so some events sit under `other` or `nightlife`.

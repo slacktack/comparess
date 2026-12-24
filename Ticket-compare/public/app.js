@@ -1,5 +1,6 @@
 import { $, api, run, badge, esc, link, rupees, source, billSlip, notice } from '/shared/ui.js';
 import { showMap } from '/shared/map.js';
+import { showEvents } from './events.js';
 import { time12, lowest, percentFull, sectionView, fromScreen, filterCinemas, filterOptions, seatRows, seatId, describe, bestSeats } from './seats.js';
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem('tickets')) ?? {}; } catch { return {}; } })();
@@ -28,21 +29,52 @@ api('tickets/offers').then(d => { state.offers = d.offers; drawBlocked(); if (pa
 // The location box is optional once a city is picked.
 find.elements.city.onchange = () => { $('#q').required = !find.elements.city.value; };
 
-find.onsubmit = async e => {
-  e.preventDefault();
-  const form = Object.fromEntries(new FormData(find));
+// Movies have seats and cinemas; everything else is one list from every ticket site.
+const TABS = [['movies', 'Movies'], ['', 'All events'], ['comedy', 'Comedy'], ['music', 'Concerts'], ['theatre', 'Theatre'], ['festival', 'Festivals'], ['nightlife', 'Nightlife'], ['workshop', 'Workshops'], ['sport', 'Sport'], ['other', 'More']];
+const wanted = new URLSearchParams(location.search).get('show');
+state.tab = TABS.some(([id]) => id === wanted) ? wanted : wanted === 'all' ? '' : 'movies';
+const tabs = $('#tabs');
+function drawTabs(kinds) {
+  if (kinds) state.kinds = new Map(kinds.map(k => [k.id, k.count]));
+  const left = tabs.scrollLeft;
+  tabs.innerHTML = TABS.filter(([id]) => !state.kinds || !id || id === 'movies' || id === state.tab || state.kinds.has(id))
+    .map(([id, name]) => `<button type="button" class="pill" data-tab="${id}" aria-pressed="${id === state.tab}">${name}${state.kinds?.get(id) ? `<small>${state.kinds.get(id)}</small>` : ''}</button>`).join('');
+  tabs.scrollLeft = left;
+}
+drawTabs();
+tabs.onclick = e => {
+  const b = e.target.closest('[data-tab]');
+  if (!b) return;
+  const { tab } = b.dataset;
+  state.tab = tab;
+  history.replaceState(null, '', tab === 'movies' ? location.pathname : `?show=${tab || 'all'}`);
+  drawTabs();
+  $('[aria-pressed=true]', tabs).scrollIntoView({ block: 'nearest', inline: 'center' });
+  bar.hidden = true;
+  if (find.checkValidity()) search();
+};
+
+find.onsubmit = e => { e.preventDefault(); state.films = null; search(); };
+async function search() {
+  const form = Object.fromEntries(new FormData(find)), film = state.tab === 'movies';
+  $('#films').hidden = !film;
+  $('#events').hidden = film;
+  if (!film) return showEvents(form, state.tab, drawTabs);
+  const key = JSON.stringify(form);
+  if (state.films === key) return;
+  state.films = key;
   shows.innerHTML = '';
   closePanel();
   await run(movies, 'Finding movies', async () => {
     const data = await api('tickets/movies', form);
     Object.assign(state, { city: data.city, cityName: data.city_name, point: data.point, from: data.from, pins: [] });
-    return `<h2>Movies in ${esc(data.city_name ?? '')}</h2>${data.movies.length > 3 ? '<label>Filter movies<input type="search" name="filter" autocomplete="off"></label>' : ''}
+    return `<h2>Movies in ${esc(data.city_name ?? '')}</h2>${data.movies.length > 3 ? '<input type="search" name="filter" autocomplete="off" aria-label="Filter movies" placeholder="Find a movie">' : ''}
       <ul class="posters">${data.movies.map(m => `<li data-title="${esc(m.name.toLowerCase())}"><button type="button" aria-pressed="false" data-movie="${esc(m.id)}">${poster(m)}<b>${esc(m.name)}</b><small>${
         esc([m.languages.join(', '), m.certificate, mins(m.minutes)].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>
       <p class="none" hidden>No movie matches that name.</p>${data.movies.length ? missing(data.unavailable) : browseView(data.unavailable)}`;
   });
   if ($('#quick')) quick();
-};
+}
 
 movies.oninput = e => {
   if (e.target.closest('#quick')) return;
@@ -499,3 +531,5 @@ new MutationObserver(() => {
   const first = $('[data-seat]', panel);
   if (first && !$('[data-seat][tabindex="0"]', panel)) first.tabIndex = 0;
 }).observe(panel, { childList: true, subtree: true });
+
+if ($('#q').value) search();

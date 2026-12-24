@@ -1,34 +1,101 @@
 <!doctype html>
 <html lang="en-IN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2580">
 <title>New Compares</title>
 <link rel="stylesheet" href="/shared/ui.css">
 <style>
-  .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: 0; margin: 2rem 0 0; list-style: none; }
-  .doors a { display: flex; flex-direction: column; gap: .4rem; height: 100%; padding: 1.25rem; background: var(--sheet); border: 2px solid var(--ink); border-radius: 8px; text-decoration: none; }
-  .doors a:hover { background: var(--marker); }
-  .doors b { font-size: 1.5rem; line-height: 1.15; font-stretch: 85%; }
-  .doors span { max-width: 38ch; }
-  .doors .logos { display: flex; gap: .75rem; margin-top: auto; padding-top: .75rem; }
-  .doors .logos:empty { display: none; }
-  .doors .logo { width: 48px; height: 32px; margin: 0; background: #fff; }
+  .doors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .9rem; padding: 0; margin: .9rem 0 0; list-style: none; }
+  .doors > li { grid-column: span 2; min-width: 0; }
+  .doors > .wide { grid-column: span 6; }
+  .doors > .half { grid-column: span 3; }
+  .door { display: flex; flex-direction: column; gap: .2rem; height: 100%; min-height: 9rem; padding: 1.1rem; color: var(--text); background: var(--sheet); border-radius: var(--big); text-decoration: none; }
+  .door:hover { box-shadow: 0 0 0 3px var(--marker); }
+  .door h2 { display: flex; align-items: center; gap: .5rem; margin: 0; font-size: 1.2rem; }
+  .door .icon { width: 1.5rem; height: 1.5rem; }
+  .now { margin-top: auto; padding-top: .8rem; }
+  .now b { display: block; font-size: clamp(1.7rem, 5vw, 2.5rem); line-height: 1; font-weight: 750; font-stretch: 80%; font-variant-numeric: tabular-nums; }
+  .now small { line-height: 1.3; margin-top: .2rem; }
+  .fuel { color: #fff; background: var(--ink); }
+  .fuel :is(h2, small) { color: #fff; }
+  .logos { display: flex; gap: .6rem; }
+  .logos .logo { width: 38px; height: 26px; margin: 0; }
+  .strip { display: flex; gap: .7rem; margin: .8rem -1.1rem -1.1rem; padding: 0 1.1rem 1.1rem; overflow-x: auto; scrollbar-width: none; }
+  .strip a { flex: 0 0 7.5rem; color: var(--text); font-size: .875rem; line-height: 1.2; text-decoration: none; }
+  .strip a.flat { flex-basis: 12rem; }
+  .strip img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; background: var(--rule); margin-bottom: .4rem; }
+  .strip .flat img { aspect-ratio: 16 / 10; }
+  .strip b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; }
+  .strip small { font-size: .8125rem; }
+  .more { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .more > a { flex: none; font-weight: 600; }
+  @media (max-width: 48rem) {
+    .doors { grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .doors > li, .doors > .half { grid-column: auto; }
+    .doors > .wide { grid-column: 1 / -1; }
+    .door { padding: .9rem; min-height: 8.5rem; }
+    .tix { grid-column: 1 / -1 !important; } .tix .door { min-height: 0; }
+    .doors:has(#movies:not([hidden])) .tix { display: none; }
+    .strip { margin-inline: -.9rem; padding-inline: .9rem; }
+  }
 </style>
 <header class="top"></header>
 <main>
-  <h1>See the whole bill before you pay it</h1>
-  <p class="lede">Set your place once and every page uses it. GST, fees and card offers are counted, and each price links to where it came from.</p>
-  <form class="ask" onsubmit="return false"><div data-location></div></form>
+  <h1>The real price, before you pay it</h1>
+  <p class="lede">Set your place once. GST, fees and card offers are counted everywhere.</p>
+  <form class="ask" id="where"><div data-location></div></form>
   <ul class="doors">
-    <li><a href="/broadband/"><b>Broadband</b><span>Every plan at your pincode, and what it really costs a month.</span><span class="logos" data-logos="Jio,Airtel,Tata Play Fiber,Hathway"></span></a></li>
-    <li><a href="/tickets/"><b>Movies</b><span>Live seats and prices at cinemas near you, with your card offer taken off.</span><span class="logos" data-logos="PVR INOX,Cinepolis,BookMyShow"></span></a></li>
-    <li><a href="/fuel/"><b>Fuel and EV charging</b><span>Prices around you, the cheapest place to fill, and where to stop on a trip.</span><span class="logos" data-logos="IndianOil,HPCL,Shell,Nayara"></span></a></li>
-    <li><a href="/insurance/"><b>Insurance</b><span>Published premiums, claims records and the exclusions that matter.</span><span class="logos" data-logos="The New India Assurance Co. Ltd.,Star Health &amp; Allied Insurance Co. Ltd.,HDFC Life,Niva Bupa Health Insurance Co. Ltd."></span></a></li>
-    <li><a href="/ott/"><b>Streaming</b><span>Search a film or series, see who has it, and the cheapest way to watch.</span><span class="logos" data-logos="Netflix,Prime Video,Apple TV,Discovery+"></span></a></li>
+    <li><a class="door fuel" href="/fuel/"><h2 data-icon="fuel">Fuel</h2><div class="now" id="fuel"><small>Pump prices here and in every district around you.</small></div></a></li>
+    <li><a class="door" href="/broadband/"><h2 data-icon="broadband">Broadband</h2><div class="now" id="broadband"><small>Every plan at your pincode, as a monthly cost.</small></div></a></li>
+    <li class="tix"><a class="door" href="/tickets/"><h2 data-icon="tickets">Tickets</h2><div class="now"><small>Movies seat by seat. Comedy, concerts and more.</small></div></a></li>
+    <li class="wide" id="movies" hidden></li>
+    <li class="wide" id="events" hidden></li>
+    <li class="half"><a class="door" href="/ott/"><h2 data-icon="ott">Streaming</h2><span class="logos" data-logos="Netflix,Prime Video,Apple TV"></span><div class="now"><small>Pick what you want to watch. See the cheapest way to get it.</small></div></a></li>
+    <li class="half"><a class="door" href="/insurance/"><h2 data-icon="insurance">Insurance</h2><div class="now"><small>Published premiums and claims records for 38 kinds of cover.</small></div></a></li>
   </ul>
 </main>
 <script type="module">
-  import { logo } from '/shared/ui.js';
+  import { pickEvents, dayOf } from '/tickets/when.js';
+  import { $, api, icon, logo, esc, rupees } from '/shared/ui.js';
+  for (const h of document.querySelectorAll('[data-icon]')) h.insertAdjacentHTML('afterbegin', icon(h.dataset.icon));
   for (const row of document.querySelectorAll('[data-logos]')) row.innerHTML = row.dataset.logos.split(',').map(logo).join('');
+
+  const blank = Object.fromEntries(['fuel', 'broadband'].map(id => [id, $(`#${id}`).innerHTML]));
+  const day = s => new Date(s).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
+  let turn;
+  // Each card fills in by itself; one that fails keeps its plain text.
+  function fill() {
+    const q = $('#q').value.trim(), mine = turn = {};
+    for (const id of ['fuel', 'broadband']) $(`#${id}`).innerHTML = blank[id];
+    for (const id of ['movies', 'events']) $(`#${id}`).hidden = true;
+    if (q.length < 3) return;
+    const put = (path, params, draw) => api(path, params).then(d => { if (mine === turn) draw(d); }).catch(() => {});
+    put('fuel/near', { q, radius: 5, v: 'custom', fuel: 'petrol' }, d => {
+      const here = d.prices.petrol?.price, low = d.districts[0];
+      if (here) $('#fuel').innerHTML = `<b>${rupees(here)}</b><small>Petrol today.${low && low.price < here - 0.05 ? ` ${esc(low.district)}, ${Math.round(low.km)} km away, is ${rupees(here - low.price)} less.` : ' Nowhere close is cheaper.'}</small>`;
+    });
+    put('broadband/plans', { q, sort: 'monthly' }, d => {
+      const p = d.plans[0];
+      if (p) $('#broadband').innerHTML = `<b>${rupees(p.monthly.total)}</b><small>a month for ${esc(p.speed)} Mbps, ${esc(p.provider)}. Lowest of ${d.plans.length}.</small>`;
+    });
+    put('tickets/movies', { q }, d => {
+      const list = d.movies.filter(m => m.poster).slice(0, 12);
+      if (!list.length) return;
+      $('#movies').innerHTML = `<div class="door"><div class="more"><h2>${icon('tickets')}In cinemas, ${esc(d.city_name)}</h2><a href="/tickets/">All movies</a></div><div class="strip">${
+        list.map(m => `<a href="/tickets/"><img src="${esc(m.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${esc(m.name)}</b><small>${esc(m.languages.join(', '))}</small></a>`).join('')}</div></div>`;
+      $('#movies').hidden = false;
+    });
+    put('tickets/events', { q }, d => {
+      const list = pickEvents(d.events, {}, dayOf(new Date())).filter(e => e.image).slice(0, 12);
+      if (!list.length) return;
+      $('#events').innerHTML = `<div class="door"><div class="more"><h2>Comedy, concerts and more</h2><a href="/tickets/?show=all">All ${d.events.length}</a></div><div class="strip">${
+        list.map(e => `<a class="flat" href="/tickets/?show=all"><img src="${esc(e.image)}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${esc(e.name)}</b><small>${esc([e.starts && day(e.starts), e.listings[0].free ? 'Free' : e.listings[0].price_from != null && `from ${rupees(e.listings[0].price_from).replace(/\.00$/, '')}`].filter(Boolean).join(', '))}</small></a>`).join('')}</div></div>`;
+      $('#events').hidden = false;
+    });
+  }
+  $('#where').onsubmit = e => { e.preventDefault(); fill(); };
+  $('#q').addEventListener('change', fill);
+  fill();
 </script>
 </html>

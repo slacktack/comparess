@@ -11,6 +11,18 @@ export const logo = name => (logos[name] ? `<img class="logo" src="/shared/logos
 // The logo, or the brand's initials in the same space.
 export const badge = name => logo(name) || `<span class="logo initials" aria-hidden="true">${esc((/^[A-Z0-9]{2,4}$/.test(name) ? name : name.split(/[^\p{L}\p{N}+]+/u).filter(Boolean).slice(0, 2).map(w => w[0]).join('')).toUpperCase())}</span>`;
 
+const ICONS = {
+  broadband: '<path d="M4 9.5a12 12 0 0 1 16 0M7 13a7.5 7.5 0 0 1 10 0M10 16.4a3 3 0 0 1 4 0"/><circle cx="12" cy="19.3" r=".6"/>',
+  tickets: '<path d="M4 7h16v3.2a1.9 1.9 0 0 0 0 3.6V17H4v-3.2a1.9 1.9 0 0 0 0-3.6zM14 7v2.2M14 11v2M14 14.8V17"/>',
+  fuel: '<path d="M5 20V5.5A1.5 1.5 0 0 1 6.5 4h5A1.5 1.5 0 0 1 13 5.5V20M3.5 20h11M7.5 8h3M13 12h2a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V9.5L17 7"/>',
+  insurance: '<path d="M12 3.5l7 2.5v5.2c0 4.2-2.9 7.4-7 9.3-4.1-1.9-7-5.1-7-9.3V6zM9 12l2.2 2.2L15.2 10"/>',
+  ott: '<rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M10.2 8.6v4.8l4-2.4zM8.5 20h7"/>',
+  pin: '<path d="M12 21c4-4.3 6.5-7.5 6.5-11a6.5 6.5 0 0 0-13 0c0 3.5 2.5 6.7 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+  here: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2.8V6M12 18v3.2M2.8 12H6M18 12h3.2"/>',
+  map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/>',
+};
+export const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] ?? ''}</svg>`;
+
 const INR = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 2 });
 export const rupees = n => (n == null ? 'Not published' : INR.format(n));
 
@@ -61,9 +73,9 @@ const keep = ({ text, main, sub }) => { try { localStorage.setItem('places', JSO
 export function locationField(host) {
   const name = host.dataset.location || 'q';
   host.innerHTML = `<label for="${name}">${esc(host.dataset.label ?? 'Where are you?')}</label>
-    <div class="combo"><input id="${name}" name="${name}" required minlength="3" maxlength="300" autocomplete="off" placeholder="Pincode, area, street or landmark"
-      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${name}-list"><ul id="${name}-list" role="listbox" aria-label="Suggested places" hidden></ul></div>
-    <div class="ways"><button type="button" class="quiet" data-way="here">Use my location</button><button type="button" class="quiet" data-way="map">Pick on a map</button></div>
+    <div class="combo place">${icon('pin')}<input id="${name}" name="${name}" required minlength="3" maxlength="300" autocomplete="off" placeholder="Pincode, area, street or landmark"
+      role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${name}-list"><ul id="${name}-list" role="listbox" aria-label="Suggested places" hidden></ul>
+      <button type="button" data-way="here" aria-label="Use my location" title="Use my location">${icon('here')}<span>Near me</span></button><button type="button" data-way="map" aria-label="Pick on a map" title="Pick on a map">${icon('map')}<span>Map</span></button></div>
     <small role="status"></small>`;
   const input = $('input', host), menu = $('ul', host), hint = $('small', host);
   let active = -1, timer, turn = 0, rows = [];
@@ -171,11 +183,9 @@ export function locationField(host) {
   return input;
 }
 
-const PAGES = { broadband: 'Broadband', tickets: 'Movies and events', fuel: 'Fuel and EV', insurance: 'Insurance', ott: 'Streaming' };
+const PAGES = { broadband: 'Broadband', tickets: 'Tickets', fuel: 'Fuel', insurance: 'Insurance', ott: 'Streaming' };
 const here = location.pathname.split('/')[1];
 $('header.top')?.insertAdjacentHTML('beforeend', `<a class="brand" href="/">New Compares</a><nav aria-label="Departments">${
-  Object.entries(PAGES).map(([slug, name]) => `<a href="/${slug}/"${slug === here ? ' aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`);
-const page = $('nav [aria-current]');
-if (page) page.parentNode.scrollLeft = page.offsetLeft - page.parentNode.offsetLeft - 16;
+  Object.entries(PAGES).map(([slug, name]) => `<a href="/${slug}/"${slug === here ? ' aria-current="page"' : ''}>${icon(slug)}${name}</a>`).join('')}</nav>`);
 document.querySelectorAll('[data-location]').forEach(locationField);
 $('main')?.insertAdjacentHTML('afterend', '<footer>Prices can change after we check them, so confirm on the seller’s page before you pay. <a href="/shared/credits.html">Data and logo credits</a></footer>');

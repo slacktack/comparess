@@ -55,7 +55,7 @@ Shared code, use it and do not copy it:
 - `shared/http.mjs`: `fetchJSON`, `fetchText` (cached, timed out, `gap` spaces requests per host), `UserError`
 - `shared/geo.mjs`: `locate(text)` for pincode, address or `lat, lon`; `distanceKm(a, b)`
 - `shared/money.mjs`: `bill(lines)`, `percent`, `round`. Every total goes through `bill`.
-- `shared/ui.js`: `api`, `run`, `esc`, `link`, `rupees`, `source`, `billSlip`, `notice`, `locationField`
+- `shared/ui.js`: `api`, `run`, `esc`, `link`, `rupees`, `source`, `billSlip`, `notice`, `locationField`, `badge`, `icon`. In `ui.css`: `.shelf`, `.pill`, `.options`, `.cta`; phones start at 48rem and `--tabs` is the bottom menu's height
 - `shared/ui.css`: `form.ask`, `.options`/`.option`/`.best`, `.slip`, `table.grid`, `.notice`. Add page CSS only for what these lack.
 
 Behaviour:

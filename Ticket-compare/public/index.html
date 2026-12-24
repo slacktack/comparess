@@ -1,24 +1,30 @@
 <!doctype html>
 <html lang="en-IN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>Movie tickets | New Compares</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2580">
+<title>Tickets, New Compares</title>
 <link rel="stylesheet" href="/shared/ui.css">
 <link rel="stylesheet" href="page.css">
 <header class="top"></header>
 <main>
-  <h1>Pick your seats and see the whole bill</h1>
-  <p class="lede">Choose a movie, a show and a seat. See GST, your card offer and the booking fee line by line, then book on the cinema's or app's site.</p>
+  <h1>What’s on near you</h1>
+  <p class="lede">Movies seat by seat, and every other show across the sites that sell it.</p>
+  <div class="shelf" id="tabs" role="group" aria-label="What to look for"></div>
   <form class="ask" id="find">
     <div data-location></div>
     <label>City<select name="city"><option value="">From my location</option></select></label>
-    <button>Find movies</button>
+    <button>Search</button>
   </form>
-  <small>Show data comes from District's public pages and is for personal, non-commercial use only.</small>
-  <div id="movies" aria-live="polite"></div>
-  <div id="shows" aria-live="polite"></div>
+  <section id="events" aria-live="polite" hidden></section>
+  <div id="films">
+    <div id="movies" aria-live="polite"></div>
+    <div id="shows" aria-live="polite"></div>
+    <small class="foot">Show data comes from District's public pages and is for personal, non-commercial use only.</small>
+  </div>
 </main>
 <div id="bar" role="status" hidden></div>
+<dialog id="event" aria-labelledby="event-name"></dialog>
 <script type="module" src="/shared/ui.js"></script>
 <script type="module" src="app.js"></script>
 </html>

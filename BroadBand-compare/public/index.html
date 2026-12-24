@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en-IN">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a2580">
 <title>Broadband, New Compares</title>
 <link rel="stylesheet" href="/shared/ui.css">
 <style>
@@ -13,29 +14,29 @@
   .helper .joined label { flex: 1 1 10rem; }
   summary { padding: .5rem 0; }
   label.tick { display: flex; align-items: center; gap: .15rem; min-height: 2.75rem; font-weight: 400; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .logo { width: 28px; height: 28px; }
 
   .vs { position: relative; }
   .vs table { border-collapse: separate; border-spacing: 0; table-layout: fixed; width: max-content; font-size: .9375rem; }
-  .vs :is(th, td) { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); overflow-wrap: anywhere; }
-  .vs thead th { width: 12rem; min-width: 12rem; max-width: 12rem; font-weight: 400; border-bottom: 2px solid var(--ink); }
+  .vs :is(th, td) { padding: .5rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
+  .vs thead th { width: 12rem; min-width: 12rem; max-width: 12rem; font-weight: 400; border-bottom: 1px solid var(--rule); background: var(--sheet); }
   .vs td { width: 12rem; min-width: 12rem; max-width: 12rem; font-variant-numeric: tabular-nums; }
-  .vs tr > th:first-child { position: sticky; left: 0; z-index: 1; width: 8rem; min-width: 8rem; max-width: 8rem; background: var(--sheet); font-weight: 600; border-right: 2px solid var(--ink); overflow-wrap: normal; }
+  .vs tr > th:first-child { position: sticky; left: 0; z-index: 1; width: 8rem; min-width: 8rem; max-width: 8rem; background: var(--sheet); font-weight: 600; box-shadow: 8px 0 10px -8px rgb(26 37 128 / .25); overflow-wrap: normal; }
   .vs .mark { display: flex; align-items: center; height: 32px; }
-  .vs .plan-name { min-height: 4.5em; }
+  .vs .plan-name { min-height: 2.6em; line-height: 1.3; }
   .vs .name { display: block; min-height: 0; padding: .25rem 0; font-weight: 700; text-align: left; }
   .vs button.name { background: none; border: 0; color: var(--ink); text-decoration: underline; }
   .vs .cost { display: inline-block; font-size: 1.5rem; font-stretch: 85%; }
-  .vs .cost.low { background: var(--marker); padding: 0 .3rem; }
-  .vs .badge { display: block; width: 100%; min-height: 2.75rem; margin-top: .35rem; padding: .2rem .5rem; text-align: left; line-height: 1.25; font-size: .875rem; background: var(--sheet); color: var(--ink); }
+  .vs .cost { font-weight: 750; font-stretch: 80%; }
+  .vs .cost.low { background: var(--marker); padding: 0 .3rem; border-radius: 4px; }
+  .vs .badge { display: block; width: 100%; min-height: 2.75rem; margin-top: .35rem; padding: .2rem .5rem; text-align: left; line-height: 1.2; font-size: .8125rem; font-weight: 600; background: var(--desk); color: var(--ink); border-radius: 10px; }
   .vs .badge.top { background: var(--marker); }
   .vs .flag { display: block; margin-top: .35rem; font-size: .875rem; }
-  .vs .nop { background: var(--desk); }
+  .vs .nop { background: var(--well); }
   .vs ul { margin: 0; padding-left: 1rem; }
   .vs .sign { font-weight: 800; font-size: 1.15rem; margin-right: .35rem; }
   .vs .sign.no { color: var(--alarm); }
-  .vs .unknown { color: var(--ink-soft); }
+  .vs .unknown { color: var(--ink-soft); font-size: .8125rem; }
   .vs.diff tr.same { display: none; }
   .app { display: inline-flex; align-items: center; margin: 0 .35rem .2rem 0; }
   .app .logo { width: 20px; height: 20px; margin-right: .2rem; }
@@ -45,34 +46,47 @@
   .plan, .plan summary { overflow-wrap: anywhere; }
   .deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .75rem; align-items: start; margin-top: .5rem; }
   .plans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
-  .plan { background: var(--sheet); border-top: 2px solid var(--ink); padding: .9rem 1rem; }
+  .plan { background: var(--sheet); border-radius: var(--big); padding: 1rem 1.1rem; }
   .plan p { margin: .25rem 0; }
   .plan .price b { font-size: 2rem; font-stretch: 85%; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .plan.best .price b { background: var(--marker); padding: 0 .3rem; }
+  .plan .price b { font-weight: 750; }
+  .plan.best .price b { background: var(--marker); padding: 0 .3rem; border-radius: 5px; }
   .plan .speed { font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
   .plan .speed span { font-size: 1rem; }
   .chips { display: flex; flex-wrap: wrap; gap: .3rem; font-size: .875rem; }
-  .chip { border: 1px solid var(--rule); border-radius: 3px; padding: 0 .4rem; }
+  .chip { background: var(--desk); border-radius: 99px; padding: .1rem .65rem; }
   .pay { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .acts { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; justify-content: space-between; }
   .slip th, .slip td { padding-inline: .6rem; }
-  .tray { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; padding: .75rem 1rem; background: var(--sheet); border: 2px solid var(--ink); }
-  dialog { width: min(70rem, 96vw); max-height: 90vh; padding: 1rem; border: 2px solid var(--ink); color: var(--ink); }
+  .tray { position: sticky; bottom: calc(var(--tabs) + .6rem); z-index: 3; display: flex; gap: .5rem; align-items: center; padding: .6rem .7rem .6rem 1.1rem; color: #fff; background: var(--ink); border-radius: 18px; line-height: 1.2; }
+  .tray span { margin-right: auto; }
+  .tray #open { color: var(--ink); background: var(--marker); }
+  .tray .quiet { color: #fff; background: transparent; }
+  #compare { width: min(70rem, 96vw); }
   dialog table.grid { min-width: 34rem; }
   .filters > summary { font-weight: 650; }
-  @media (min-width: 40.01rem) { .filters > summary { display: none; } }
+  @media (min-width: 40.01rem) { .filters > summary { display: none; } .filters .grid2 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (min-width: 48.01rem) { #ask { grid-template-columns: minmax(0, 1fr) 11rem; } #ask [data-location] { grid-column: auto; } }
   @media (max-width: 40rem) {
-    .filters > summary { width: 100%; border: 2px solid var(--ink); border-radius: 3px; padding: .5rem .75rem; }
+    .filters > summary { padding: .3rem 0; }
+    .helper > summary { padding: .3rem 0; }
+    #ask { grid-template-columns: auto 1fr; gap: .4rem 1rem; }
+    #ask > button { grid-column: 1 / -1; margin-bottom: .2rem; }
+    details.filters:not([open]), details.helper:not([open]) { grid-column: auto; }
+    .helper > summary { font-size: .9375rem; } .filters > summary { font-size: .9375rem; }
+    .filters .grid2 { grid-template-columns: 1fr 1fr; gap: .7rem; }
     .filters[open] > summary { margin-bottom: 1rem; }
     .vs tr > th:first-child { width: 5.25rem; min-width: 5.25rem; max-width: 5.25rem; font-size: .8125rem; padding-inline: .35rem; }
     .vs thead th, .vs td { width: 9.75rem; min-width: 9.75rem; max-width: 9.75rem; }
-    form.ask > button { width: 100%; }
+    #compare { width: 100vw; }
+    .deck { margin-top: .4rem; }
+    .vs { margin-inline: calc(var(--side) * -1); border-radius: 0; }
   }
 </style>
 <header class="top"></header>
 <main>
-  <h1>What broadband will really cost you</h1>
-  <p class="lede">Tell us where you are to compare what each plan costs today and every month.</p>
+  <h1>Broadband, the real bill</h1>
+  <p class="lede">What each plan costs today and every month, GST and installation included.</p>
   <form class="ask" id="ask">
     <div data-location></div>
     <button>Show plans</button>
@@ -83,7 +97,7 @@
     <label>OTT apps<select name="ott"><option value="">Not needed</option><option value="yes">Must be included</option></select></label>
     <label>Sort by<select name="sort"><option value="monthly">Cost a month</option><option value="today">Cash today</option><option value="speed">Speed, fastest first</option><option value="permbps">Cost per Mbps</option></select></label>
     </div><fieldset class="providers" id="providers" hidden></fieldset></details>
-    <details class="helper"><summary>Not sure what speed you need?</summary>
+    <details class="helper"><summary>What speed do I need?</summary>
       <div class="joined">
         <label>People online at once<input id="people" type="number" min="1" max="20" value="2" inputmode="numeric"></label>
         <label>Heaviest thing they do<select id="activity"><option value="3">Watch HD video</option><option value="3.8" data-src="zoom">Full HD video calls</option><option value="5">Watch Full HD video</option><option value="15">Watch 4K video</option></select></label>

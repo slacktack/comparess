@@ -3,6 +3,7 @@ import { fetchText as sharedFetch, UserError } from '../shared/http.mjs';
 import { locate as sharedLocate, distanceKm } from '../shared/geo.mjs';
 import { BASE, CITY_SITEMAP, citiesUrl, cityCentre, cityName, citySlugs, matchCity, movieList, movieShows } from './district.mjs';
 import { CHAINS, chainOf, directUrl, findSection, matchFilms, matchTiming, parseLayout } from './direct.mjs';
+import { EVENT_SITEMAPS, GENRES, KINDS, PLATFORMS, cheapest, districtCityUrl, districtEvent, districtGenreUrl, districtList, districtSlugs, genrePages, highapeCity, highapeCityUrl, highapeEvent, highapeList, ist, kindOf, merge, parseId } from './events.mjs';
 import { benefit, judge, liveOffers, offerNames, quote, platformName } from './pricing.mjs';
 
 const OFFERS = JSON.parse(readFileSync(new URL('./data/offers.json', import.meta.url))).offers;
@@ -11,6 +12,14 @@ export const BLOCKED = [
   { platform: 'pvrinox', name: 'PVR INOX direct', url: 'https://www.pvrcinemas.com/', reason: "Price not available here. Its data only answers its own web app." },
   { platform: 'cinepolis', name: 'Cinepolis direct', url: 'https://cinepolisindia.com/', reason: 'Price not available here. The site blocks automated requests.' },
 ];
+const EVENT_BLOCKED = [
+  ['BookMyShow', 'https://in.bookmyshow.com/', 'Not compared. The site blocks automated requests.'],
+  ['SortMyScene', 'https://www.sortmyscene.com/', 'Not compared. The site blocks automated requests.'],
+  ['AllEvents', 'https://allevents.in/', 'Not compared. Its robots.txt does not permit collecting its data.'],
+  ['Skillbox', 'https://www.skillboxes.com/', 'Not compared. Its pages carry no event data without its app.'],
+  ['Eventbrite', 'https://www.eventbrite.com/', 'Not compared. Its terms page refused our request.'],
+  ['MeraEvents', 'https://www.meraevents.com/', 'Not compared. Its robots.txt refuses AI crawlers.'],
+].map(([name, url, reason]) => ({ name, url, reason }));
 const istToday = () => new Date(Date.now() + 19800e3).toISOString().slice(0, 10);
 
 function match(value, pattern, message) {
@@ -92,7 +101,122 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     return [...counts].map(([section, count]) => ({ label: section.label, price: section.price, tax: section.tax, count }));
   }
 
+  // The city meant by `q` and/or `city`, against District's city list.
+  async function where(q, city, fallback) {
+    if (!q.trim() && !city.trim()) throw new UserError('Enter a pincode, an address or coordinates, or pick a city.');
+    if (q.length > 200 || city.length > 60) throw new UserError('That is too long.');
+    let place = null;
+    if (q.trim()) {
+      try { place = await locate(q); } catch (err) { if (!city.trim()) throw err; }
+    }
+    let known;
+    try { known = await slugs(); } catch (err) {
+      if (!fallback) return { failed: err };
+      known = fallback;
+    }
+    const located = matchCity(known, [place?.city, place?.district, place?.state]);
+    const slug = city.trim() ? (known.has(city) ? city : matchCity(known, [city])) : located;
+    if (!slug) throw new UserError(city.trim() ? 'District does not list that city. Pick one from the city list.' : `District lists no city called "${place?.city}". Pick the nearest big city from the city list.`);
+    return { slug, located, point: place?.lat != null ? { lat: place.lat, lon: place.lon } : null };
+  }
+
+  const within = (promise, ms) => {
+    let timer;
+    return Promise.race([promise, new Promise((_, no) => { timer = setTimeout(no, ms, new Error('Did not answer in time. Try again in a minute.')); })])
+      .finally(() => clearTimeout(timer));
+  };
+  const eventPage = (url, ms = 12500) => within(get(url, 1800), ms);
+  const source = url => ({ basis: 'live', source_url: url, checked_on: today() });
+  const over = e => (e.ends ?? e.starts) != null && (e.ends ?? e.starts) < ist(now());
+  const listingOut = ({ key, platform, ...l }, url = l.url) => ({ platform, name: PLATFORMS[platform], ...l, source: source(url) });
+
+  async function districtEvents(city, deadline) {
+    const [cities, genres] = await Promise.all([EVENT_SITEMAPS.cities, EVENT_SITEMAPS.genres].map(url => within(get(url, 86400), 6000)));
+    if (!districtSlugs(cities).has(city)) return { events: [], problem: 'District lists no events page for this city.' };
+    const listed = genrePages(genres);
+    // District leaves comedy out of its sitemap but serves the page.
+    const wanted = Object.keys(GENRES).filter(g => g === 'comedy' || listed.has(`${g} ${city}`));
+    const pages = [null, ...wanted].map(async genre => {
+      const url = genre ? districtGenreUrl(genre, city) : districtCityUrl(city);
+      return districtList(await eventPage(url, deadline - Date.now()), genre).map(e => ({ ...e, page: url }));
+    });
+    const results = await Promise.allSettled(pages);
+    if (results.every(r => r.status === 'rejected')) throw results[0].reason;
+    const found = new Map();
+    for (const e of results.flatMap(r => r.value ?? [])) {
+      const had = found.get(e.listing.key);
+      // Earlier genres win: comedy before music before nightlife.
+      if (had) { had.hint ??= e.hint; had.listing.sold_out ??= e.listing.sold_out; }
+      else found.set(e.listing.key, e);
+    }
+    const missed = results.filter((r, i) => r.status === 'rejected' && !/answered 404/.test(r.reason.message) && i !== 0).length;
+    const problem = results[0].status === 'rejected' ? `District's city page: ${results[0].reason.message}` : missed ? `${missed} of District's category pages did not load, so some events may be missing.` : null;
+    return { events: [...found.values()], problem };
+  }
+
+  async function highapeEvents(city) {
+    const there = highapeCity(city);
+    if (!there) return { events: [], problem: 'HighApe lists no events for this city.' };
+    const url = highapeCityUrl(there);
+    return { events: highapeList(await eventPage(url)).map(e => ({ ...e, page: url })), problem: null };
+  }
+
   return {
+    async events({ q = '', city = '', kind = '' }) {
+      if (kind && !KINDS.some(k => k.id === kind)) throw new UserError('Pick one of the listed kinds of event.');
+      const at = await where(q, city, new Set([city].filter(c => /^[a-z0-9-]{2,60}$/.test(c))));
+      const deadline = Date.now() + 12500;
+      const unavailable = [];
+      const jobs = [['District', `${BASE}/events`, districtEvents(at.slug, deadline)], ['HighApe', 'https://highape.com/', highapeEvents(at.slug)]];
+      const results = await Promise.allSettled(jobs.map(j => j[2]));
+      const found = results.flatMap((r, i) => {
+        const [name, url] = jobs[i];
+        const problem = r.status === 'rejected' ? r.reason.message : r.value.problem;
+        if (problem) unavailable.push({ name, url, reason: problem });
+        return r.value?.events ?? [];
+      });
+      const all = merge(found.filter(e => !over(e)).map(({ page, listing, ...e }) => ({ ...e, listing: { ...listing, page } }))).map(e => {
+        const km = at.point && e.lat != null ? Math.round(distanceKm(at.point, e) * 10) / 10 : null;
+        const { hint, listings, ...rest } = e;
+        listings.sort(cheapest);
+        return {
+          id: listings.map(l => l.key).join(','), ...rest, kind: kindOf(`${e.name} ${e.venue ?? ''}`, hint),
+          km: km > 150 ? null : km,
+          listings: listings.map(({ page, ...l }) => listingOut(l, page)),
+        };
+      }).sort((a, b) => (a.starts ?? '9').localeCompare(b.starts ?? '9') || a.name.localeCompare(b.name));
+      return {
+        city: at.slug, city_name: cityName(at.slug), point: at.point,
+        kinds: KINDS.map(k => ({ ...k, count: all.filter(e => e.kind === k.id).length })).filter(k => k.count),
+        events: kind ? all.filter(e => e.kind === kind) : all,
+        unavailable: [...unavailable, ...EVENT_BLOCKED],
+      };
+    },
+
+    async event({ id }) {
+      const parts = parseId(id);
+      if (!parts) throw new UserError('Pick an event from the list.');
+      const parse = { district: districtEvent, highape: highapeEvent };
+      const results = await Promise.allSettled(parts.map(async p => ({ ...p, ...parse[p.platform](await eventPage(p.url)) })));
+      const unavailable = results.flatMap((r, i) => r.status === 'rejected' ? [{ name: PLATFORMS[parts[i].platform], url: parts[i].url, reason: r.reason.message }] : []);
+      const pages = results.flatMap(r => r.value ? [r.value] : []).sort(cheapest);
+      const pick = key => pages.map(p => p[key]).find(v => v != null && v.length !== 0) ?? null;
+      const event = { id, name: pick('name'), image: pick('image'), starts: pick('starts'), ends: pick('ends'), venue: pick('venue'), area: pick('area'),
+        lat: pick('lat'), lon: pick('lon'), km: null, languages: pick('languages') ?? [], age: pick('age') };
+      if (pages.length && over(event)) throw new UserError('That event is over.');
+      const kind = pages.length ? kindOf(`${event.name} ${event.venue ?? ''}`, pick('hint')) : 'other';
+      const facts = [event.venue && `${kind === 'other' ? 'Event' : KINDS.find(k => k.id === kind).label} at ${event.venue}.`, event.languages.length && `In ${event.languages.join(', ')}.`,
+        pick('duration') && `Runs ${pick('duration').toLowerCase()}.`].filter(Boolean);
+      // Whole facts only, up to 160 characters.
+      const about = facts.reduce((s, f) => (`${s} ${f}`.trim().length <= 160 ? `${s} ${f}`.trim() : s), '') || null;
+      return {
+        ...event, kind, about,
+        listings: pages.map(p => listingOut({ platform: p.platform, url: p.url, price_from: p.price_from, price_to: p.price_to, free: p.free, sold_out: p.sold_out })),
+        tickets: pages.map(p => ({ platform: p.platform, name: PLATFORMS[p.platform], url: p.url, tiers: p.tiers, fee_note: p.fee_note, source: source(p.url) })),
+        unavailable,
+      };
+    },
+
     async cities() {
       try {
         return { cities: [...await slugs()].map(slug => ({ slug, name: cityName(slug) })).sort((a, b) => a.name.localeCompare(b.name)), unavailable: [] };
@@ -100,18 +224,9 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     },
 
     async movies({ q = '', city = '' }) {
-      if (!q.trim() && !city.trim()) throw new UserError('Enter a pincode, an address or coordinates, or pick a city.');
-      if (q.length > 200 || city.length > 60) throw new UserError('That is too long.');
-      let place = null;
-      if (q.trim()) {
-        try { place = await locate(q); } catch (err) { if (!city.trim()) throw err; }
-      }
-      let known;
-      try { known = await slugs(); } catch (err) { return { movies: [], unavailable: [down('District', err, `${BASE}/movies/`)] }; }
-      const located = matchCity(known, [place?.city, place?.district, place?.state]);
-      const slug = city.trim() ? (known.has(city) ? city : matchCity(known, [city])) : located;
-      if (!slug) throw new UserError(city.trim() ? 'District does not list that city. Pick one from the city list.' : `District lists no city called "${place?.city}". Pick the nearest big city from the city list.`);
-      const out = { city: slug, city_name: cityName(slug), from: located, point: place?.lat != null ? { lat: place.lat, lon: place.lon } : null, movies: [], unavailable: [] };
+      const { failed, slug, located, point } = await where(q, city);
+      if (failed) return { movies: [], unavailable: [down('District', failed, `${BASE}/movies/`)] };
+      const out = { city: slug, city_name: cityName(slug), from: located, point, movies: [], unavailable: [] };
       try { out.movies = movieList(await get(citiesUrl(slug)), slug); } catch (err) { out.unavailable.push(down('District', err, citiesUrl(slug))); }
       return out;
     },

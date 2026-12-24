@@ -1,0 +1,247 @@
+# Partner calls
+
+Every ticketing call the app makes, as the code makes it. Checked 2026-12-24. Not legal advice.
+
+## Common to every call
+
+Made by `fetchText` in `../shared/http.mjs`:
+
+- Header `User-Agent: New-Compares/0.1 (local prototype)`. No cookie, login, key or token.
+- Requests to one host start at least 1 s apart (`gap: 1000`).
+- 15 s timeout unless stated. A status outside 2xx becomes the error `<host> answered <status>`.
+- Answers are cached in memory (cleared after 500 entries).
+- On 401, 403, 429, a captcha or a bot challenge: stop. Record it. Do not work around it.
+
+```bash
+UA='New-Compares/0.1 (local prototype)'   # used by every curl below
+node Ticket-compare/check-partners.mjs    # one request per partner, with a verdict
+```
+
+## Order of calls
+
+Movies, from city to price:
+
+| Step | Our route | Calls |
+|---|---|---|
+| City list | `cities` | 1 |
+| City to movies | `movies` | 1, then 2 (location lookup first when `q` is given) |
+| Movie to shows | `shows` | 1, 2, 3 |
+| Show to seats | `seats` | 1, 2, 3; for a Miraj or MovieMax cinema also 4, 5, 6 |
+| Seats to price | `price` | Same as seats, then our own GST and card arithmetic. No partner gives a final total |
+
+Events: `events` makes call 1 (only to check the city), then 7 and 8 and HighApe 9 side by side. `event` makes 10 and/or 11.
+
+## District
+
+robots.txt (`https://www.district.in/robots.txt`): `Allow: /` but `Disallow: /*?` and account, order and checkout paths, so no URL with a query string is ever fetched. Terms: District limits use to personal, non-commercial purposes (from a web search, clause text not read first hand). A public or paid service needs District's written permission.
+
+### 1. Movie city list
+
+- `GET https://cdn.district.in/sitemap/sitemap-movies-city.xml`, cache 24 h.
+- Read: each `/movies/{city}-movie-tickets` URL, as the list of cities.
+
+```bash
+curl -A "$UA" https://cdn.district.in/sitemap/sitemap-movies-city.xml
+```
+```xml
+<loc>https://www.district.in/movies/mysuru-movie-tickets</loc>
+```
+
+### 2. City page
+
+- `GET https://www.district.in/movies/{city}-movie-tickets`, cache 180 s.
+- Read: JSON-LD `ItemList` (movie id, name, URL, poster); `__NEXT_DATA__` (certificate, length, languages, city centre).
+- Used for the movie list and the centre distances are measured from.
+
+```bash
+curl -A "$UA" https://www.district.in/movies/bengaluru-movie-tickets
+```
+```json
+{"@type":"ItemList","itemListElement":[{"item":{"name":"King","url":"https://www.district.in/movies/king-movie-tickets-MV208857","image":"https://cdn.district.in/..."}}]}
+```
+
+### 3. Movie in a city
+
+- `GET https://www.district.in/movies/{movie}-movie-tickets-in-{city}-MV{id}`, cache 180 s.
+- Read from `__NEXT_DATA__`: cinemas (id, name, address, position, logo), shows (`cid`, `sid`, `showTimeISO`, `lang`, `scrnFmt`, `audi`), sections (`code`, `label`, `price`, `sAvail`, `sTotal`), movie details.
+- Gives shows and District's prices. Only today's default date, language and format.
+
+```bash
+curl -A "$UA" https://www.district.in/movies/king-movie-tickets-in-bengaluru-MV208857
+```
+```json
+{"cid":925,"sid":9149,"showTimeISO":"2026-12-24T06:30","lang":"Hindi","scrnFmt":"2D","audi":"AUDI 01","areas":[{"code":"0000000001","label":"PREMIUM","price":470,"sAvail":5,"sTotal":131}]}
+```
+
+Failure modes for 1 to 3: 403 from data-centre addresses (seen from Vercel); `District ... changed shape` when the page is redesigned. The movie page then shows District's own page in a frame with a calculator.
+
+## Miraj and MovieMax
+
+Base `{chain}` is `https://mirajcinemas.com` or `https://moviemax.co.in`. `directUrl()` in `direct.mjs` builds only calls 4, 5 and 6. Never add another path, and never anything that locks or sets seats or starts a transaction: that holds real seats.
+
+robots.txt (both): `User-agent: *`, `Allow: /.well-known/`, `Disallow:`. Short and ambiguous; read again before wider use. Terms not reviewed.
+
+### 4. Films now showing
+
+- `POST {chain}/api/v1.0/webapp/now-showing`, `content-type: application/json`, body `{}`, cache 180 s.
+- Read: `data[]` `Film_strCode`, `Film_strTitle`, `language_name`. Used to find the District film.
+
+```bash
+curl -A "$UA" -X POST -H 'content-type: application/json' -d '{}' https://mirajcinemas.com/api/v1.0/webapp/now-showing
+```
+```json
+{"data":[{"Film_strCode":"HO00001234","Film_strTitle":"King (Hindi)","language_name":"Hindi"}]}
+```
+
+### 5. Sessions of a film on a date
+
+- `GET {chain}/api/v1.0/webapp/session/{Film_strCode}/{YYYY-MM-DD}`, cache 180 s, timeout 45 s; a matched show is kept 10 min.
+- Read: `data.sessionsArr[].sessionDetails[]` `id`, `name`, `address`, `timing[]{id,time,seats_available_for_sale}`.
+- Miraj's answer is about 4.3 MB and takes about 9 s.
+
+```bash
+curl -A "$UA" https://mirajcinemas.com/api/v1.0/webapp/session/HO00001234/2026-12-24
+```
+```json
+{"data":{"sessionsArr":[{"sessionDetails":[{"id":"0161","name":"Miraj Cinemas: Newtown, Kolkata","address":"..., 700156","timing":[{"time":"2026-12-24 05:45:00.000","id":52563,"seats_available_for_sale":56}]}]}]}}
+```
+
+### 6. Seat layout
+
+- `GET {chain}/api/v1.0/webapp/seat_layout/{timing.id}/{sessionDetails.id}`, cache 180 s.
+- Read: `data.seatLayout.result.seats`: `ScreenOnTop`, `area[]` (`strAreaDesc`, `Price_curPrice`, `Price_curTax1`, `Price_curTax2`, `rows[].seats[]`).
+- Draws the seat map and gives the chain's own price and GST.
+
+```bash
+curl -A "$UA" https://mirajcinemas.com/api/v1.0/webapp/seat_layout/52563/0161
+```
+```json
+{"data":{"seatLayout":{"result":{"seats":{"ScreenOnTop":false,"area":[{"strAreaDesc":"RECLINER","Price_curPrice":660,"Price_curTax1":50.34,"Price_curTax2":50.34,"rows":[{"strRowPhyID":"A","seats":[{"strGridSeatNum":"2","strSeatStatus":"0"}]}]}]}}}}}
+```
+
+The ids in these curls are examples; take live ones from calls 4 and 5. Failure modes: no match between District's and the chain's film, cinema or time; a new seat status code (shown as unknown); 422 or an HTML page on other paths. The District price still shows.
+
+## Events
+
+### District
+
+Same robots.txt and terms as above.
+
+#### 7. Which cities and categories exist
+
+- `GET https://cdn.district.in/sitemap/event-upcoming-city-pages.xml` and `.../event-genre-city-pages.xml`, cache 24 h, 6 s limit.
+
+```bash
+curl -A "$UA" https://cdn.district.in/sitemap/event-upcoming-city-pages.xml
+curl -A "$UA" https://cdn.district.in/sitemap/event-genre-city-pages.xml
+```
+```xml
+<loc>https://www.district.in/events/upcoming-events-in-bengaluru</loc>
+<loc>https://www.district.in/events/music-in-bengaluru-book-tickets</loc>
+```
+
+#### 8. City and category pages
+
+- `GET https://www.district.in/events/upcoming-events-in-{city}`
+- `GET https://www.district.in/events/{genre}-in-{city}-book-tickets` for `comedy`, `music`, `theatre`, `nightlife`, `sports`, `fests-fairs`, `fitness-events`, `performances`, where listed (comedy is fetched always).
+- Up to 9 requests for a city, 1 s apart. Cache 30 min. All must answer within 12.5 s; later ones are left out and reported.
+- Read from the streamed page data, each `EventData`: `name`, `event_slug`, `start_time_epoch`, `end_time_epoch`, `venue_name`, `locality`, `lat`, `long`, `distance`, `price_string`, `image`. Sold out from JSON-LD `ItemList` `offers.availability`. Events over 80 km from the city are dropped.
+- A category page lists only its first events (about 12 to 22), so coverage is not complete.
+
+```bash
+curl -A "$UA" https://www.district.in/events/upcoming-events-in-bengaluru
+curl -A "$UA" https://www.district.in/events/comedy-in-bengaluru-book-tickets
+```
+```json
+{"name":"The Boibhob Show","event_slug":"vaibhav-sethia-experimental-show-apr12-2026","start_time_epoch":1798284600,"venue_name":"The Comedy Theatre - Indiranagar, Bangalore","price_string":"₹799","locality":"Indiranagar","lat":12.9701,"long":77.6392}
+```
+
+#### 10. Event page
+
+- `GET https://www.district.in/events/{slug}-buy-tickets`, cache 30 min.
+- Read: JSON-LD `Event` (name, times, venue, position, `offers.lowPrice`, `highPrice`, ticket tiers with availability), and the page's age, language and duration notes.
+
+```bash
+curl -A "$UA" https://www.district.in/events/vaibhav-sethia-experimental-show-apr12-2026-buy-tickets
+```
+```json
+{"@type":"Event","name":"The Boibhob Show","startDate":"2026-12-26T11:30:00.000Z","offers":{"lowPrice":799,"highPrice":799,"offers":[{"name":"Regular Ticket - Admits 1","price":799,"availability":"http://schema.org/InStock"}]}}
+```
+
+Failure modes: 403 as for movies; 404 for a removed event; `changed shape`. HighApe's listings still show. The lowest tier can be a child ticket, so "from" prices are not always an adult price.
+
+### HighApe
+
+robots.txt: `Allow: /`, disallows `/api/`, `/account/`, `/ticket/`. We fetch none of those. Terms (`https://highape.com/legal/terms`, read 2026-12-24): no clause on automated access found. Cities: bangalore, mumbai, pune, hyderabad, chennai, goa, delhi-ncr (`HIGHAPE_CITY` in `events.mjs`).
+
+#### 9. City page
+
+- `GET https://highape.com/{city}`, one request, cache 30 min. About 1.8 MB.
+- Read `initialListing.events[]`: `title`, `href`, `start`, `venue`, `locality`, `lat`, `lng`, `priceLabel`, `image`, `bookingEnabled`.
+- The page mixes in trips and other cities; events over 80 km from the middle of the list are dropped, ones without a position are kept.
+- "Free" on HighApe is often a guestlist with conditions. "Free" on a listing that cannot be booked is treated as unknown.
+
+```bash
+curl -A "$UA" https://highape.com/bangalore
+```
+```json
+{"title":"La Noche Celeste 2027","href":"/bangalore/events/la-noche-celeste-2027-csi0xtt50v","venue":"Finn - The Luxury Club","priceLabel":"₹1499","start":"2026-12-31T20:00:00+05:30","lat":"12.933825","lng":"77.614883"}
+```
+
+#### 11. Event page
+
+- `GET https://highape.com/{city}/events/{slug}`, cache 30 min.
+- Read: JSON-LD `Event` (name, times, venue, availability) and the page's `event` object (`min_price`, `max_price`, `booking`, locality, categories). No ticket tiers are published, only the range.
+
+```bash
+curl -A "$UA" https://highape.com/bangalore/events/la-noche-celeste-2027-csi0xtt50v
+```
+```json
+{"name":"La Noche Celeste 2027","booking":1,"min_price":1499,"max_price":120000,"conv_fee":1}
+```
+
+Failure modes: `HighApe ... changed shape`; a city it does not cover. District's listings still show.
+
+## Partners that refuse us or are not used
+
+Do not call these from the app. "Observed" is what one plain request got.
+
+| Partner | Observed |
+|---|---|
+| BookMyShow | `robots.txt` answered 403 with a Cloudflare block page (2026-12-23) |
+| PVR INOX | Data host asks for its web app's headers; `cinemas` answered 403 (2026-12-23) |
+| Cinepolis | Data host answered 403, Cloudflare (2026-12-23) |
+| SortMyScene | 403 (2026-12-24) |
+| AllEvents | Pages answer 200, but `robots.txt` says collecting its data is not permitted and points to its API (developer.allevents.in) |
+| Eventbrite | The terms page answered 403, so terms could not be read |
+| MeraEvents | `robots.txt` refuses AI crawlers |
+| Skillbox | Pages are an empty app shell with no event data; its terms render only in the app |
+| Rajhans | Its web app sends a bearer token; not called |
+| Wave Cinemas | Showtimes need a CSRF token; not called |
+
+For any of these the route is the partner's own API or affiliate programme, with its permission.
+
+## Moving to your own server
+
+Run it (Node 22, nothing to install):
+
+```bash
+PORT=4100 node server.mjs      # listens on 127.0.0.1 only
+```
+
+Put a reverse proxy (Caddy, nginx) with HTTPS on the same machine in front of `127.0.0.1:4100`, and keep the process alive with systemd or similar. Unlike Vercel, one long-running process keeps its cache between visitors: partners get fewer requests and repeat answers are fast. The cache is lost on restart.
+
+Before moving, on the new server:
+
+```bash
+node Ticket-compare/check-partners.mjs
+```
+
+| Verdict | Meaning |
+|---|---|
+| accepted | 200 with the data the app reads |
+| refused | 401, 403 or 429. Stop for that partner |
+| answered, but not with the data we read | A challenge page or a redesign. Open it and look |
+| no answer | Network, DNS or timeout |
+
+**A rented data-centre server may be refused too.** District appears to refuse by network: Vercel got 403 where a home connection got 200. A new host is not sure to be different, so run the check before paying for a long term, and again now and then. If it is refused, the options are a connection District accepts (for example a machine at home or in an office) or official partner access. Every visitor's requests would leave from that one address, and District's terms still apply to a public service.

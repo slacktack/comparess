@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import api from './api.mjs';
+import api, { widen, nearbyDistricts } from './api.mjs';
 import { parseCng } from './refresh.mjs';
 import { parsePpac, ppacLink, parseGujaratGas, gujGasApplies, metroOf, prices, fromCore, cngFor, stations, parseStations, mergeOcm, nearby, brandOf } from './sources.mjs';
 import { fillQuantity, applyCard, compareCards, slabCost, marginalCost, kwhFor, chargeEnergy, runningCosts } from './calc.mjs';
@@ -260,4 +260,22 @@ test('saved choices', () => {
   assert.deepEqual(readSaved('{bad', ['a'], ['c']), { v: '', cards: [], km: '' });
   assert.deepEqual(readSaved('{"v":"<img>","cards":["c","x"],"km":"-4"}', ['a'], ['c']), { v: '', cards: ['c'], km: '' });
   assert.deepEqual(readSaved('{"v":"a","cards":[],"km":"900"}', ['a'], ['c']), { v: 'a', cards: [], km: 900 });
+});
+
+test('an empty search widens until something useful turns up', async () => {
+  const asked = [];
+  const look = async r => { asked.push(r); return { stations: r >= 20 ? [{ kind: 'fuel' }] : r >= 10 ? [{ kind: 'charger' }] : [] }; };
+  assert.equal((await widen(5, 'petrol', look)).radius, 20);
+  assert.deepEqual(asked, [5, 10, 20]);
+  assert.equal((await widen(5, 'electric', look)).radius, 10);
+  assert.equal((await widen(20, 'petrol', async () => ({ stations: [] }))).radius, 60);
+});
+
+test('nearby districts skip far, private and wrongly placed pumps', async () => {
+  const pump = (state, district, lat, brand = 'BPCL') => ({ kind: 'fuel', state, district, lat, lon: 75.6, brand, only: null });
+  const all = [pump('Punjab', 'Hoshiarpur', 32), pump('Punjab', 'Kangra', 32.1), pump('Himachal Pradesh', 'Kangra', 32.2), pump('Himachal Pradesh', 'Kangra', 32.21),
+    pump('Punjab', 'Moga', 34), pump('Punjab', 'Shell town', 32.05, 'Shell')];
+  const seen = [];
+  await nearbyDistricts({ lat: 31.95, lon: 75.6 }, 'petrol', { stations: all, prices: { core: async () => null, ppac: async () => null, gujGas: async () => null }, seen: list => seen.push(...list) });
+  assert.deepEqual(seen.map(p => `${p.district}, ${p.state}`), ['Hoshiarpur, Punjab', 'Kangra, Himachal Pradesh']);
 });
