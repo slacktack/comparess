@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bill, percent, round } from './money.mjs';
 import { parsePoint, distanceKm, suggest } from './geo.mjs';
+import { createServer } from 'node:http';
+import { fetchText } from './http.mjs';
 import { server } from '../server.mjs';
 
 test('money is exact to the paisa', () => {
@@ -40,4 +42,14 @@ test('place suggestions come from the stored pincode list', () => {
   assert.equal(suggest('Bangalore')[0].main, 'Bengaluru');
   assert.deepEqual(suggest('12.97, 77.59'), []);
   assert.deepEqual(suggest('a'), []);
+});
+
+test('a site that refuses is asked once, a site that fails is asked again', async t => {
+  const asked = { 403: 0, 500: 0 };
+  const site = createServer((req, res) => { const code = req.url.slice(1); asked[code]++; res.writeHead(+code).end(); });
+  await new Promise(r => site.listen(0, '127.0.0.1', r));
+  t.after(() => site.close());
+  const base = `http://127.0.0.1:${site.address().port}`;
+  for (const code of [403, 403, 500, 500]) await assert.rejects(fetchText(`${base}/${code}`), new RegExp(`answered ${code}`));
+  assert.deepEqual(asked, { 403: 1, 500: 2 });
 });

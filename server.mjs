@@ -22,8 +22,11 @@ for (const [slug, folder] of Object.entries(DEPARTMENTS)) {
   if (existsSync(file)) routes[slug] = (await import(pathToFileURL(file))).default;
 }
 
-function send(res, status, body, type = 'application/json') {
-  res.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' });
+// A host's shared cache may keep a city's listings, but never an answer for someone's exact spot.
+const SHARED = new Set(['tickets/events', 'tickets/event', 'tickets/movies', 'tickets/cities']);
+const exact = q => /-?\d+\.\d{2,}/.test(q ?? '');
+function send(res, status, body, type = 'application/json', keep = false) {
+  res.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'x-content-type-options': 'nosniff', 'cache-control': keep ? 'public, max-age=0, s-maxage=900, stale-while-revalidate=3600' : 'no-store' });
   res.end(body);
 }
 
@@ -32,7 +35,8 @@ async function api(res, url) {
   const table = Object.hasOwn(routes, slug) ? routes[slug] : null;
   if (!table || !Object.hasOwn(table, name)) return send(res, 404, JSON.stringify({ error: 'No such route' }));
   try {
-    send(res, 200, JSON.stringify(await table[name](Object.fromEntries(url.searchParams))));
+    const data = await table[name](Object.fromEntries(url.searchParams));
+    send(res, 200, JSON.stringify(data), 'application/json', SHARED.has(`${slug}/${name}`) && !exact(url.searchParams.get('q')) && !data.unavailable?.some(u => /in time|did not load/.test(u.reason)));
   } catch (err) {
     const user = err instanceof UserError;
     if (!user) console.error(`${slug}/${name}`, err);

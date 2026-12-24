@@ -18,13 +18,14 @@ export async function fetchText(url, { ttl = 600, timeout = 15000, gap = 0, meth
     const res = await fetch(url, {
       method, body, headers: { 'user-agent': UA, ...headers }, signal: AbortSignal.timeout(timeout),
     });
-    if (!res.ok) throw new Error(`${host} answered ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`${host} answered ${res.status}`), { refused: [401, 403, 429].includes(res.status) });
     return res.text();
   })();
 
   if (cache.size > 500) cache.clear();
   cache.set(key, { value, until: Date.now() + ttl * 1000 });
-  value.catch(() => cache.delete(key));
+  // A site that refuses is left alone for ten minutes.
+  value.catch(err => (err.refused ? cache.set(key, { value, until: Date.now() + 600000 }) : cache.delete(key)));
   return value;
 }
 

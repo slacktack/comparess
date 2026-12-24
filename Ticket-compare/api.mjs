@@ -136,6 +136,8 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     const listed = genrePages(genres);
     // District leaves comedy out of its sitemap but serves the page.
     const wanted = Object.keys(GENRES).filter(g => g === 'comedy' || listed.has(`${g} ${city}`));
+    // One refusal ends it: no point asking for the other pages.
+    await eventPage(districtCityUrl(city), deadline - Date.now()).catch(err => { if (/answered (401|403|429)$/.test(err.message)) throw err; });
     const pages = [null, ...wanted].map(async genre => {
       const url = genre ? districtGenreUrl(genre, city) : districtCityUrl(city);
       return districtList(await eventPage(url, deadline - Date.now()), genre).map(e => ({ ...e, page: url }));
