@@ -328,11 +328,12 @@ document.addEventListener('error', e => {
 function drawSide() {
   const side = $('.side', panel);
   if (!side || !state.seats) return;
-  const here = new Set(['district', ...(state.seats.map ? ['miraj', 'moviemax'] : [])]);
+  const here = new Set(['district', ...(state.seats.map ? [state.seats.map.platform] : [])]);
   const usable = state.offers.filter(o => here.has(o.key)), other = state.offers.filter(o => !here.has(o.key));
+  const otherNames = [...new Set(other.map(o => o.platform))].join(' and ');
   side.innerHTML = `<div class="count" role="group" aria-label="Tickets"><b>Tickets</b><button type="button" class="quiet" data-count="-1" aria-label="One ticket fewer">−</button><output>${state.count}</output><button type="button" class="quiet" data-count="1" aria-label="One ticket more">+</button></div>
     <fieldset class="wallet"><legend>Which cards do you hold?</legend><div class="deck">${usable.map(bankCard).join('')}</div></fieldset>
-    ${other.length ? `<details class="wallet"${other.some(o => state.cards.has(o.id)) ? ' open' : ''}><summary>${other.length} card offers on BookMyShow and PVR INOX</summary><small>These work only on those apps, so they are not taken off the bill here.</small><div class="deck">${other.map(bankCard).join('')}</div></details>` : ''}
+    ${other.length ? `<details class="wallet"${other.some(o => state.cards.has(o.id)) ? ' open' : ''}><summary>${other.length} card offers on ${esc(otherNames)}</summary><small>These work only on those apps, so they are not taken off the bill here.</small><div class="deck">${other.map(bankCard).join('')}</div></details>` : ''}
     ${state.seats.show?.format?.includes('3D') ? '<small>3D show: glasses may cost extra.</small>' : ''}<div id="bill" aria-live="polite"></div>`;
   price();
 }
@@ -383,7 +384,7 @@ function billView({ options, unavailable }) {
   return `${facts()}${options.map((o, i) => `<h3>${esc(o.name)}${i === 0 && options.length > 1 ? `<small>Lowest${allFinal ? '' : ' before booking fees'}</small>` : ''}</h3>
     <small>Tickets ${o.ticket_excl_gst == null ? '' : `${rupees(o.ticket_excl_gst)} before GST, `}${rupees(o.ticket_incl_gst)} with GST.</small>
     ${billSlip(o.slip, o.total_label)}
-    <form class="fee" data-platform="${esc(o.platform)}"><label>Fee shown at checkout, including its GST<input name="fee" type="number" min="0" max="9999" step="0.01" value="${esc(state.fees[o.platform] ?? '')}"></label><button class="quiet">Add fee</button></form>
+    <form class="fee" data-platform="${esc(o.platform)}"><label>${o.fee_source === 'published' ? 'Change if checkout shows a different fee, including its GST' : 'Fee shown at checkout, including its GST'}<input name="fee" type="number" min="0" max="9999" step="0.01" value="${esc(state.fees[o.platform] ?? '')}"></label><button class="quiet">${o.fee_source === 'published' ? 'Use this fee' : 'Add fee'}</button></form>
     ${o.offers.length ? `<details><summary>Your card offers</summary><ul>${o.offers.map(f => `<li><b>${esc(f.name)}</b>: ${f.applied ? `applied, saves ${rupees(f.saving)}` : `${f.saving ? `would save ${rupees(f.saving)}. ` : ''}${esc(f.reason)}`}${
       f.condition ? `<small>If you qualify: ${esc(f.condition)}</small>` : ''}${f.note ? `<small>${esc(f.note)}</small>` : ''}${source(f)}</li>`).join('')}</ul></details>` : ''}
     <p>${link(o.url, `Choose seats and pay on ${o.name.replace(' direct', '')}`)}</p>${source(o.source)}`).join('')}${missing(unavailable)}`;

@@ -66,6 +66,9 @@ export function quote({ items, fee = null, offers, platform, date, today, names 
     return { ...i, slab, published, gst: published ?? slab?.gst ?? null };
   });
   const prices = items.flatMap(i => Array(i.count).fill(i.price));
+  const publishedFee = items.length && items.every(i => Number.isFinite(i.fee)) ? round(items.reduce((s, i) => s + i.fee * i.count, 0)) : null;
+  const feeSource = fee !== null ? 'typed' : publishedFee !== null ? 'published' : null;
+  const feeAmount = fee !== null ? fee : publishedFee;
   const { best, rows } = bestOffer(offers, { platform, prices, date, today });
   const gstLines = new Map();
   const lines = tickets.map(t => {
@@ -78,12 +81,16 @@ export function quote({ items, fee = null, offers, platform, date, today, names 
     return { label: `${t.count} x ${t.label} before GST`, amount: round(t.price - t.gst) * t.count };
   });
   lines.push(...gstLines.values());
-  if (fee !== null) lines.push({ label: 'Booking fee, including its GST', amount: fee, note: 'The figure you typed from checkout' });
+  if (feeAmount !== null) lines.push({
+    label: feeSource === 'published' ? 'Convenience fee, including GST' : 'Booking fee, including its GST', amount: feeAmount,
+    note: feeSource === 'published' ? 'Published per ticket by the cinema' : 'The figure you typed from checkout',
+  });
   if (best) lines.push({ label: `${names.get(best.offer.id)} offer`, amount: -best.saving, note: 'If you qualify' });
   const slip = bill(lines);
   const total = list => round(list.reduce((s, t) => s + t, 0));
   return {
-    slip, final: fee !== null, total_label: fee !== null ? 'You pay' : "Before the app's booking fee",
+    slip, final: feeSource !== null, total_label: feeSource !== null ? 'You pay' : "Before the app's booking fee",
+    fee_source: feeSource, published_fee: publishedFee,
     ticket_incl_gst: total(prices), ticket_excl_gst: tickets.some(t => t.gst === null) ? null : total(tickets.map(t => round(t.price - t.gst) * t.count)),
     offers: rows.map(r => ({ id: r.offer.id, name: names.get(r.offer.id), applied: r === best, saving: r.saving,
       reason: r.reason, condition: r.offer.spend_condition, note: r.offer.notes, source_url: r.offer.source_url, checked_on: r.offer.checked_on, basis: r.offer.basis })),

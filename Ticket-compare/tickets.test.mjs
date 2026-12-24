@@ -5,6 +5,7 @@ import { createRoutes } from './api.mjs';
 import { pickEvents, range } from './public/when.js';
 import { citySlugs, cityCentre, cityName, matchCity, movieList, movieShows, safeImage, ShapeError } from './district.mjs';
 import { directUrl, findSection, matchFilms, matchTiming, chainOf, parseLayout, seatStatus } from './direct.mjs';
+import { PVR_HOME, PVR_NAME, matchPvrFilm, matchPvrShow, parsePvrLayout, pvrChainOf, pvrCity, pvrHeaders, pvrUrl } from './pvrinox.mjs';
 import { bestSeats, describe, filterCinemas, filterOptions, fromScreen, sectionView, seatRows, time12 } from './public/seats.js';
 import { benefit, gstSplit, judge as judgeList, bestOffer as bestOfList, liveOffers, offerNames, quote as quoteItems } from './pricing.mjs';
 
@@ -102,6 +103,49 @@ test('direct chain paths are an allowlist', () => {
   for (const p of ['cinemas', 'transaction/seats/set', 'session/x/2026-12-24/../../cinemas', 'seat_layout/1/a?x=1']) {
     assert.throws(() => directUrl('miraj', p), /not allowed/);
   }
+});
+
+test('PVR paths are an allowlist and headers match the public web client', () => {
+  assert.ok(pvrUrl('v1/booking/content/city'));
+  for (const p of ['v1/booking/content/cinemas', 'v1/booking/content/csessions', 'v1/booking/ticketing/transaction', 'v1/booking/ticketing/seatlayout/x', '../x']) {
+    assert.throws(() => pvrUrl(p), /not allowed/);
+  }
+  const h = pvrHeaders('Bengaluru');
+  assert.deepEqual([h.chain, h.platform, h.country, h.Authorization], ['PVR', 'WEBSITE', 'INDIA', 'Bearer']);
+  assert.equal(pvrChainOf('PVR Directors Cut, Forum Rex Walk'), 'pvrinox');
+  assert.equal(pvrChainOf('INOX Lido Mall'), 'pvrinox');
+  assert.equal(pvrChainOf('Miraj Cinemas: TGN Lotus Elite'), null);
+});
+
+test('PVR city, film, screen and time matching', () => {
+  assert.deepEqual(pvrCity(json('./samples/pvrinox_city.json')), { name: 'Bengaluru', lat: 12.915336, lon: 77.373046 });
+  const search = json('./samples/pvrinox_search.json');
+  assert.equal(matchPvrFilm(search, 'Avengers: Doomsday', { language: 'English', format: '3D' }), '35312');
+  assert.equal(matchPvrFilm(search, 'Avengers: Doomsday', { language: 'Hindi', format: '3D' }), null);
+  assert.equal(matchPvrFilm(search, 'King', { language: 'English', format: '3D' }), null);
+  assert.equal(matchPvrFilm(search, 'King', { language: 'Hindi', format: '2D' }), '36353');
+  const sessions = json('./samples/pvrinox_msessions.json');
+  const cinema = { lat: 12.97263, lon: 77.606767 }, base = { date: '2026-12-23', time: '22:30', language: 'English', format: '3D' };
+  assert.equal(matchPvrShow(sessions, cinema, { ...base, screen: 'AUDI 02' }).encrypted, 'token-audi-02');
+  assert.equal(matchPvrShow(sessions, cinema, { ...base, screen: 'AUDI 09', format: 'ATMOS' }).encrypted, 'token-atmos');
+  assert.equal(matchPvrShow(sessions, cinema, { ...base, screen: 'AUDI 09' }), null);
+  assert.equal(matchPvrShow(sessions, cinema, { ...base, time: '21:00', screen: 'AUDI 04' }), null);
+  assert.equal(matchPvrShow(sessions, { lat: 12.9, lon: 77.5 }, { ...base, screen: 'AUDI 02' }), null);
+});
+
+test('PVR seat layout: statuses, gaps, section labels, tax and screen on top', () => {
+  const map = parsePvrLayout(json('./samples/pvrinox_seat_layout.json'));
+  assert.equal(map.screen, 'top');
+  assert.deepEqual([map.min, map.max], [2, 12]);
+  assert.deepEqual(map.sections.map(s => [s.label, s.price, s.tax, s.fee, s.rows.length]), [
+    ['RECLINER', 2000, 305.08, 81.42, 3], ['RECLINER PRIME', 2400, 366.1, 81.42, 2], ['RECLINER PRIME', 2400, 366.1, 81.42, 1],
+  ]);
+  const row = map.sections[0].rows[0];
+  assert.deepEqual(row.seats.slice(0, 4).map(s => [s.col, s.n, s.status]), [[2, '1', 'free'], [3, '2', 'free'], [5, '3', 'free'], [6, '4', 'free']]);
+  assert.equal(map.sections[0].rows[1].seats.find(s => s.n === '5').status, 'sold');
+  assert.equal(findSection(map.sections, 'RECLINER ROWS').price, 2000);
+  assert.equal(findSection(map.sections, '3D RECLINER PRIME ROWS').price, 2400);
+  assert.equal(parsePvrLayout({}), null);
 });
 
 test('direct chain matching', () => {
@@ -240,7 +284,7 @@ test('whole chain offline: cities, seats, picked seats and sections', async () =
   const listed = await routes.shows({ city: 'bengaluru', movie: id, lat: '12.97', lon: '77.59', from: 'bengaluru' });
   assert.equal(listed.origin.kind, 'you');
   assert.ok(listed.cinemas[0].km <= listed.cinemas.at(-1).km);
-  assert.deepEqual(listed.blocked.map(u => u.platform), ['bookmyshow', 'pvrinox', 'cinepolis']);
+  assert.deepEqual(listed.blocked.map(u => u.platform), ['bookmyshow', 'cinepolis']);
   const seats = await routes.seats({ city: 'bengaluru', movie: id, show: show.id });
   assert.equal(seats.map.platform, 'miraj');
   assert.ok(seats.map.read_at);
@@ -252,6 +296,55 @@ test('whole chain offline: cities, seats, picked seats and sections', async () =
   }
   await assert.rejects(routes.price({ ...base, seats: '0-0-3' }), /not free/);
   assert.ok(seen.every(u => !u.includes('?') && !/\/cinemas$|transaction/.test(u)));
+});
+
+// A fake PVR INOX that answers for the District sample's PVR Directors Cut show.
+function pvrStub() {
+  const cinema = movieShows(movieHtml).cinemas.find(c => c.name.startsWith('PVR'));
+  const show = cinema.shows[0];
+  const seen = [];
+  const centre = '<script id="__NEXT_DATA__">{"props":{"pageProps":{"data":{"serverState":{"locationData":{"lat":12.97,"long":77.59}}}}}}</script>';
+  const fetchText = async (url, opts = {}) => {
+    seen.push({ url, opts });
+    if (url.includes('sitemap')) return xml;
+    if (url.endsWith('/bengaluru-movie-tickets')) return listHtml.replaceAll('mysuru', 'bengaluru').replaceAll('King', 'Avengers: Doomsday') + centre;
+    if (url.includes('district.in')) return movieHtml;
+    if (url === pvrUrl('v1/booking/content/city')) return read('./samples/pvrinox_city.json');
+    if (url === pvrUrl('v1/booking/content/search')) return read('./samples/pvrinox_search.json');
+    if (url === pvrUrl('v1/booking/content/msessions')) return read('./samples/pvrinox_msessions.json');
+    if (url === pvrUrl('v1/booking/ticketing/seatlayout')) {
+      const body = JSON.parse(opts.body);
+      assert.deepEqual([body.dated, body.encrypted, body.onPage, body.layoutType], [show.date, 'token-audi-02', false, 'NEW']);
+      return read('./samples/pvrinox_seat_layout.json');
+    }
+    throw new Error(`Unexpected call: ${url}`);
+  };
+  const routes = createRoutes({ fetchText, today: () => TODAY, locate: async () => ({ city: 'Bangalore', lat: 12.97, lon: 77.59 }) });
+  return { routes, seen, show, id: movieList(listHtml, 'bengaluru')[0].id };
+}
+
+test('whole PVR INOX chain offline: seats, section price, offer and fee', async () => {
+  const { routes, seen, show, id } = pvrStub();
+  const listed = await routes.shows({ city: 'bengaluru', movie: id, lat: '12.97', lon: '77.59', from: 'bengaluru' });
+  assert.deepEqual(listed.blocked.map(u => u.platform), ['bookmyshow', 'cinepolis']);
+  const seats = await routes.seats({ city: 'bengaluru', movie: id, show: show.id });
+  assert.deepEqual([seats.map.platform, seats.map.name, seats.map.url, seats.map.screen], ['pvrinox', PVR_NAME, PVR_HOME, 'top']);
+  assert.deepEqual([seats.map.sections[0].label, seats.map.sections[0].price, seats.map.sections[0].tax], ['RECLINER', 2000, 305.08]);
+  assert.deepEqual(seats.unavailable, []);
+  const out = await routes.price({ city: 'bengaluru', movie: id, show: show.id, seats: '0-0-2,0-0-3', cards: 'kotak-pvrinox-discount', fee_district: '40', fee_pvrinox: '69' });
+  const district = out.options.find(o => o.platform === 'district'), pvr = out.options.find(o => o.platform === 'pvrinox');
+  assert.deepEqual([district.slip.total, district.final], [2340, true]);
+  assert.deepEqual([pvr.slip.total, pvr.final, pvr.cards['kotak-pvrinox-discount'].saving], [3869, true, 200]);
+  assert.equal(pvr.source.source_url, pvrUrl('v1/booking/ticketing/seatlayout'));
+  assert.deepEqual(out.unavailable, []);
+  const published = await routes.price({ city: 'bengaluru', movie: id, show: show.id, seats: '0-0-2,0-0-3', cards: 'kotak-pvrinox-discount' });
+  const pvrOnly = published.options.find(o => o.platform === 'pvrinox');
+  assert.deepEqual([pvrOnly.slip.total, pvrOnly.final, pvrOnly.total_label, pvrOnly.fee_source, pvrOnly.published_fee], [3962.84, true, 'You pay', 'published', 162.84]);
+  assert.ok(pvrOnly.slip.lines.some(l => l.label === 'Convenience fee, including GST' && l.amount === 162.84));
+  const calls = seen.filter(x => x.url.includes('pvrcinemas.com'));
+  assert.ok(calls.length >= 4 && calls.every(x => x.opts.method === 'POST' && x.url.startsWith('https://api3.pvrcinemas.com/api/v1/booking/')));
+  assert.ok(calls.every(x => !x.url.includes('?') && !/\/cinemas$|csessions|transaction/.test(x.url)));
+  assert.ok(calls.some(x => x.opts.headers?.city === 'Bengaluru'));
 });
 
 test('a city away from the located point measures from the city centre', async () => {
@@ -275,7 +368,7 @@ test('a changed District page gives an unavailable entry, not a crash', async ()
 test('input validation', async () => {
   const { routes, id, show, area } = stub();
   const ok = { city: 'bengaluru', movie: id, show: show.id, picks: `${area.code}:2` };
-  for (const bad of [{ city: '../x' }, { movie: 'abc' }, { show: '1' }, { picks: '<b>:1' }, { picks: `${area.code}:0` }, { picks: `${area.code}:11` }, { picks: `${area.code}:6,${area.code}:6` }, { seats: '0-0' }, { seats: '0-0-1,0-0-1' }, { seats: '9-0-1' }, { fee_district: '-1' }, { fee_district: '1e9' }, { movie: '999999' }, { city: 'atlantis' }]) {
+  for (const bad of [{ city: '../x' }, { movie: 'abc' }, { show: '1' }, { picks: '<b>:1' }, { picks: `${area.code}:0` }, { picks: `${area.code}:11` }, { picks: `${area.code}:6,${area.code}:6` }, { seats: '0-0' }, { seats: '0-0-1,0-0-1' }, { seats: '9-0-1' }, { fee_district: '-1' }, { fee_district: '1e9' }, { fee_pvrinox: '-1' }, { fee_pvrinox: '1e9' }, { movie: '999999' }, { city: 'atlantis' }]) {
     await assert.rejects(routes.price({ ...ok, ...bad }), { constructor: (await import('../shared/http.mjs')).UserError }, JSON.stringify(bad));
   }
   assert.ok(await routes.price({ ...ok, cards: 'offer-since-removed' }));

@@ -1,0 +1,13 @@
+{
+ "status": 302,
+ "output": {
+  "cc": {
+   "id": 15,
+   "name": "Bengaluru",
+   "state": "KARNATAKA",
+   "lat": "12.915336",
+   "lng": "77.373046",
+   "cinemaCount": 28
+  }
+ }
+}

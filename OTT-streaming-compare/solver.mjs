@@ -36,12 +36,13 @@ const cover = (service, x = {}) => ({ service, screens: null, res: null, ads: nu
 const PLAN_SERVICE = {
   Netflix: 'netflix', JioHotstar: 'jiohotstar', SonyLIV: 'sonyliv', ZEE5: 'zee5', 'Amazon Prime': 'prime',
   'YouTube Premium': 'youtube', 'Apple TV': 'appletv', Hoichoi: 'hoichoi', ManoramaMAX: 'manoramamax', MUBI: 'mubi', STAGE: 'stage',
+  'ETV Win': 'etvwin',
 };
 
 // Whether a plan plays on a TV, from the provider's own pages; null where they do not say.
 function playsOnTv(service, p) {
   if (p.devices === 'mobile app' || /phone or tablet|Android\/iOS/.test(`${p.note} ${p.devices}`) || p.plan === 'Mobile') return false;
-  if (service === 'netflix' || service === 'hoichoi' || service === 'manoramamax' || service === 'zee5') return true;
+  if (service === 'netflix' || service === 'hoichoi' || service === 'manoramamax' || service === 'zee5' || service === 'etvwin') return true;
   if (service === 'jiohotstar') return p.plan === 'Super' || p.plan === 'Premium' ? true : null;
   if (service === 'sonyliv') return p.plan === 'LIV Premium' ? true : null;
   if (service === 'prime') return p.plan === 'Prime' ? true : null;

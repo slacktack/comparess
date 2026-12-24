@@ -2,6 +2,7 @@
 import { fetchText } from '../shared/http.mjs';
 import { citiesUrl } from './district.mjs';
 import { directUrl } from './direct.mjs';
+import { pvrHeaders, pvrUrl } from './pvrinox.mjs';
 import { highapeCityUrl } from './events.mjs';
 
 const chain = { method: 'POST', body: '{}', headers: { 'content-type': 'application/json' } };
@@ -10,6 +11,9 @@ const CHECKS = [
   ['HighApe', highapeCityUrl('bangalore'), {}, t => t.includes('initialListing')],
   ['Miraj', directUrl('miraj', 'now-showing'), chain, t => t.includes('Film_strCode')],
   ['MovieMax', directUrl('moviemax', 'now-showing'), chain, t => t.includes('Film_strCode')],
+  ['PVR INOX', pvrUrl('v1/booking/content/city'), { method: 'POST', body: '{"lat":"12.9716","lng":"77.5946"}', headers: pvrHeaders('India') }, t => {
+    try { return JSON.parse(t).output?.cc?.name === 'Bengaluru'; } catch { return false; }
+  }],
 ];
 
 let failed = false;

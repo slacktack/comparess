@@ -1,0 +1,704 @@
+{
+ "status": 200,
+ "output": {
+  "priceList": {
+   "RE-RECLINER": {
+    "price": "2000.00",
+    "priceCode": "RE-RECLINER",
+    "description": "RECLINER",
+    "convFee": 69.0,
+    "cgst": 6.21,
+    "sgst": 6.21,
+    "totalGstPerTkt": "305.08",
+    "netPerTkt": "1694.92"
+   },
+   "RP-RECLINER PRIME": {
+    "price": "2400.00",
+    "priceCode": "RP-RECLINER PRIME",
+    "description": "RECLINER PRIME",
+    "convFee": 69.0,
+    "cgst": 6.21,
+    "sgst": 6.21,
+    "totalGstPerTkt": "366.10",
+    "netPerTkt": "2033.90"
+   }
+  },
+  "rows": [
+   {
+    "t": "area",
+    "n": "RECLINER (2000.00)",
+    "nn": "RECLINER (1694.92 + GST)"
+   },
+   {
+    "t": "seats",
+    "n": "A",
+    "s": [
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "1",
+      "sn": "A1",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 2
+     },
+     {
+      "displaynumber": "2",
+      "sn": "A2",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 1
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "3",
+      "sn": "A3",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "4",
+      "sn": "A4",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "5",
+      "sn": "A5",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "6",
+      "sn": "A6",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "7",
+      "sn": "A7",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "8",
+      "sn": "A8",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
+    "t": "seats",
+    "n": "B",
+    "s": [
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "1",
+      "sn": "B1",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "2",
+      "sn": "B2",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "3",
+      "sn": "B3",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "4",
+      "sn": "B4",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "5",
+      "sn": "B5",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "6",
+      "sn": "B6",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "7",
+      "sn": "B7",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "8",
+      "sn": "B8",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
+    "t": "seats",
+    "n": "C",
+    "s": [
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "1",
+      "sn": "C1",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "2",
+      "sn": "C2",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "3",
+      "sn": "C3",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "4",
+      "sn": "C4",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "5",
+      "sn": "C5",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "6",
+      "sn": "C6",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "7",
+      "sn": "C7",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "8",
+      "sn": "C8",
+      "c": "RE-RECLINER",
+      "pc": "RE-RECLINER",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
+    "t": "area",
+    "n": "RECLINER PRIME (2400.00)",
+    "nn": "RECLINER PRIME (2033.90 + GST)"
+   },
+   {
+    "t": "seats",
+    "n": "D",
+    "s": [
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "1",
+      "sn": "D1",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "2",
+      "sn": "D2",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "3",
+      "sn": "D3",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "4",
+      "sn": "D4",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "5",
+      "sn": "D5",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "6",
+      "sn": "D6",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "7",
+      "sn": "D7",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "8",
+      "sn": "D8",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
+    "t": "seats",
+    "n": "E",
+    "s": [
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "1",
+      "sn": "E1",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "2",
+      "sn": "E2",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "3",
+      "sn": "E3",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "4",
+      "sn": "E4",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "5",
+      "sn": "E5",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "6",
+      "sn": "E6",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "7",
+      "sn": "E7",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "8",
+      "sn": "E8",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     }
+    ]
+   },
+   {
+    "t": "area",
+    "n": "RECLINER PRIME (2400.00)",
+    "nn": "RECLINER PRIME (2033.90 + GST)"
+   },
+   {
+    "t": "seats",
+    "n": "F",
+    "s": [
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     },
+     {
+      "displaynumber": "1",
+      "sn": "F1",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "2",
+      "sn": "F2",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "3",
+      "sn": "F3",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "4",
+      "sn": "F4",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 1,
+      "st": 0
+     },
+     {
+      "displaynumber": "5",
+      "sn": "F5",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "6",
+      "sn": "F6",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "7",
+      "sn": "F7",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "8",
+      "sn": "F8",
+      "c": "RP-RECLINER PRIME",
+      "pc": "RP-RECLINER PRIME",
+      "s": 2,
+      "st": 0
+     },
+     {
+      "displaynumber": "",
+      "sn": null,
+      "c": null,
+      "pc": null,
+      "s": 0,
+      "st": 0
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -8,7 +8,7 @@ Made by `fetchText` in `../shared/http.mjs`:
 
 - Header `User-Agent: New-Compares/0.1 (local prototype)`. No cookie, login, key or token.
 - Requests to one host start at least 1 s apart (`gap: 1000`).
-- 15 s timeout unless stated. A status outside 2xx becomes the error `<host> answered <status>`.
+- 15 s timeout unless stated (PVR INOX calls use 20 s, and District session calls use 45 s). A status outside 2xx becomes the error `<host> answered <status>`.
 - Answers are cached in memory (cleared after 500 entries).
 - On 401, 403, 429, a captcha or a bot challenge: stop. Record it. Do not work around it.
 
@@ -26,8 +26,8 @@ Movies, from city to price:
 | City list | `cities` | 1 |
 | City to movies | `movies` | 1, then 2 (location lookup first when `q` is given) |
 | Movie to shows | `shows` | 1, 2, 3 |
-| Show to seats | `seats` | 1, 2, 3; for a Miraj or MovieMax cinema also 4, 5, 6 |
-| Seats to price | `price` | Same as seats, then our own GST and card arithmetic. No partner gives a final total |
+| Show to seats | `seats` | 1, 2, 3; for a Miraj/MovieMax cinema also 4, 5, 6; for a PVR/INOX cinema also 12, 13, 14, 15 |
+| Seats to price | `price` | Same as seats, then our own GST and card arithmetic. PVR INOX publishes a convenience fee, which is added automatically unless a checkout fee is typed |
 
 Events: `events` makes call 1 (only to check the city), then 7 and 8 and HighApe 9 side by side. `event` makes 10 and/or 11.
 
@@ -121,6 +121,82 @@ curl -A "$UA" https://mirajcinemas.com/api/v1.0/webapp/seat_layout/52563/0161
 
 The ids in these curls are examples; take live ones from calls 4 and 5. Failure modes: no match between District's and the chain's film, cinema or time; a new seat status code (shown as unknown); 422 or an HTML page on other paths. The District price still shows.
 
+## PVR INOX
+
+Base: `https://api3.pvrcinemas.com/api/`. `pvrUrl()` in `pvrinox.mjs` builds only calls 12, 13, 14 and 15. Never add another path, and never anything that locks, reserves, sets seats or starts a transaction. No login, cookie or copied app token is used.
+
+Every call sends the ordinary public web-client headers `content-type: application/json`, `chain: PVR`, `city` (the resolved PVR city, or `India` for the city call), `appVersion: 1.0`, `platform: WEBSITE`, `country: INDIA`, and `Authorization: Bearer` with no value after `Bearer`.
+
+robots.txt (`https://www.pvrcinemas.com/robots.txt`, checked 2026-12-24): 33 specific disallows, none for `/api` or the root. Terms of use were not reviewed.
+
+### 12. City for a point
+
+- `POST https://api3.pvrcinemas.com/api/v1/booking/content/city`, cache 1 h.
+- Body `{"lat":"<lat>","lng":"<lon>"}`; `city` header `India` because the endpoint requires a non-empty header but resolves from the point.
+- Read: `output.cc.name`, `lat`, `lng`. The code uses those coordinates for the city's later requests.
+
+```bash
+curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/content/city' \
+  -H 'content-type: application/json' -H 'chain: PVR' -H 'city: India' \
+  -H 'appVersion: 1.0' -H 'platform: WEBSITE' -H 'country: INDIA' -H 'Authorization: Bearer' \
+  -d '{"lat":"12.9716","lng":"77.5946"}'
+```
+```json
+{"status":200,"output":{"cc":{"name":"Bengaluru","lat":"12.915336","lng":"77.373046"}}}
+```
+
+### 13. Films showing in a city
+
+- `POST https://api3.pvrcinemas.com/api/v1/booking/content/search`, cache 180 s, body `{"city":"Bengaluru","lat":"12.915336","lng":"77.373046","type":"HOME"}`.
+- Read: `output.ns[]`: group `id` (used as `mid`), `filmName`, `films[].filmCommonName`, `films[].language`, `films[].format`.
+- The live answer is about 1.57 MB.
+
+```bash
+curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/content/search' \
+  -H 'content-type: application/json' -H 'chain: PVR' -H 'city: Bengaluru' \
+  -H 'appVersion: 1.0' -H 'platform: WEBSITE' -H 'country: INDIA' -H 'Authorization: Bearer' \
+  -d '{"city":"Bengaluru","lat":"12.915336","lng":"77.373046","type":"HOME"}'
+```
+```json
+{"status":200,"output":{"ns":[{"id":"36353","filmName":"KING (HINDI)","films":[{"language":"Hindi","format":"","filmCommonName":"KING"}]}]}}
+```
+
+### 14. Sessions of a film
+
+- `POST https://api3.pvrcinemas.com/api/v1/booking/content/msessions`, cache 180 s, body `{"city":"Bengaluru","mid":"36353","lat":"12.915336","lng":"77.373046","dated":"NA"}`.
+- Read: `output.movieCinemaSessions[]`: `cinema.theatreId`, `name`, `latitude`, `longitude`; `experienceSessions[].shows[]`: `showDateStr`, 12-hour `showTime`, `screenName`, `filmFormat`, `movieFormat`, `soundFormat`, `screenType`, `language`, `status`, `statusTxt`, `encrypted`.
+- Status `0` is Lapsed and `3` is Housefull; only `1` and `2` are matched. The same cinema and minute can have several shows on different screens; screen name, format words and language break ties, and any remaining ambiguity is skipped.
+
+```bash
+curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/content/msessions' \
+  -H 'content-type: application/json' -H 'chain: PVR' -H 'city: Bengaluru' \
+  -H 'appVersion: 1.0' -H 'platform: WEBSITE' -H 'country: INDIA' -H 'Authorization: Bearer' \
+  -d '{"city":"Bengaluru","mid":"36353","lat":"12.915336","lng":"77.373046","dated":"NA"}'
+```
+```json
+{"status":200,"output":{"movieCinemaSessions":[{"cinema":{"theatreId":"529","name":"King's PVR Directors cut Forum REX WALK Bengaluru","latitude":"12.97255341","longitude":"77.6067667"},"experienceSessions":[{"shows":[{"showDateStr":"2026-12-24","showTime":"10:30 PM","screenName":"AUDI 02","language":"Hindi","status":1,"statusTxt":"Available","encrypted":"..."}]}]}]}}
+```
+
+### 15. Seat layout
+
+- `POST https://api3.pvrcinemas.com/api/v1/booking/ticketing/seatlayout`, no shared cache; the parsed map is kept 180 s per city, date and encrypted show.
+- Body must be exactly shaped like `{"dated":"2026-12-24","encrypted":"...","onPage":false,"layoutType":"NEW"}`: `onPage` is a boolean, not a string, and `Authorization` is exactly `Bearer` without a trailing space, or the API answers 400 `Failed to read request`.
+- Read: `output.priceList` (`price`, `description`, `totalGstPerTkt`, `convFee`, `cgst`, `sgst`); `output.rows`: `t: 'area'` headings with a price in brackets, then `t: 'seats'` rows with cells `displaynumber`, `sn`, `pc`/`c`, `s`, `st`.
+- Cell `s`: `0` gap, `1` selectable, `2` sold. `st` is a seat kind, not availability. The screen is above the rows. Columns keep their positions.
+- PVR's own grand total adds `price + convFee + cgst + sgst` per ticket. The parser stores `fee = convFee + cgst + sgst` on each section, and the bill includes it automatically when every picked section has all three values; a typed `fee_pvrinox` replaces it.
+
+```bash
+curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/ticketing/seatlayout' \
+  -H 'content-type: application/json' -H 'chain: PVR' -H 'city: Bengaluru' \
+  -H 'appVersion: 1.0' -H 'platform: WEBSITE' -H 'country: INDIA' -H 'Authorization: Bearer' \
+  -d '{"dated":"2026-12-24","encrypted":"...","onPage":false,"layoutType":"NEW"}'
+```
+```json
+{"status":200,"output":{"priceList":{"RE-RECLINER":{"price":"2000.00","description":"RECLINER","convFee":69.0,"cgst":6.21,"sgst":6.21,"totalGstPerTkt":"305.08"}},"rows":[{"t":"area","n":"RECLINER (2000.00)"},{"t":"seats","n":"A","s":[{"displaynumber":"1","pc":"RE-RECLINER","s":1,"st":2}]}]}}
+```
+
+Failure modes: a missing match for city, film, cinema or time; a lapsed or housefull show; `seatlayout` 400 for a malformed body; 500 code 12002 `Sorry, This Show is Closed for booking.` for a closed show; or a changed response shape. A 401, 403, 429 or challenge is a refusal: stop and record it. District's figures still show when PVR INOX fails.
+
 ## Events
 
 ### District
@@ -209,7 +285,6 @@ Do not call these from the app. "Observed" is what one plain request got.
 | Partner | Observed |
 |---|---|
 | BookMyShow | `robots.txt` answered 403 with a Cloudflare block page (2026-12-23) |
-| PVR INOX | Data host asks for its web app's headers; `cinemas` answered 403 (2026-12-23) |
 | Cinepolis | Data host answered 403, Cloudflare (2026-12-23) |
 | SortMyScene | 403 (2026-12-24) |
 | AllEvents | Pages answer 200, but `robots.txt` says collecting its data is not permitted and points to its API (developer.allevents.in) |

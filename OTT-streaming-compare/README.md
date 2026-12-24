@@ -101,6 +101,7 @@ Checked 2026-12-23 and 2026-12-24. User-Agent `New-Compares/0.1 (local prototype
 | YouTube Premium | `youtube.com/premium` | prices in page data, geo by IP |
 | Hoichoi, ManoramaMAX, MUBI, STAGE | their own plan pages | see `source_url` in `data/plans.json` |
 | Airtel | `airtelxstream.in` FAQ, `airtel.in` press release | recharge pages need a browser |
+| ETV Win (live) | `GET https://prodetvapi.etvwin.com/api/users/plans` | 200, no key or headers. JSON `data[]`: `name`, `amount`, `durationType`, `duration`, `strikedPrice`, `infos[]` (`Screens`, `Video Quality`, `Ads`). Premium ₹99/month and ₹499/year (list ₹599); Premium Plus ₹149/month and ₹699/year (list ₹899); 3 screens, 1 TV. No GST statement. API host robots.txt answers 500; terms not reviewed. |
 | Vi | `myvi.in` blogs | |
 | Tata Play Binge | `tataplay.com` FAQ | `tataplaybinge.com` 403 |
 | Sports rights, card offers | trade press and official releases | `source_url` and `source_type` on each entry |
@@ -134,7 +135,7 @@ GST: no source states whether prices include tax, so `gst_included` is null and 
 2. Netflix, Prime, SonyLIV and ZEE5 titles are never confirmed for India. No permitted source found.
 3. A listing with no year or language joins the only title of that name; with several it stays on its own as "year not known".
 4. No rent or buy prices.
-5. Sun NXT, aha, ETV Win, Lionsgate, Discovery+, Crunchyroll, FanCode, Chaupal, Planet Marathi and Tarang Plus have no direct price; their plan pages need a browser.
+5. Sun NXT, aha, Lionsgate, Discovery+, Crunchyroll, FanCode, Chaupal, Planet Marathi and Tarang Plus have no direct price; their plan pages need a browser. ETV Win now uses its own public plans API.
 6. Languages of each plan and audio tracks are not compared.
 7. Kabaddi, badminton and hockey have no streamer we could confirm. MotoGP, Serie A, French Open, NBA and other cricket tours are not captured.
 8. Team to competition matching is a short hand-kept list in `api.mjs`.

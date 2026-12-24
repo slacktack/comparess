@@ -119,7 +119,11 @@ Monthly plans: Rs 500 installation and Rs 1500 refundable deposit; 50 Mbps quart
 
 **RailWire.** `https://www.railwire.co.in/{State}.php` (static table; Uttar Pradesh is `Up_East.php` and `Up_west.php`). Installation up to Rs 3000: `https://www.railwire.co.in/installationcharges.php`. Subject to technical feasibility.
 
-**Airtel.** `https://www.airtel.in/plans/broadband` and `https://www.airtel.in/wifi-plans/` (static HTML). robots lists AI crawlers as allowed. Monthly billing has a Rs 1500 charge and the pages disagree on whether it is adjusted. The serviceability widget (`https://www.airtel.in/omni-serviceability/`, `https://digi-api.airtel.in/omniwidget/rest/pincode/validate/address`) was seen in script and never called; its contract and auth are unknown.
+**Airtel.** `https://www.airtel.in/plans/broadband` and `https://www.airtel.in/wifi-plans/` (static HTML). robots lists AI crawlers as allowed. Monthly billing has a Rs 1500 charge and the pages disagree on whether it is adjusted.
+
+The public serviceability widget calls `GET https://digi-api.airtel.in/omniwidget/rest/pincode/getPincodeDetails?pincode=560001&lob=BROADBAND&pageName=HOME&requestorSource=WEB&visitorId=00000000-0000-4000-8000-000000000000&requestId=00000000-0000-4000-8000-000000000000&sessionId=00000000-0000-4000-8000-000000000000` with no key or login. The four UUID-like query values are required, can be fixed public placeholders, and are not user data. `pincode=110001` and `560001` both answered `serviceabilityMap: {"Telemedia": true}` with `state`, `city`, `networkCity`, `circleName`. It checks only the pincode, not an address, and is not called by the page; the endpoint under `/pincode/validate/address` in older notes answers 405 to GET. `digi-api.airtel.in/robots.txt` has no robots route. Terms not reviewed.
+
+The serviceability widget is `https://www.airtel.in/omni-serviceability/`; its bundles are on `assets.airtel.in` and call `/omniwidget/rest/feasibility/checkFeasibility` and `/pincode/getPincodeDetails`. Those calls need a street address and are not made here.
 
 **Netplus.** `https://www.netplus.co.in/broadband-plans/`. Monthly price only, GST not stated. States come from the page's FAQ.
 
@@ -209,7 +213,7 @@ A third-party price is used only if two independent sources agree or the page is
 ## Open issues
 
 1. Third-party prices go stale. GetInternet passes 60 days on 2026-12-29: re-read it or the plans should go. ACT rests on a December 2025 announcement. Next: ask ACT for a tariff sheet, or read its plan pages by hand in an ordinary browser.
-2. No provider confirms service at an address. Next: check whether Airtel publishes its pincode check for outside use.
+2. No provider confirms service at an address. Airtel's public widget has a pincode-level check (`getPincodeDetails`, see Sources) but it only confirms Telemedia at the pincode, not the address; the address feasibility call needs a street address and is not used.
 3. Hathway's effective monthly figure has no stated term. Next: read the plan's term selector by hand and store term totals.
 4. Stored rows have no refresh script. Next: parsers for Tata Play, You and RailWire like `parseHathway`.
 5. Jio Fiber and BSNL are typed by hand and will drift. Re-read monthly.

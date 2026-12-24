@@ -1,0 +1,99 @@
+{
+ "status": 200,
+ "output": {
+  "movie": {
+   "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION  ENGLISH WITH ENGLISH SUBTITLE)"
+  },
+  "movieCinemaSessions": [
+   {
+    "cinema": {
+     "theatreId": "529",
+     "name": "King's PVR Directors cut Forum REX WALK Bengaluru",
+     "latitude": "12.97255341",
+     "longitude": "77.6067667"
+    },
+    "experienceSessions": [
+     {
+      "experience": "",
+      "shows": [
+       {
+        "theatreId": "529",
+        "sessionId": 1,
+        "screenName": "AUDI 03",
+        "showDateStr": "2026-12-23",
+        "showTime": "10:30 PM",
+        "filmFormat": "",
+        "movieFormat": "",
+        "soundFormat": "",
+        "screenType": "",
+        "language": "English",
+        "status": 1,
+        "statusTxt": "Available",
+        "encrypted": "token-audi-03"
+       },
+       {
+        "theatreId": "529",
+        "sessionId": 2,
+        "screenName": "AUDI 02",
+        "showDateStr": "2026-12-23",
+        "showTime": "10:30 PM",
+        "filmFormat": "",
+        "movieFormat": "",
+        "soundFormat": "",
+        "screenType": "",
+        "language": "English",
+        "status": 1,
+        "statusTxt": "Available",
+        "encrypted": "token-audi-02"
+       },
+       {
+        "theatreId": "529",
+        "sessionId": 3,
+        "screenName": "AUDI 04",
+        "showDateStr": "2026-12-23",
+        "showTime": "09:00 PM",
+        "filmFormat": "",
+        "movieFormat": "",
+        "soundFormat": "",
+        "screenType": "",
+        "language": "English",
+        "status": 0,
+        "statusTxt": "Lapsed",
+        "encrypted": "token-lapsed"
+       }
+      ]
+     },
+     {
+      "experience": "ATMOS",
+      "shows": [
+       {
+        "theatreId": "529",
+        "sessionId": 4,
+        "screenName": "AUDI 05",
+        "showDateStr": "2026-12-23",
+        "showTime": "10:30 PM",
+        "filmFormat": "",
+        "movieFormat": "ATMOS",
+        "soundFormat": "ATMOS",
+        "screenType": "ATMOS",
+        "language": "English",
+        "status": 2,
+        "statusTxt": "Filling Up Fast",
+        "encrypted": "token-atmos"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "cinema": {
+     "theatreId": "700",
+     "name": "Elsewhere",
+     "latitude": "12.9000000",
+     "longitude": "77.5000000"
+    },
+    "experienceSessions": []
+   }
+  ]
+ }
+}

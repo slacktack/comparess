@@ -3,13 +3,13 @@ import { fetchText as sharedFetch, UserError } from '../shared/http.mjs';
 import { locate as sharedLocate, distanceKm } from '../shared/geo.mjs';
 import { BASE, CITY_SITEMAP, citiesUrl, cityCentre, cityName, citySlugs, matchCity, movieList, movieShows } from './district.mjs';
 import { CHAINS, chainOf, directUrl, findSection, matchFilms, matchTiming, parseLayout } from './direct.mjs';
+import { PVR_HOME, PVR_NAME, matchPvrFilm, matchPvrShow, parsePvrLayout, pvrChainOf, pvrCity, pvrHeaders, pvrUrl } from './pvrinox.mjs';
 import { EVENT_SITEMAPS, GENRES, KINDS, PLATFORMS, cheapest, districtCityUrl, districtEvent, districtGenreUrl, districtList, districtSlugs, genrePages, highapeCity, highapeCityUrl, highapeEvent, highapeList, ist, kindOf, merge, parseId } from './events.mjs';
 import { benefit, judge, liveOffers, offerNames, quote, platformName } from './pricing.mjs';
 
 const OFFERS = JSON.parse(readFileSync(new URL('./data/offers.json', import.meta.url))).offers;
 export const BLOCKED = [
   { platform: 'bookmyshow', name: 'BookMyShow', url: 'https://in.bookmyshow.com/', reason: 'Price not available here. The site blocks automated requests.' },
-  { platform: 'pvrinox', name: 'PVR INOX direct', url: 'https://www.pvrcinemas.com/', reason: "Price not available here. Its data only answers its own web app." },
   { platform: 'cinepolis', name: 'Cinepolis direct', url: 'https://cinepolisindia.com/', reason: 'Price not available here. The site blocks automated requests.' },
 ];
 const EVENT_BLOCKED = [
@@ -37,7 +37,7 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
   const get = (url, ttl = 180, opts = {}) => fetchText(url, { ttl, gap: 1000, ...opts });
   const slugs = async () => citySlugs(await get(CITY_SITEMAP, 86400));
   const down = (name, err, url) => ({ name, url, reason: err.message });
-  const layouts = new Map(), timings = new Map();
+  const layouts = new Map(), timings = new Map(), pvrLayouts = new Map();
 
   async function movieFor(city, id) {
     if (!(await slugs()).has(city)) throw new UserError('District does not list that city. Pick one from the city list.');
@@ -75,6 +75,48 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     throw new Error('Could not match this cinema and show time on the chain’s own site.');
   }
 
+  const pvrPost = (path, body, city, ttl = 180, timeout = 20000) =>
+    get(pvrUrl(path), ttl, { method: 'POST', body: JSON.stringify(body), headers: pvrHeaders(city), timeout });
+  const chainFor = name => pvrChainOf(name) ?? chainOf(name);
+  const chainName = chain => (chain === 'pvrinox' ? PVR_NAME : CHAINS[chain].name);
+  const chainHome = chain => (chain === 'pvrinox' ? PVR_HOME : CHAINS[chain].home);
+
+  async function pvrCityFor(cinema, centre) {
+    const hasPoint = p => p && p.lat != null && p.lon != null && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon));
+    const at = [cinema, centre].find(hasPoint);
+    if (!at) throw new Error('Could not find PVR INOX’s city for this cinema.');
+    const lat = Number(at.lat), lon = Number(at.lon);
+    const city = pvrCity(JSON.parse(await pvrPost('v1/booking/content/city', { lat: String(lat), lng: String(lon) }, 'India', 3600)));
+    if (!city) throw new Error('Could not find PVR INOX’s city for this cinema.');
+    return { name: city.name, lat: city.lat ?? lat, lon: city.lon ?? lon };
+  }
+
+  async function pvrMap(cinema, movie, show, centre) {
+    const city = await pvrCityFor(cinema, centre);
+    const lat = String(city.lat), lng = String(city.lon);
+    const search = JSON.parse(await pvrPost('v1/booking/content/search', { city: city.name, lat, lng, type: 'HOME' }, city.name, 180));
+    const filmId = matchPvrFilm(search, movie.name, show);
+    if (!filmId) throw new Error('Could not match this film on PVR INOX’s site.');
+    const sessions = JSON.parse(await pvrPost('v1/booking/content/msessions', { city: city.name, mid: filmId, lat, lng, dated: 'NA' }, city.name, 180));
+    const timing = matchPvrShow(sessions, cinema, show);
+    if (!timing) throw new Error('Could not match this cinema and show time on PVR INOX’s site.');
+    const mapKey = `${city.name} ${show.date} ${timing.encrypted}`;
+    const hit = pvrLayouts.get(mapKey);
+    if (hit && hit.until > now()) return hit.map;
+    const source_url = pvrUrl('v1/booking/ticketing/seatlayout');
+    const raw = JSON.parse(await pvrPost('v1/booking/ticketing/seatlayout', { dated: show.date, encrypted: timing.encrypted, onPage: false, layoutType: 'NEW' }, city.name, 0));
+    const layout = parsePvrLayout(raw);
+    if (!layout) throw new Error('PVR INOX’s own site sent no seat positions for this show.');
+    const map = { ...layout, platform: 'pvrinox', name: PVR_NAME, url: PVR_HOME, source_url, read_at: new Date(now()).toISOString() };
+    if (pvrLayouts.size > 200) pvrLayouts.clear();
+    pvrLayouts.set(mapKey, { map, until: now() + 180e3 });
+    return map;
+  }
+
+  async function chainMap(chain, movie, cinema, show, centre) {
+    return chain === 'pvrinox' ? pvrMap(cinema, movie, show, centre) : directMap(chain, movie, cinema, show);
+  }
+
   async function directMap(chain, movie, cinema, show) {
     const timing = await findTiming(chain, movie, cinema, show);
     const source_url = directUrl(chain, `seat_layout/${timing.sessionId}/${String(timing.cinemaId).replace(/[^A-Za-z0-9]/g, '')}`);
@@ -98,7 +140,7 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
       if (seat.status !== 'free') throw new UserError(`Row ${row.name}, seat ${seat.n} is not free any more. Pick another seat.`);
       counts.set(section, (counts.get(section) ?? 0) + 1);
     }
-    return [...counts].map(([section, count]) => ({ label: section.label, price: section.price, tax: section.tax, count }));
+    return [...counts].map(([section, count]) => ({ label: section.label, price: section.price, tax: section.tax, fee: section.fee, count }));
   }
 
   // The city meant by `q` and/or `city`, against District's city list.
@@ -258,18 +300,18 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
 
     async seats({ city, movie, show }) {
       const showId = match(show, /^\d{1,10}-\d{1,10}$/, 'Pick a show.');
-      const { movie: picked } = await movieFor(citySlug(city), movieId(movie));
+      const { movie: picked, centre } = await movieFor(citySlug(city), movieId(movie));
       let found;
       try { found = await districtShow(picked, showId); } catch (err) {
         if (err instanceof UserError) throw err;
         return { map: null, sections: [], unavailable: [down('District', err, picked.url)] };
       }
-      const chain = chainOf(found.cinema.name);
+      const chain = chainFor(found.cinema.name);
       const out = { cinema: found.cinema.name, show: found.show, link: found.show.link ?? picked.url, sections: found.show.areas, map: null, unavailable: [],
         source: { basis: 'live', source_url: picked.url, checked_on: today() } };
       if (chain) {
-        try { out.map = await directMap(chain, picked, found.cinema, found.show); }
-        catch (err) { out.unavailable.push(down(CHAINS[chain].name, err, CHAINS[chain].home)); }
+        try { out.map = await chainMap(chain, picked, found.cinema, found.show, centre); }
+        catch (err) { out.unavailable.push(down(chainName(chain), err, chainHome(chain))); }
       }
       return out;
     },
@@ -311,8 +353,8 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
       const cards = String(p.cards ?? '').split(',');
       const live = liveOffers(OFFERS, today());
       const held = live.filter(o => cards.includes(o.id)), names = offerNames(live);
-      const fees = { district: fee(p.fee_district), miraj: fee(p.fee_miraj), moviemax: fee(p.fee_moviemax) };
-      const { movie } = await movieFor(city, id);
+      const fees = { district: fee(p.fee_district), miraj: fee(p.fee_miraj), moviemax: fee(p.fee_moviemax), pvrinox: fee(p.fee_pvrinox) };
+      const { movie, centre } = await movieFor(city, id);
 
       let cinema, show;
       try { ({ cinema, show } = await districtShow(movie, showId)); } catch (err) {
@@ -325,12 +367,12 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
         cards: Object.fromEntries(live.map(o => judge(o, { platform, prices: items.flatMap(i => Array(i.count).fill(i.price)), date: show.date, today: today() }))
           .filter(r => r.offer.platform === platform).map(r => [r.offer.id, { saving: r.saving, reason: r.reason }])),
       });
-      const chain = chainOf(cinema.name);
+      const chain = chainFor(cinema.name);
       const unavailable = [], options = [];
       let map = null;
       if (chain) {
-        try { map = await directMap(chain, movie, cinema, show); }
-        catch (err) { unavailable.push(down(CHAINS[chain].name, err, CHAINS[chain].home)); }
+        try { map = await chainMap(chain, movie, cinema, show, centre); }
+        catch (err) { unavailable.push(down(chainName(chain), err, chainHome(chain))); }
       }
       if (ids && !map) throw new UserError('The seat map for this show cannot be read now. Pick a section instead.');
 
@@ -350,7 +392,7 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
       if (map) {
         const fromChain = ids ? wanted : wanted.map(w => {
           const s = findSection(map.sections, w.label);
-          return s && { label: w.label, price: s.price, tax: s.tax, count: w.count };
+          return s && { label: w.label, price: s.price, tax: s.tax, fee: s.fee, count: w.count };
         });
         if (fromChain.every(Boolean)) options.push(option(map.platform, map.name, map.url, map.source_url, fromChain));
         else unavailable.push({ name: map.name, url: map.url, reason: 'This section has a different name or several prices on the chain’s own site.' });

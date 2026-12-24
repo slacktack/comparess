@@ -1,0 +1,117 @@
+{
+ "status": 302,
+ "output": {
+  "ns": [
+   {
+    "id": "36353",
+    "filmName": "KING (HINDI)",
+    "format": "",
+    "films": [
+     {
+      "filmId": "36353",
+      "filmName": "KING (HINDI)",
+      "format": "",
+      "language": "Hindi",
+      "filmCommonName": "KING",
+      "filmCommonCode": "36353"
+     },
+     {
+      "filmId": "39795",
+      "filmName": "KING (HINDI ATMOS)",
+      "format": "ATMOS",
+      "language": "Hindi",
+      "filmCommonName": "KING",
+      "filmCommonCode": "36353"
+     },
+     {
+      "filmId": "39797",
+      "filmName": "KING (HINDI 4DX)",
+      "format": "4DX",
+      "language": "Hindi",
+      "filmCommonName": "KING",
+      "filmCommonCode": "36353"
+     },
+     {
+      "filmId": "39808",
+      "filmName": "KING (HINDI DTSX)",
+      "format": "DTSX",
+      "language": "Hindi",
+      "filmCommonName": "KING",
+      "filmCommonCode": "36353"
+     }
+    ]
+   },
+   {
+    "id": "35312",
+    "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION  ENGLISH WITH ENGLISH SUBTITLE)",
+    "format": "3D MS - Infinity Vision",
+    "films": [
+     {
+      "filmId": "39343",
+      "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION  ENGLISH WITH ENGLISH SUBTITLE)",
+      "format": "3D MS - Infinity Vision",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39345",
+      "filmName": "AVENGERS: DOOMSDAY (3D ENGLISH ATMOS WITH ENGLISH SUBTITLE)",
+      "format": "3D ATMOS",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39347",
+      "filmName": "AVENGERS: DOOMSDAY (ENGLISH WITH ENGLISH SUBTITLE)",
+      "format": "",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39348",
+      "filmName": "AVENGERS: DOOMSDAY (3D ENGLISH WITH ENGLISH SUBTITLE)",
+      "format": "3D",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39406",
+      "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION ENGLISH ATMOS WITH ENGLISH SUBTITLE)",
+      "format": "3D MS - Infinity Vision ATMOS",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39410",
+      "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION ENGLISH 4DX WITH ENGLISH SUBTITLE)",
+      "format": "3D MS - Infinity Vision 4DX",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39412",
+      "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION ENGLISH ICE WITH ENGLISH SUBTITLE)",
+      "format": "3D MS - Infinity Vision ICE",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     },
+     {
+      "filmId": "39414",
+      "filmName": "AVENGERS: DOOMSDAY (3D ENGLISH MS - INFINITY VISION SCREEN-X WITH ENGLISH SUBTITLE)",
+      "format": "3D MS - Infinity Vision SCREENX",
+      "language": "English",
+      "filmCommonName": "AVENGERS: DOOMSDAY",
+      "filmCommonCode": "35312"
+     }
+    ]
+   }
+  ]
+ }
+}

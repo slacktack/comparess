@@ -2,7 +2,7 @@
 
 ## What it does
 
-Pick a city, a movie, a show and seats or a seat section, and get the bill line by line: ticket price, GST, card offer and the booking fee you type from checkout. Prices come from District for every cinema it lists, and also from Miraj's and MovieMax's own sites. Nothing is booked, locked or paid here. Its API also lists events (comedy, music, theatre and more) from District and HighApe, with the same event on both merged.
+Pick a city, a movie, a show and seats or a seat section, and get the bill line by line: ticket price, GST, card offer and the booking fee from checkout or, for PVR INOX, from its published seat layout. Prices come from District for every cinema it lists, and also from Miraj's, MovieMax's and PVR INOX's own sites. Nothing is booked, locked or paid here. Its API also lists events (comedy, music, theatre and more) from District and HighApe, with the same event on both merged.
 
 From the repository root (Node 22, no dependencies):
 
@@ -19,6 +19,7 @@ node Ticket-compare/check-partners.mjs         # one request per partner: is thi
 | `api.mjs` | Our routes, input checks, District to direct matching, caches |
 | `district.mjs` | Parsers for District's sitemap and pages; image host check; show links |
 | `direct.mjs` | Miraj and MovieMax: path allowlist, film, cinema and time matching, seat layout parser |
+| `pvrinox.mjs` | PVR INOX: path allowlist, city, film, cinema and show matching, seat layout parser |
 | `events.mjs` | District and HighApe events: URLs, parsers, kinds, merging, id check |
 | `PARTNER-CALLS.md` | Every partner call with curl, and moving to your own server |
 | `check-partners.mjs` | The partner check |
@@ -45,7 +46,7 @@ All are `GET /api/tickets/<name>`. A bad parameter gives HTTP 400 with `{"error"
 | `movies` | `q`, `city` (at least one) | `q`: pincode, address or `lat, lon`, up to 200 characters. `city`: District slug. `city` wins over the city of `q` |
 | `shows` | `city`, `movie`, optional `lat`, `lon`, `from` | `movie`: 1 to 9 digits. `lat` 6 to 38, `lon` 68 to 98. `from`: slug of the located city |
 | `seats` | `city`, `movie`, `show` | `show`: `cid-sid`, as in `52080-48912` |
-| `price` | `city`, `movie`, `show`, then `seats` or `picks`; optional `cards`, `fee_district`, `fee_miraj`, `fee_moviemax` | `seats`: 1 to 10 distinct `section-row-column` ids from the seat map. `picks`: `code:count` pairs, District section codes, 10 tickets in total. `cards`: ids from `offers`, comma separated. Fees: rupees, up to 4 digits and 2 decimals |
+| `price` | `city`, `movie`, `show`, then `seats` or `picks`; optional `cards`, `fee_district`, `fee_miraj`, `fee_moviemax`, `fee_pvrinox` | `seats`: 1 to 10 distinct `section-row-column` ids from the seat map. `picks`: `code:count` pairs, District section codes, 10 tickets in total. `cards`: ids from `offers`, comma separated. Fees: rupees, up to 4 digits and 2 decimals |
 
 ```
 GET /api/tickets/events?city=bengaluru
@@ -99,11 +100,11 @@ GET /api/tickets/price?city=bengaluru&movie=208857&show=52080-48912&seats=1-3-13
 
 `events` rules: sorted by start; past events dropped; unknown is `null`; `price_from` is that site's lowest ticket (it can be a child ticket or one of several phases); `km` only when `q` gave a point within 150 km. Two sites' listings are one event only if same day, start within 90 minutes, same place (within 300 m or matching venue name) and the same name, the same opening three words, or the same headline before the first dash. Cards offers are not applied to events: no stored offer says it covers them.
 
-`price` rules: `final` is true only when a fee was typed for that platform. One offer per booking (the largest saving). Offers apply only on their own platform. A one-ticket discount counts against the cheapest ticket. GST split: price up to 105 is 5%, over 118 is 18% (both inclusive of GST); in between is left unsplit. A tax figure reported by the chain is used as is.
+`price` rules: `final` is true when a fee was typed for that platform, or when every item carries a published per-ticket fee (PVR INOX). One offer per booking (the largest saving). Offers apply only on their own platform. A one-ticket discount counts against the cheapest ticket. GST split: price up to 105 is 5%, over 118 is 18% (both inclusive of GST); in between is left unsplit. A tax figure reported by the chain is used as is. `fee_source` is `typed`, `published` or `null`; for PVR INOX, `fee_pvrinox` typed from checkout overrides the seat map's published convenience fee.
 
 ## Sources
 
-Requests are server side, without login or cookies, with `User-Agent: New-Compares/0.1 (local prototype)`, at least 1 s apart per host (`../shared/http.mjs`). No key is needed for any source in use. No source publishes a rate limit that we found. Not legal advice. All checked 2026-12-23.
+Requests are server side, without login or cookies, with `User-Agent: New-Compares/0.1 (local prototype)`, at least 1 s apart per host (`../shared/http.mjs`). No key is needed for any source in use. No source publishes a rate limit that we found. Not legal advice. All checked 2026-12-23 unless stated.
 
 ### District: city list
 
@@ -208,13 +209,36 @@ seat_layout: {"data":{"seatLayout":{"result":{"seats":{"ScreenOnTop":false,"area
 
 Also tried: `moviesbycinema` and `citylist` answered 422 or the HTML page.
 
+### PVR INOX
+
+Base: `https://api3.pvrcinemas.com/api/`. `pvrUrl()` builds only these four read paths:
+
+| Call | Method and parameters | We read | Cache |
+|---|---|---|---|
+| `v1/booking/content/city` | POST; body `{"lat":"...","lng":"..."}`; `city` header `India` | `output.cc`: `name`, `lat`, `lng` | 1 h |
+| `v1/booking/content/search` | POST; body `{"city":"...","lat":"...","lng":"...","type":"HOME"}` | `output.ns[]`: `id`, `filmName`, `films[].filmCommonName`, `films[].language`, `films[].format` | 180 s |
+| `v1/booking/content/msessions` | POST; body `{"city":"...","mid":"...","lat":"...","lng":"...","dated":"NA"}` | `output.movieCinemaSessions[]`: cinema coordinates, `experienceSessions[].shows[]` | 180 s |
+| `v1/booking/ticketing/seatlayout` | POST; body `{"dated":"YYYY-MM-DD","encrypted":"...","onPage":false,"layoutType":"NEW"}` | `output.priceList`, `output.rows` | 180 s |
+
+Every call sends the same ordinary web-client headers: `content-type: application/json`, `chain: PVR`, `city` (the PVR city, or `India` for the city call), `appVersion: 1.0`, `platform: WEBSITE`, `country: INDIA`, `Authorization: Bearer`. The bearer value is empty; there is no login, cookie or copied app token. `cinemas` and `csessions` are not called.
+
+- `msessions` is the show list: `showDateStr`, 12-hour `showTime`, `screenName`, `movieFormat`, `soundFormat`, `screenType`, `language`, `status`, `encrypted`. Status `0` is lapsed, `3` is housefull; only `1` (available) and `2` (filling up fast) are matched. The same cinema and time can appear on several screens, so screen name, format words and language break ties; still ambiguous means no match.
+- `search` is grouped by film and language; `films[]` carries the base title and variants. `mid` for `msessions` is the group's `id`.
+- `seatlayout`: `priceList[priceCode]` has `description`, `price`, `totalGstPerTkt`, `convFee`, `cgst`, `sgst`. `rows[]` has `t: 'area'` headings such as `RECLINER (2000.00)` followed by `t: 'seats'` rows; cells carry `displaynumber`/`sn`, `pc`/`c`, `s`, `st`. `s` is `0` gap, `1` selectable, `2` sold; `st` is a seat kind, not availability. Rows keep their column positions, and the screen is above the rows.
+- PVR's own grand total adds `price + convFee + cgst + sgst` per ticket. `parsePvrLayout()` stores `fee = convFee + cgst + sgst` on each section; when all picked sections have it, the bill automatically includes a "Convenience fee, including GST" line and `final` is true. If `fee_pvrinox` is typed, it replaces that published fee. If any component is absent, no fee is assumed.
+- Matching: city from the cinema coordinates through `city` (`output.cc.name`), film by normalised base title and language in `search`, cinema by nearest coordinates within 1 km, show by date, start minute and status with screen/format/language tie-breaks, section by name after dropping prices, `rows` and `3D`.
+
+**robots.txt** (`https://www.pvrcinemas.com/robots.txt`, checked 2026-12-24): 33 specific disallows, none for `/api` or the root. Terms of use were not reviewed.
+
+**Calls we must never make:** any PVR path outside the four above, or anything that locks, reserves, sets seats or starts a booking.
+
 ### How a District show is matched to a direct one
 
-1. Chain: District cinema name starts with `Miraj`, `MovieMax` or `Movie Max`.
-2. Film: title equal after dropping bracketed text, `2D`, `3D`, `4DX`, `IMAX` and punctuation; same language; the title has `3D` exactly when the District format does.
-3. Cinema: same 6 digit pincode, else same full name; exactly one candidate.
-4. Show: exactly one `timing` starting at the same date and minute.
-5. Section (for District's price): names equal after dropping `3D`, `row`, `rows` and punctuation, with one price.
+1. Chain: District cinema name starts with `Miraj`, `MovieMax` or `Movie Max` for the vendor API; otherwise a name containing `PVR` or `INOX` goes to PVR INOX.
+2. Miraj/MovieMax film: title equal after dropping bracketed text, `2D`, `3D`, `4DX`, `IMAX` and punctuation; same language; the title has `3D` exactly when the District format does. PVR film: base title and language from `search`.
+3. Miraj/MovieMax cinema: same 6 digit pincode, else same full name; exactly one candidate. PVR cinema: nearest coordinates within 1 km.
+4. Show: Miraj/MovieMax need exactly one `timing` starting at the same date and minute. PVR takes the same date and minute, skips lapsed and housefull shows, then uses screen name, format words and language to break ties.
+5. Section: names equal after dropping `3D`, `row`/`rows`, price labels and punctuation, with one price.
 
 Any miss gives an `unavailable` entry and District's figures still show. Seen or visible in the code:
 
@@ -231,16 +255,6 @@ Any miss gives an `unavailable` entry and District's figures still show. Seen or
 - Answer: HTTP 403, a Cloudflare page titled `Attention Required! | Cloudflare`.
 - Stopped there: a bot block. No official public developer API was found. Cuelinks and EarnKaro list affiliate links (commission, no data).
 
-### PVR and INOX (PVR INOX)
-
-- `https://www.pvrcinemas.com/` loads (200). Its JavaScript calls `POST https://api3.pvrcinemas.com/api/v1/booking/content/{city|csessions|cinemas}`.
-- `city` with no extra headers: 400 `Required header 'chain' is not present.`
-- `city`, `csessions` with `chain: PVR`: 400 `Required header 'city' is not present.`
-- with `chain` and `city`: 400 `Required header 'appVersion' is not present.`
-- `cinemas` with `chain: PVR`: 403 `{"status":403,"error":"Forbidden"}`.
-- Stopped there: a 403, and going on meant imitating their web app and its token.
-- An INOX domain was not tried separately; INOX cinemas are priced here through District only.
-
 ### Cinepolis
 
 - `https://cinepolisindia.com/` loads (200). Its JavaScript uses `https://api_new.cinepolisindia.com/api` (`movies/cities`, `movies/now-playing`, `movies/show-times/...`).
@@ -248,7 +262,7 @@ Any miss gives an `unavailable` entry and District's figures still show. Seen or
 - Answer: HTTP 403, Cloudflare `Attention Required!`.
 - Stopped there.
 
-PVR, INOX and Cinepolis cinemas still appear with District's price. That is District's price for that cinema, not the chain's own.
+Cinepolis cinemas still appear with District's price. That is District's price for that cinema, not the chain's own. PVR and INOX cinemas appear with PVR INOX's own price when the show and section match; otherwise only District's price shows.
 
 ### Other platforms
 
@@ -295,7 +309,7 @@ Official bank or District pages; the URL for each is in `data/offers.json`. Not 
 |---|---|---|
 | `data/offers.json` (13 entries) | Each entry's `source_url` | Monthly, and before 2026-12-31 when the HSBC offers end. Open the URL, correct the fields, set `checked_on`. Where two documents disagree, keep the lower limit. `flat_fnb` and expired entries are hidden |
 | `data/fees.json` | GST Council release, chain tax fields, District booking terms | When GST changes. The rates that run are in `gstSplit()` in `pricing.mjs`; change both |
-| `samples/*` | Trimmed live responses (`*_event*`, `highape_city` for events) | When a source changes shape. Keep only fields the code reads; never add a `cinemas` response. `*_now_showing.json` and `wikidata.json` are not used by any test |
+| `samples/*` | Trimmed live responses (`*_event*`, `highape_city` for events; `pvrinox_*` for PVR INOX) | When a source changes shape. Keep only fields the code reads; never add a `cinemas` response. `*_now_showing.json` and `wikidata.json` are not used by any test |
 
 Nothing about the user is stored on the server. The browser keeps ticked cards and ticket count in `localStorage` under `tickets`.
 
@@ -310,7 +324,12 @@ Nothing about the user is stored on the server. The browser keeps ticked cards a
 | `Could not match this film...` | Title or format differs on the chain | Compare `now-showing` titles with District's | `matchFilms()` |
 | `Could not match this cinema and show time...` | No pincode in an address, two candidates, show already dropped | Read the `session` response for that film and date | `matchTiming()` |
 | `...sent no seat positions` | Layout changed | Read `seat_layout` for that show | `parseLayout()` |
-| Seats marked `?` | New status code | Find the code in the chain site's seat script | `STATUS` in `direct.mjs` |
+| Seats marked `?` | New status code | Find the code in the chain site's seat script | `STATUS` in `direct.mjs`; `parsePvrLayout()` in `pvrinox.mjs` |
+| `Could not find PVR INOX’s city...` | Cinema coordinates missing or `city` changed shape | `curl` `v1/booking/content/city` with the cinema coordinates | `pvrCityFor()` in `api.mjs`; `pvrCity()` in `pvrinox.mjs` |
+| `Could not match this film on PVR INOX’s site.` | Title or language differs in `search` | Compare `output.ns[].filmName`, `films[].language` | `matchPvrFilm()` |
+| `Could not match this cinema and show time on PVR INOX’s site.` | Cinema over 1 km away, show lapsed/housefull, or ambiguous at the same minute | Read `msessions` for that film and city | `matchPvrShow()` |
+| `PVR INOX’s own site sent no seat positions...` | `seatlayout` shape changed | Read `seatlayout` for that encrypted show | `parsePvrLayout()` |
+| PVR convenience fee line is missing | `priceList` lacks `convFee`, `cgst` or `sgst` | Inspect `priceList` in the seat layout | `parsePvrLayout()`; the fee stays typed from checkout |
 | `District events page changed shape` or `...event page changed shape` | Page data moved | Look for `EventData` or JSON-LD `Event` | `districtList()`, `districtEvent()` |
 | `HighApe ... changed shape` | Page data moved | Look for `initialListing` | `highapeList()`, `highapeEvent()` |
 | One event shows twice | Names or venues differ between sites | Compare the two listings | `sameEvent()`; prefer a missed merge to a wrong one |
@@ -329,18 +348,18 @@ Each offer in `data/offers.json` has `image`: `url` (the bank's own file), `page
 
 ## Open issues
 
-1. **No total is final without the user.** No platform publishes its booking fee. District shows it at checkout; Miraj and MovieMax only after a seat lock. Next: note real checkout fees by hand in a browser, with date and seat price.
+1. **District, Miraj and MovieMax booking fees still need the user.** PVR INOX publishes its convenience fee and its GST in the seat layout, which we add automatically; its checkout total has not been compared with a real booking. District shows its fee at checkout; Miraj and MovieMax only after a seat lock. Next: note real checkout fees by hand in a browser, with date and seat price.
 2. **Public hosting is not covered by District's terms** (see District above). Next: read the terms in a browser; ask District.
 3. **Show links are not confirmed to land on the chosen show**. District's page does load inside our `iframe` (checked 2026-12-23). Most links are built from the page's template. Next: click several, including one for a show District did not list a link for.
-4. **Direct matching misses** ATMOS and INFINITY VISION variants and shows about to start. Past-midnight shows are untested. Next: map format words to District's `scrnFmt`.
+4. **Miraj and MovieMax matching misses** ATMOS and INFINITY VISION variants and shows about to start. PVR uses format words for tie-breaks. Past-midnight shows are untested. Next: map format words to District's `scrnFmt`.
 5. **Default date, language and format only.** Next: try District cinema pages (`-CD{id}`), which carry 5 dates on a path without a query.
-6. **No own prices for BookMyShow, PVR INOX, Cinepolis.** Next: write to their business teams for a partner feed.
+6. **No own prices for BookMyShow and Cinepolis.** Next: write to their business teams for a partner feed.
 7. **A removed card id breaks pricing** for browsers that saved it (`price` rejects unknown ids).
 8. **A map pin preselects a section only where there is no seat map.** For Miraj and MovieMax it opens the lowest-priced show without picking seats.
 9. **`data/fees.json` is not read**; GST slabs and fee reasons live in code.
-10. **Screen-on-top layouts** are tested only with made-up data.
+10. **Screen-on-top layouts** were tested with made-up data; PVR INOX now supplies a real screen-top layout, but the drawing has not been compared side by side with PVR's own screen.
 11. **Axis SELECT spend condition** is unconfirmed (see its `notes`). GST on the booking fee and state ticket caps are unverified.
-12. **The `cinemas` call** is off limits for the reason given under Sources.
+12. **Collecting `cinemas` is off limits** for the reason given under Sources; PVR uses `msessions` instead.
 13. **Section order in the section view is a guess** from the names, with the screen drawn at the top.
 14. **Event coverage is partial.** District category pages give only their first events; HighApe covers seven city areas; no comedy-only or concert-only specialist is read. Next: partner access.
 15. **Some events appear twice** when sites spell names differently (House of Bandana Ft. Khyber and Khybier).

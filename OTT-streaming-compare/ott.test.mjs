@@ -66,6 +66,15 @@ test('a benefit shorter than its pack is not counted', () => {
   assert.equal(c, undefined);
 });
 
+test('ETV Win prices come from its own public plans API', () => {
+  const [cheap] = run({ services: 'etvwin' }).confirmed;
+  assert.deepEqual(names(cheap), ['ETV Win Premium Yearly']);
+  assert.equal(cheap.monthly.total, 41.58); // 499/12
+  const [noAds] = run({ services: 'etvwin', ads: 'no' }).confirmed;
+  assert.deepEqual(names(noAds), ['ETV Win Premium Plus Yearly']);
+  assert.equal(noAds.monthly.total, 58.25); // 699/12
+});
+
 test('an unpriced service is listed and the rest still returns', () => {
   const r = run({ services: 'netflix,crunchyroll' });
   assert.equal(r.confirmed[0].monthly.total, 149);
