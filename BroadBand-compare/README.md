@@ -76,7 +76,7 @@ Location suggestions come from the shared `/api/geo/suggest`.
 
 ## Sources
 
-Requests go out with `user-agent: New-Compares/0.1 (local prototype)`, no key and no login. No rate limit is published by any provider below; live feeds are cached for 24 hours with an 8 second timeout. All checked 2026-12-23. robots.txt was read for the main provider sites and none of those read disallows the page used; Netplus, Alliance and RailWire give no `*` rules. Terms pages are unread unless the entry says otherwise.
+Requests go out with `user-agent: COMPARE/0.1 (local prototype)`, no key and no login. No rate limit is published by any provider below; live feeds are cached for 24 hours with an 8 second timeout. All checked 2026-12-23. robots.txt was read for the main provider sites and none of those read disallows the page used; Netplus, Alliance and RailWire give no `*` rules. Terms pages are unread unless the entry says otherwise.
 
 ### Live
 

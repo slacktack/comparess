@@ -4,12 +4,13 @@ import { showEvents } from './events.js';
 import { time12, lowest, percentFull, sectionView, fromScreen, filterCinemas, filterOptions, seatRows, seatId, describe, bestSeats } from './seats.js';
 
 const saved = (() => { try { return JSON.parse(localStorage.getItem('tickets')) ?? {}; } catch { return {}; } })();
-const state = { fees: {}, count: Math.min(10, Math.max(1, Number(saved.count) || 2)), cards: new Set(saved.cards), pins: [], offers: [] };
+const state = { fees: {}, count: Math.min(10, Math.max(1, Number(saved.count) || 2)), cards: new Set(saved.cards), pins: [], offers: [], date: null };
 const remember = () => { try { localStorage.setItem('tickets', JSON.stringify({ count: state.count, cards: [...state.cards] })); } catch { /* storage off */ } };
 const movies = $('#movies'), shows = $('#shows'), bar = $('#bar'), find = $('#find');
 const panel = Object.assign(document.createElement('div'), { className: 'panel' });
 
 const day = d => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
+const shortDate = d => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const mins = n => (n ? `${Math.floor(n / 60)}h ${n % 60}m` : null);
 const poster = (m, lazy = true) => (m.poster
   ? `<img class="poster" src="${esc(m.poster)}" alt="Poster of ${esc(m.name)}" width="160" height="240"${lazy ? ' loading="lazy"' : ''} referrerpolicy="no-referrer" data-name="${esc(m.name)}">`
@@ -24,7 +25,7 @@ const missing = list => (list?.length ? list.map(u => notice(`${u.name}: ${u.rea
 
 api('tickets/cities').then(({ cities }) => find.elements.city.insertAdjacentHTML('beforeend',
   cities.map(c => `<option value="${esc(c.slug)}">${esc(c.name)}</option>`).join(''))).catch(() => {});
-api('tickets/offers').then(d => { state.offers = d.offers; drawBlocked(); if (panel.isConnected) drawSide(); if ($('#quick')) quick(); }).catch(() => {});
+api('tickets/offers').then(d => { state.offers = d.offers; drawBlocked(); if (panel.isConnected) drawSide(); }).catch(() => {});
 
 // The location box is optional once a city is picked.
 find.elements.city.onchange = () => { $('#q').required = !find.elements.city.value; };
@@ -63,91 +64,54 @@ async function search() {
   const key = JSON.stringify(form);
   if (state.films === key) return;
   state.films = key;
+  state.date = null;
   shows.innerHTML = '';
   closePanel();
   await run(movies, 'Finding movies', async () => {
     const data = await api('tickets/movies', form);
     Object.assign(state, { city: data.city, cityName: data.city_name, point: data.point, from: data.from, pins: [] });
-    return `<h2>Movies in ${esc(data.city_name ?? '')}</h2>${data.movies.length > 3 ? '<input type="search" name="filter" autocomplete="off" aria-label="Filter movies" placeholder="Find a movie">' : ''}
+    return `<h2>Movies in ${esc(data.city_name ?? '')}</h2>${data.via === 'pvrinox' ? '<p>District is not answering this server. These films and their seat maps come straight from PVR INOX.</p>' : ''}${data.movies.length > 3 ? '<input type="search" name="filter" autocomplete="off" aria-label="Filter movies" placeholder="Find a movie">' : ''}
       <ul class="posters">${data.movies.map(m => `<li data-title="${esc(m.name.toLowerCase())}"><button type="button" aria-pressed="false" data-movie="${esc(m.id)}">${poster(m)}<b>${esc(m.name)}</b><small>${
         esc([m.languages.join(', '), m.certificate, mins(m.minutes)].filter(Boolean).join(', '))}</small></button></li>`).join('')}</ul>
-      <p class="none" hidden>No movie matches that name.</p>${data.movies.length ? missing(data.unavailable) : browseView(data.unavailable)}`;
+      <p class="none" hidden>No movie matches that name.</p>${data.movies.length ? missing(data.unavailable) : `${notice('No movie list came back. Try another city, or open one of the sites below.', 'warn')}${missing(data.unavailable)}`}`;
   });
-  if ($('#quick')) quick();
 }
 
 movies.oninput = e => {
-  if (e.target.closest('#quick')) return;
   const want = e.target.value.trim().toLowerCase();
   let left = 0;
   for (const li of movies.querySelectorAll('[data-title]')) left += !(li.hidden = !li.dataset.title.includes(want));
   $('.none', movies).hidden = left > 0;
 };
 
-// District answers visitors but not every server, so its own page is shown and the price is typed.
-function browseView(unavailable) {
-  const u = unavailable.find(x => x.name === 'District');
-  if (!u) return missing(unavailable);
-  const today = new Date().toLocaleDateString('en-CA');
-  return `<div class="cols browse"><div><h3>1. Pick your show and seats</h3><p>This is District's own page. ${link(u.url, 'Open it full size')}</p>
-      <div class="live"><iframe src="${esc(u.url)}" title="Movies on District" referrerpolicy="no-referrer"></iframe></div></div>
-    <form id="quick"><h3>2. See what your card saves</h3>
-      <div class="pair"><label>Ticket price (₹)<input name="price" type="number" inputmode="decimal" min="1" max="10000" step="0.01" value="250"></label>
-      <label>Show date<input name="date" type="date" min="${today}" value="${today}"></label></div>
-      <div class="count" role="group" aria-label="Tickets"><b>Tickets</b><button type="button" class="quiet" data-step="-1" aria-label="One ticket fewer">−</button><output>${state.count}</output><button type="button" class="quiet" data-step="1" aria-label="One ticket more">+</button></div>
-      <p id="quickout" role="status"></p><div class="deck"></div></form></div>`;
-}
-
-async function quick() {
-  const form = $('#quick'), out = $('#quickout'), mine = state.quick = {};
-  if (!form) return;
-  try {
-    const { total, cards } = await api('tickets/cards', { price: form.price.value, count: state.count, date: form.date.value });
-    if (mine !== state.quick) return;
-    const rows = cards.map(c => ({ ...c, offer: state.offers.find(o => o.id === c.id) })).filter(c => c.offer).sort((a, b) => (b.saving ?? 0) - (a.saving ?? 0));
-    const best = rows.find(c => c.saving && state.cards.has(c.id));
-    out.innerHTML = best ? `<b>${rupees(best.pay)}</b> with your ${esc(`${best.offer.bank} ${best.offer.card}`)} on ${esc(best.offer.platform)}, instead of ${rupees(total)}. Booking fee is extra.`
-      : `<b>${rupees(total)}</b> for ${state.count} without a card offer. Booking fee is extra. Tick the cards you hold.`;
-    $('.deck', form).innerHTML = rows.map(c => bankCard(c.offer)).join('');
-    for (const c of rows) {
-      const card = form.querySelector(`[data-offer="${CSS.escape(c.id)}"]`);
-      card.classList.toggle('none', !c.saving);
-      $('[data-saves]', card).textContent = `On ${c.offer.platform}. ${c.saving ? `Saves ${rupees(c.saving)}, you pay ${rupees(c.pay)}` : c.reason}`;
-    }
-  } catch (err) { if (mine === state.quick) out.textContent = err.message; }
-}
 movies.onsubmit = e => e.preventDefault();
-movies.onchange = e => {
-  const { name, value, checked } = e.target;
-  if (!e.target.closest('#quick')) return;
-  if (name === 'card') { state.cards[checked ? 'add' : 'delete'](value); remember(); }
-  quick();
-};
 
 movies.onclick = async e => {
-  const step = e.target.closest('[data-step]');
-  if (step) {
-    state.count = Math.min(10, Math.max(1, state.count + Number(step.dataset.step)));
-    $('#quick output').textContent = state.count;
-    remember();
-    quick();
-    return;
-  }
   const b = e.target.closest('[data-movie]');
   if (!b) return;
   for (const x of movies.querySelectorAll('[data-movie]')) x.setAttribute('aria-pressed', x === b);
   state.movie = b.dataset.movie;
   state.pins = [];
+  await loadShows();
+};
+
+async function loadShows(date = state.date) {
+  state.date = date;
   closePanel();
   await run(shows, 'Loading shows', async () => {
-    state.data = await api('tickets/shows', { city: state.city, movie: state.movie, from: state.from, ...state.point });
+    const params = { city: state.city, movie: state.movie, from: state.from, ...state.point };
+    if (date && state.movie.startsWith('pvr:')) params.date = date;
+    const data = await api('tickets/shows', params);
+    state.data = data;
     state.filter = { language: '', format: '', after: '', order: 'near' };
+    if (!state.date) state.date = data.date ?? data.days?.[0]?.date ?? null;
+    else if (data.days?.length && !data.days.some(d => d.date === state.date)) state.date = data.date ?? data.days[0].date;
     return showsView();
   });
   drawList();
   drawBlocked();
   shows.scrollIntoView();
-};
+}
 
 function hero() {
   const { movie, info } = state.data;
@@ -158,17 +122,29 @@ function hero() {
     ${info.ratings?.length ? `<p>${info.ratings.map(r => esc(`${r.source} rates it ${r.value} out of ${r.out_of}`)).join('. ')}.</p>` : ''}</div></div>`;
 }
 
+function datePicker() {
+  const days = state.data.days ?? [];
+  if (state.data.via !== 'pvrinox' || !days.length) return '';
+  return `<label>Date<select name="date">${days.map(d => `<option value="${esc(d.date)}"${d.date === state.date ? ' selected' : ''}>${
+    esc(`${d.wd ? `${d.wd}, ` : ''}${shortDate(d.date)}`)}</option>`).join('')}</select></label>`;
+}
+
 function showsView() {
   const { movie, cinemas, languages, unavailable, distance_note, source: src } = state.data;
   const all = cinemas.flatMap(c => c.shows);
-  if (!all.length) return `${hero()}${notice('No shows listed for this date. Check District for later dates, or try another movie or city.', 'warn')}${missing(unavailable)}<div id="blocked"></div>`;
+  const direct = state.data.via === 'pvrinox';
+  const pickDate = datePicker();
+  if (!all.length) return `${hero()}${notice(direct ? `No PVR INOX shows are listed for ${state.date ? day(state.date) : 'this date'}. Try another date, film or city.` : 'No shows listed for this date. Check District for later dates, or try another movie or city.', 'warn')}${pickDate ? `<form class="ask filters">${pickDate}</form>` : ''}${missing(unavailable)}<div id="blocked"></div>`;
   const options = filterOptions(cinemas);
   const select = (name, label, first) => (options[name].length ? `<label>${label}<select name="${name}"><option value="${name === 'order' ? 'near' : ''}">${first}</option>${
     options[name].map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select></label>` : '');
   const other = languages.filter(l => !all.some(s => s.language === l));
-  return `${hero()}<p><b>${esc([...new Set(all.map(s => s.date))].map(day).join(', '))}</b>. District's default language and format only. ${
-    link(movie.url, `See other dates${other.length ? `, ${other.join(' and ')}` : ''} and formats on District`)}</p>
-    <form class="ask filters">${select('language', 'Language', 'Any')}${select('format', 'Format', 'Any')}${select('after', 'Time', 'Any time')}${select('order', 'Order', 'Nearest first')}</form>
+  const dates = esc([...new Set(all.map(s => s.date))].map(day).join(', '));
+  const when = direct
+    ? `<p><b>${dates}</b>. PVR INOX's own showtimes. ${link(movie.url, 'Open PVR INOX')} for other dates and formats.</p>`
+    : `<p><b>${dates}</b>. District's default language and format only. ${link(movie.url, `See other dates${other.length ? `, ${other.join(' and ')}` : ''} and formats on District`)}</p>`;
+  return `${hero()}${when}
+    <form class="ask filters">${pickDate}${select('language', 'Language', 'Any')}${select('format', 'Format', 'Any')}${select('after', 'Time', 'Any time')}${select('order', 'Order', 'Nearest first')}</form>
     ${distance_note ? `<p>${esc(distance_note)}</p>` : ''}<div id="map"></div><ul class="options" id="cinemas"></ul>${source(src)}
     <div id="pins"></div>${missing(unavailable)}<div id="blocked"></div>`;
 }
@@ -176,7 +152,7 @@ function showsView() {
 function timeButton(s) {
   const full = percentFull(s.areas), low = lowest(s.areas);
   return `<button type="button" data-show="${esc(s.id)}" aria-pressed="${s.id === state.show}"><b>${time12(s.time)}</b><small>${esc(s.format ?? '')}</small><small>${
-    low == null ? 'Price not published' : `from ${rupees(low).replace(/\.00$/, '')}`}</small><small>${full == null ? '' : full >= 80 ? `<span class="nearly">Nearly full</span>` : `${full}% full`}</small></button>`;
+    low == null ? (state.data.via === 'pvrinox' ? 'Seat map and price' : 'Price not published') : `from ${rupees(low).replace(/\.00$/, '')}`}</small><small>${full == null ? '' : full >= 80 ? `<span class="nearly">Nearly full</span>` : `${full}% full`}</small></button>`;
 }
 
 async function drawList() {
@@ -248,6 +224,8 @@ async function openShow(id, wanted = null) {
     const data = await api('tickets/seats', { city: state.city, movie: state.movie, show: id });
     if (state.show !== id) return '';
     state.seats = data;
+    const shown = state.data.cinemas.find(c => c.shows.some(s => s.id === id))?.shows.find(s => s.id === id);
+    if (shown && data.sections?.length) shown.areas = data.sections;
     if (wanted != null && !data.map) state.section = data.sections.find(a => a.price === wanted)?.code ?? null;
     return stage();
   });
@@ -255,7 +233,7 @@ async function openShow(id, wanted = null) {
   drawSide();
 }
 
-const SCREEN = side => `<div class="screen ${side}"><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 4Q150 26 292 4L298 12Q150 40 2 12Z" fill="#b9c4e2" stroke="#1a2580" stroke-width="2"/></svg>Screen this way</div>`;
+const SCREEN = side => `<div class="screen ${side}"><svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M8 4Q150 26 292 4L298 12Q150 40 2 12Z" fill="#b9c4e2" stroke="#1254d8" stroke-width="2"/></svg>Screen this way</div>`;
 
 function seatButton(row, seat) {
   const id = seatId(row, seat);
@@ -312,12 +290,13 @@ function blocks() {
 
 function stage() {
   const { map, sections, unavailable, source: src } = state.seats;
-  return `${missing(unavailable)}${map ? `${hall()}<h4>District's counts for this show</h4>` : ''}${sections.length ? blocks() : ''}${src ? source(src) : ''}`;
+  if (!map && !sections.length) return `${missing(unavailable)}${src ? source(src) : ''}`;
+  return `${missing(unavailable)}${map ? `${hall()}<h4>Seats left by section</h4>` : ''}${sections.length ? blocks() : ''}${src ? source(src) : ''}`;
 }
 
 const BANKS = { 'Axis Bank': '#8f1444', 'IDFC FIRST Bank': '#8e1b22', HSBC: '#3b3f46', 'ICICI Bank': '#a4381c', 'RBL Bank': '#1f3f8f', 'SBI Card': '#22557f', Kotak: '#a3141b' };
 const drawnCard = o => `<span class="bank">${badge(o.bank)}${esc(o.bank)}</span><i aria-hidden="true"></i><b>${esc(o.card)}</b>`;
-const bankCard = o => `<label class="bankcard" data-offer="${esc(o.id)}" style="--bank:${BANKS[o.bank] ?? '#1a2580'}"><span class="face">${
+const bankCard = o => `<label class="bankcard" data-offer="${esc(o.id)}" style="--bank:${BANKS[o.bank] ?? '#1254d8'}"><span class="face">${
   o.image ? `<img src="${esc(o.image.url)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="scale:${Number(o.image.zoom ?? 1)};transform-origin:${esc(o.image.at ?? 'center')}">` : drawnCard(o)}</span>
   <span class="deal"><input type="checkbox" name="card" value="${esc(o.id)}"${state.cards.has(o.id) ? ' checked' : ''}><span><b>${esc(`${o.bank} ${o.card}`)}</b>${esc(o.benefit)}<small data-saves></small></span></span></label>`;
 // The banks host these pictures; if one stops loading, draw the card instead.
@@ -328,7 +307,7 @@ document.addEventListener('error', e => {
 function drawSide() {
   const side = $('.side', panel);
   if (!side || !state.seats) return;
-  const here = new Set(['district', ...(state.seats.map ? [state.seats.map.platform] : [])]);
+  const here = new Set(state.bill?.options.map(o => o.platform) ?? (state.data.via === 'pvrinox' ? ['pvrinox'] : ['district', ...(state.seats.map ? [state.seats.map.platform] : [])]));
   const usable = state.offers.filter(o => here.has(o.key)), other = state.offers.filter(o => !here.has(o.key));
   const otherNames = [...new Set(other.map(o => o.platform))].join(' and ');
   side.innerHTML = `<div class="count" role="group" aria-label="Tickets"><b>Tickets</b><button type="button" class="quiet" data-count="-1" aria-label="One ticket fewer">−</button><output>${state.count}</output><button type="button" class="quiet" data-count="1" aria-label="One ticket more">+</button></div>
@@ -490,9 +469,14 @@ function setCount(n) {
   price();
 }
 
-shows.onchange = e => {
+shows.onchange = async e => {
   const { name, value, checked } = e.target;
   if (name === 'card') state.cards[checked ? 'add' : 'delete'](value);
+  else if (name === 'date') {
+    await loadShows(value);
+    shows.querySelector('select[name="date"]')?.focus({ preventScroll: true });
+    return;
+  }
   else if (name in (state.filter ?? {})) { state.filter[name] = value; drawList(); return; }
   else return;
   remember();

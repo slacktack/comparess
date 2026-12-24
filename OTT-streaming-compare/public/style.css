@@ -2,7 +2,7 @@
 h2 { margin-top: 2rem; }
 form.ask fieldset label { font-weight: 400; display: flex; align-items: center; gap: .35rem; }
 .logo { width: 24px; height: 24px; margin: 0; flex: none; }
-.initials { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; border-radius: 4px; background: var(--ink); color: #fff; font-size: .625rem; font-weight: 700; }
+.initials { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; border-radius: 4px; background: var(--solid); color: #fff; font-size: .625rem; font-weight: 700; }
 form.ask label.check { display: flex; gap: .5rem; align-items: center; align-self: end; min-height: 2.75rem; }
 .combo { position: relative; }
 .combo input#title { font-size: 1.2rem; min-height: 3.25rem; }
@@ -44,8 +44,8 @@ button.small { min-height: 2.75rem; padding: .2rem .6rem; font-size: .875rem; }
 .combo .tile, .buy .tile, .rows .tile { padding: .2rem .3rem; border-bottom-width: .2rem; }
 .combo .tile b, .buy .tile b, .rows .tile b { font-size: .7rem; }
 .combo .tile small, .buy .tile small, .rows .tile small { display: none; }
-.play { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: var(--ink); }
-.play span { position: absolute; inset: auto 0 0; padding: .3rem; background: rgb(26 37 128 / .85); font-size: .875rem; }
+.play { position: relative; display: block; width: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: var(--solid); }
+.play span { position: absolute; inset: auto 0 0; padding: .3rem; background: rgb(18 84 216 / .85); font-size: .875rem; }
 iframe.art { border: 0; }
 
 .logos { display: flex; flex-wrap: wrap; gap: .25rem .6rem; font-size: .875rem; }
@@ -58,7 +58,7 @@ iframe.art { border: 0; }
 .buy .pics { display: flex; flex-direction: column; gap: .4rem; }
 .buy p { margin: 0 0 .5rem; }
 .buy p .logo, .alt .logo { margin-right: .4rem; }
-.go { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1rem; border-radius: 3px; font-weight: 650; text-decoration: none; background: var(--ink); color: #fff; }
+.go { display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem 1rem; border-radius: 3px; font-weight: 650; text-decoration: none; background: var(--solid); color: #fff; }
 .total { background: var(--carbon); padding: .9rem; font-size: 1.15rem; }
 .total b { font-size: 1.6rem; font-stretch: 85%; }
 .total p { margin: 0; }

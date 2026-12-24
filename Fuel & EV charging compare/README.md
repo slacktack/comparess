@@ -69,7 +69,7 @@ No parameters. Returns `vehicles`, `cards`, `tariffs`, `homePlans`, `surchargeRa
 `/api/fuel/running?km=1000&p_petrol=111.68&e_petrol=20` returns `{"km":1000,"rows":[{"id":"petrol","perKm":5.584,"month":5584}, ...]}`.
 
 ## Sources
-All checked 2026-12-23 with `compare-research/0.1` or the app's `New-Compares/0.1 (local prototype)`. No keys except where said. Shared code also calls Nominatim, Photon, India Post and OpenFreeMap; those belong to `../shared`.
+All checked 2026-12-23 with `compare-research/0.1` or the app's `COMPARE/0.1 (local prototype)`. No keys except where said. Shared code also calls Nominatim, Photon, India Post and OpenFreeMap; those belong to `../shared`.
 
 ### Used live
 **PPAC daily price PDF** (official; Delhi, Mumbai, Chennai, Kolkata petrol and diesel)

@@ -1,6 +1,6 @@
 const cache = new Map();
 const nextSlot = new Map();
-const UA = 'New-Compares/0.1 (local prototype)';
+const UA = 'COMPARE/0.1 (local prototype)';
 
 export class UserError extends Error {}
 

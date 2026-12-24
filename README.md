@@ -1,4 +1,4 @@
-# New Compares
+# COMPARE
 
 Compares what things really cost in India: broadband, movie tickets, fuel and EV charging, insurance and streaming. Plain Node.js and plain web pages, with no packages to install.
 
@@ -19,7 +19,7 @@ npm test
 | Folder | What it does | Docs |
 |---|---|---|
 | `BroadBand-compare/` | Plans at a pincode and their monthly cost | [README](BroadBand-compare/README.md) |
-| `Ticket-compare/` | Shows, live seats, card offers | [README](Ticket-compare/README.md) |
+| `Ticket-compare/` | Shows by date, live seats, card offers | [README](Ticket-compare/README.md) |
 | `Fuel & EV charging compare/` | Pumps, chargers, prices, trip plans | [README](<Fuel & EV charging compare/README.md>) |
 | `Insurance COmpare/` | Published premiums and claims records | [README](<Insurance COmpare/README.md>) |
 | `OTT-streaming-compare/` | Who streams a title, and the cheapest way to watch | [README](OTT-streaming-compare/README.md) |
@@ -40,6 +40,8 @@ Each folder has an `api.mjs` (its routes), a `public/` folder (its page), `data/
 | `places.mjs` | Old and new names of Indian places |
 | `ui.js`, `ui.css` | Location picker, bill slips, notices, logos, icons, the phone menu and the look |
 | `map.js`, `map-style.js` | Maps, pins, routes and the pin picker |
+| `maplibre/`, `fonts/` | Local MapLibre GL 5.6.0 and Anek Latin files, with their licences. No third-party script or font host |
+| `home.js`, `home.css`, `credits.js` | Scripts and page styles kept out of the HTML, so the CSP can refuse inline scripts |
 
 ### Shared outside sources
 
@@ -49,21 +51,27 @@ Each folder has an `api.mjs` (its routes), a `public/` folder (its page), `data/
 | Nominatim | `https://nominatim.openstreetmap.org/search?countrycodes=in&limit=1&postalcode=560034&format=jsonv2` and `/reverse?lat=12.93&lon=77.63` | One request a second for the whole app. Not for search as you type |
 | India Post | `https://api.postalpincode.in/pincode/560034` | No key. Often slow, so it gets 4 seconds, then `pincodes.txt` answers |
 | OpenFreeMap | `https://tiles.openfreemap.org/planet` | Map data, no key. Credit OpenStreetMap |
-| MapLibre GL | `unpkg.com/maplibre-gl@5.6.0` | Pinned with a checksum in `map.js`. Change both together |
+| MapLibre GL | Local copy of `unpkg.com/maplibre-gl@5.6.0` in `shared/maplibre/` | Pinned with a checksum in `map.js`. Change the file, version and checksum together |
 
 Blinkit's location service is not used. It is a private service with no public access, and `blinkit.com/robots.txt` returned an error page to us on 2026-12-23.
 
 ## Put it on Vercel
 
-`vercel.json` is ready. Import the repository on Vercel and deploy, with no settings to change. `build.mjs` copies only the page files into `dist/`, so data and server code are not published. One function, `api/index.mjs`, answers every `/api/` call from Mumbai.
+`vercel.json` is ready. Import the repository on Vercel and deploy, with no settings to change. `build.mjs` copies only the page files into `dist/`, so data and server code are not published. One function, `api/index.mjs`, answers every `/api/` call from Mumbai: the `/api/(.*)` rewrite keeps the route path and query, and the function hands them to `server.mjs`.
 
-A test build passed on 2026-12-23 (`vercel build`). It has not been deployed. Before making it public:
+The production deployment at https://comparess.vercel.app was checked on 2026-12-24. District refuses Vercel's server with 403, so the tickets page uses PVR INOX's own API for its movie list, showtimes, seats and bill. We do not proxy District. Before making the site public:
 
 1. **District's terms are for personal, non-commercial use.** The tickets page depends on District, so keep the site private or get permission.
 2. **Keep the repository private too.** `samples/` and `data/` hold copies of other companies' pages and catalogues.
-3. **Some sites may refuse Vercel's servers** even though they answer a home connection. Check every department after the first deploy.
+3. **Some sites may refuse Vercel's servers.** District does, and the tickets page uses its PVR INOX fallback instead. Check every department after a deploy.
 4. **Typed addresses reach the server in the web address**, so they can appear in Vercel's request logs.
 5. **The memory of recent answers is per server copy**, so the one-a-second limit for Nominatim is not kept across copies. With real traffic, use a paid or self-hosted service.
+
+## Security
+
+`server.mjs` gives every response the same policy that `vercel.json` gives the static files; `shared/shared.test.mjs` asserts the two lists match. The policy allows scripts, styles, fonts and API calls from this site only; it allows map tiles from OpenFreeMap, pictures over https, the YouTube trailer frame and the District live-seat frame. It refuses `object`, inline scripts, inline event handlers, framing this site, and form posts elsewhere. `style-src 'unsafe-inline'` is still needed for inline style attributes (bars, seat columns), but style elements are external files.
+
+The pages no longer hold inline scripts or `<style>` blocks. MapLibre, its stylesheet and the Anek Latin font are served locally, with their licences in the repository. All API routes are read-only GET routes, inputs are checked in `api.mjs`, and served filenames must stay inside their own `public` or `shared` folder.
 
 ## Your own server instead of Vercel
 

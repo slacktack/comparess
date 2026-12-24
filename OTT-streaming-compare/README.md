@@ -48,7 +48,7 @@ Example: `/api/ott/compare?services=netflix,jiohotstar&network=none`, trimmed:
 
 ## Sources
 
-Checked 2026-12-23 and 2026-12-24. User-Agent `New-Compares/0.1 (local prototype)`, no logins, no keys. Terms of use were not read beyond robots.txt unless said.
+Checked 2026-12-23 and 2026-12-24. User-Agent `COMPARE/0.1 (local prototype)`, no logins, no keys. Terms of use were not read beyond robots.txt unless said.
 
 ### Title catalogues, one entry per service
 

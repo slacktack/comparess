@@ -1,4 +1,4 @@
-# New-Compares
+# COMPARE
 
 India-first comparison app. One local Node server, five departments. The user gives a
 location or a need and sees every eligible option with the exact final payable amount.

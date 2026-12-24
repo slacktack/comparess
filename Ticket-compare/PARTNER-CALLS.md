@@ -6,14 +6,14 @@ Every ticketing call the app makes, as the code makes it. Checked 2026-12-24. No
 
 Made by `fetchText` in `../shared/http.mjs`:
 
-- Header `User-Agent: New-Compares/0.1 (local prototype)`. No cookie, login, key or token.
+- Header `User-Agent: COMPARE/0.1 (local prototype)`. No cookie, login, key or token.
 - Requests to one host start at least 1 s apart (`gap: 1000`).
 - 15 s timeout unless stated (PVR INOX calls use 20 s, and District session calls use 45 s). A status outside 2xx becomes the error `<host> answered <status>`.
 - Answers are cached in memory (cleared after 500 entries).
 - On 401, 403, 429, a captcha or a bot challenge: stop. Record it. Do not work around it.
 
 ```bash
-UA='New-Compares/0.1 (local prototype)'   # used by every curl below
+UA='COMPARE/0.1 (local prototype)'   # used by every curl below
 node Ticket-compare/check-partners.mjs    # one request per partner, with a verdict
 ```
 
@@ -30,6 +30,8 @@ Movies, from city to price:
 | Seats to price | `price` | Same as seats, then our own GST and card arithmetic. PVR INOX publishes a convenience fee, which is added automatically unless a checkout fee is typed |
 
 Events: `events` makes call 1 (only to check the city), then 7 and 8 and HighApe 9 side by side. `event` makes 10 and/or 11.
+
+When District's film list fails, the fallback is: `movies` makes a location lookup, then 12 and 13; `shows` makes 12, 13 and 14; `seats` makes 12, 14 and 15; `price` repeats those and adds the GST, card and fee arithmetic. The PVR `city` call gives the PVR city name and point; the fallback's map origin is the city's geocoded centre from the location lookup.
 
 ## District
 
@@ -73,7 +75,7 @@ curl -A "$UA" https://www.district.in/movies/king-movie-tickets-in-bengaluru-MV2
 {"cid":925,"sid":9149,"showTimeISO":"2026-12-24T06:30","lang":"Hindi","scrnFmt":"2D","audi":"AUDI 01","areas":[{"code":"0000000001","label":"PREMIUM","price":470,"sAvail":5,"sTotal":131}]}
 ```
 
-Failure modes for 1 to 3: 403 from data-centre addresses (seen from Vercel); `District ... changed shape` when the page is redesigned. The movie page then shows District's own page in a frame with a calculator.
+Failure modes for 1 to 3: 403 from data-centre addresses (seen from Vercel); `District ... changed shape` when the page is redesigned. If the city page fails, `movies` falls back to PVR INOX calls 12 and 13 and marks the answer `via: "pvrinox"`; no District call is retried by a proxy or with changed headers.
 
 ## Miraj and MovieMax
 
@@ -148,7 +150,7 @@ curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/content/city' 
 ### 13. Films showing in a city
 
 - `POST https://api3.pvrcinemas.com/api/v1/booking/content/search`, cache 180 s, body `{"city":"Bengaluru","lat":"12.915336","lng":"77.373046","type":"HOME"}`.
-- Read: `output.ns[]`: group `id` (used as `mid`), `filmName`, `films[].filmCommonName`, `films[].language`, `films[].format`.
+- Read: `output.ns[]`: group `id` (used as `mid`), `filmName`, `films[].filmCommonName`, `films[].language`, `films[].format`; for the fallback card also `miv`, `certificateLk`, `mlength`, `releaseDate`, `starring`, `grs`.
 - The live answer is about 1.57 MB.
 
 ```bash
@@ -164,6 +166,7 @@ curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/content/search
 ### 14. Sessions of a film
 
 - `POST https://api3.pvrcinemas.com/api/v1/booking/content/msessions`, cache 180 s, body `{"city":"Bengaluru","mid":"36353","lat":"12.915336","lng":"77.373046","dated":"NA"}`.
+- `dated` is `NA` for the current day or a `YYYY-MM-DD` date. Only the `NA` answer returns `output.days[]` (`dt`, `wd`, `enable`, the bookable dates); a dated answer returns that day's shows. The fallback calls `NA` when it needs the date list.
 - Read: `output.movieCinemaSessions[]`: `cinema.theatreId`, `name`, `latitude`, `longitude`; `experienceSessions[].shows[]`: `showDateStr`, 12-hour `showTime`, `screenName`, `filmFormat`, `movieFormat`, `soundFormat`, `screenType`, `language`, `status`, `statusTxt`, `encrypted`.
 - Status `0` is Lapsed and `3` is Housefull; only `1` and `2` are matched. The same cinema and minute can have several shows on different screens; screen name, format words and language break ties, and any remaining ambiguity is skipped.
 
@@ -195,7 +198,9 @@ curl -A "$UA" -X POST 'https://api3.pvrcinemas.com/api/v1/booking/ticketing/seat
 {"status":200,"output":{"priceList":{"RE-RECLINER":{"price":"2000.00","description":"RECLINER","convFee":69.0,"cgst":6.21,"sgst":6.21,"totalGstPerTkt":"305.08"}},"rows":[{"t":"area","n":"RECLINER (2000.00)"},{"t":"seats","n":"A","s":[{"displaynumber":"1","pc":"RE-RECLINER","s":1,"st":2}]}]}}
 ```
 
-Failure modes: a missing match for city, film, cinema or time; a lapsed or housefull show; `seatlayout` 400 for a malformed body; 500 code 12002 `Sorry, This Show is Closed for booking.` for a closed show; or a changed response shape. A 401, 403, 429 or challenge is a refusal: stop and record it. District's figures still show when PVR INOX fails.
+Failure modes: a missing match for city, film, cinema or time; a lapsed or housefull show; `seatlayout` 400 for a malformed body; 500 code 12002 `Sorry, This Show is Closed for booking.` for a closed show; or a changed response shape. A 401, 403, 429 or challenge is a refusal: stop and record it. District's figures still show when PVR INOX fails in the normal flow. In the fallback District has already failed, so the page shows PVR INOX in `unavailable` and no showtimes or seats until it answers again.
+
+The fallback uses the same four calls: `search` gives its film groups (ids become `pvr:<id>`), `msessions` gives its cinemas and showtimes (encrypted show ids start `pvr:`), and `seatlayout` gives the seat map and price. It does not call `cinemas` or `csessions`.
 
 ## Events
 
@@ -319,4 +324,4 @@ node Ticket-compare/check-partners.mjs
 | answered, but not with the data we read | A challenge page or a redesign. Open it and look |
 | no answer | Network, DNS or timeout |
 
-**A rented data-centre server may be refused too.** District appears to refuse by network: Vercel got 403 where a home connection got 200. A new host is not sure to be different, so run the check before paying for a long term, and again now and then. If it is refused, the options are a connection District accepts (for example a machine at home or in an office) or official partner access. Every visitor's requests would leave from that one address, and District's terms still apply to a public service.
+**A rented data-centre server may be refused too.** District appears to refuse by network: Vercel got 403 where a home connection got 200. A new host is not sure to be different, so run the check before paying for a long term, and again now and then. If it is refused, the ticket page falls back to PVR INOX's own site (calls 12 to 15). District's broader cinema list is then lost. The remaining options are a connection District accepts (for example a machine at home or in an office) or official partner access. Every visitor's requests would leave from that one address, and District's terms still apply to a public service.

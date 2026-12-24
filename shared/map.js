@@ -1,11 +1,11 @@
 import { esc } from './ui.js';
 import { style } from './map-style.js';
 
-const CDN = 'https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl';
+const CDN = '/shared/maplibre/maplibre-gl';
 const FAILED = 'The map did not load. The list has the same places.';
 let loading;
 const maplibre = () => loading ??= new Promise((done, fail) => {
-  const tag = (name, props) => document.head.append(Object.assign(document.createElement(name), { crossOrigin: '', ...props }));
+  const tag = (name, props) => document.head.append(Object.assign(document.createElement(name), props));
   tag('link', { rel: 'stylesheet', href: `${CDN}.css`, integrity: 'sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd' });
   tag('script', { src: `${CDN}.js`, integrity: 'sha384-GfxBM9x46BaAFxtCq39Fxir8fNZ4VDnwgfi6Kzi5/F1tAFsm0amuuV8kd+Pxzuf/', onload: () => done(window.maplibregl), onerror: () => fail(new Error(FAILED)) });
 }).catch(err => { loading = null; throw err; });
@@ -50,7 +50,7 @@ export async function showMap(host, you, points, onPick = () => {}, { line } = {
   if (line) map.on('load', () => {
     map.addSource('route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: line } } });
     const layout = { 'line-cap': 'round', 'line-join': 'round' };
-    map.addLayer({ id: 'route-edge', type: 'line', source: 'route', layout, paint: { 'line-color': '#1a2580', 'line-width': 9 } });
+    map.addLayer({ id: 'route-edge', type: 'line', source: 'route', layout, paint: { 'line-color': '#1254d8', 'line-width': 9 } });
     map.addLayer({ id: 'route', type: 'line', source: 'route', layout, paint: { 'line-color': '#f7b9c8', 'line-width': 5 } });
   });
   const pin = (p, name, tag = 'button') => {

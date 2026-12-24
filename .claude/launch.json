@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "new-compares", "runtimeExecutable": "node", "runtimeArgs": ["--env-file-if-exists=.env", "--watch", "server.mjs"], "port": 4100 }
+    { "name": "compare", "runtimeExecutable": "node", "runtimeArgs": ["--env-file-if-exists=.env", "--watch", "server.mjs"], "port": 4100 }
   ]
 }

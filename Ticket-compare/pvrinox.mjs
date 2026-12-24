@@ -144,3 +144,106 @@ export function parsePvrLayout(data) {
   if (!cols.length) return null;
   return { screen: 'top', min: Math.min(...cols), max: Math.max(...cols), sections };
 }
+
+// The direct movie list, used when District refuses our server.
+export const isPvrMovie = value => /^pvr:\d{1,9}$/.test(String(value ?? ''));
+
+const unique = list => [...new Set(list.filter(Boolean))];
+const filmName = entry => String(entry?.films?.[0]?.filmCommonName || entry?.filmName || '').trim();
+const pvrMinutes = value => {
+  const text = String(value ?? '').trim(), h = /^(\d+)\s*h\s*(\d+)\s*m$/i.exec(text), m = /^(\d+)\s*m$/i.exec(text);
+  if (h) return Number(h[1]) * 60 + Number(h[2]);
+  return m ? Number(m[1]) : null;
+};
+const MONTHS = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
+const pvrDate = value => {
+  const m = /^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/.exec(String(value ?? '').trim());
+  return m && MONTHS[m[1]] ? `${m[3]}-${MONTHS[m[1]]}-${m[2].padStart(2, '0')}` : null;
+};
+const pvrCertificate = value => {
+  const text = String(value ?? '').trim();
+  return text && !/^t\.?b\.?a\.?$/i.test(text) ? text : null;
+};
+
+export function pvrMovieList(data) {
+  const entries = data?.output?.ns;
+  if (!Array.isArray(entries)) throw new Error('PVR INOX’s film list changed shape.');
+  const movies = new Map();
+  for (const entry of entries) {
+    const id = String(entry?.id ?? '').trim(), name = filmName(entry);
+    if (!/^\d{1,9}$/.test(id) || !name || movies.has(id)) continue;
+    const languages = unique((entry.films ?? []).map(f => String(f?.language ?? '').trim()));
+    const poster = /^https:\/\//.test(entry.miv ?? '') ? entry.miv : null;
+    const cast = String(entry.starring ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 8);
+    const genres = Array.isArray(entry.grs) ? entry.grs.map(g => String(g ?? '').trim()).filter(Boolean) : [];
+    movies.set(id, { id: `pvr:${id}`, name, url: PVR_HOME, poster, certificate: pvrCertificate(entry.certificateLk),
+      minutes: pvrMinutes(entry.mlength), running_time: String(entry.mlength ?? '').trim() || null, languages,
+      release_date: pvrDate(entry.releaseDate), cast, genres });
+  }
+  return [...movies.values()];
+}
+
+export const pvrShowId = (theatreId, date, encrypted) =>
+  `pvr:${theatreId}:${date}:${Buffer.from(String(encrypted)).toString('base64url')}`;
+
+export function pvrShowKey(value) {
+  const m = /^pvr:(\d{1,10}):(\d{4}-\d{2}-\d{2}):([A-Za-z0-9_-]{8,300})$/.exec(String(value ?? ''));
+  if (!m) return null;
+  const encrypted = Buffer.from(m[3], 'base64url').toString();
+  return encrypted ? { theatreId: m[1], date: m[2], encrypted } : null;
+}
+
+export function pvrCinemas(data) {
+  const entries = data?.output?.movieCinemaSessions;
+  if (!Array.isArray(entries)) throw new Error('PVR INOX’s show list changed shape.');
+  const found = new Map();
+  for (const entry of entries) {
+    const c = entry?.cinema ?? {}, tid = String(c.theatreId ?? '').trim();
+    if (!/^\d{1,10}$/.test(tid)) continue;
+    let cinema = found.get(tid);
+    if (!cinema) {
+      const lat = Number(c.latitude), lon = Number(c.longitude);
+      cinema = { id: `pvr:${tid}`, name: String(c.name ?? '').trim(),
+        lat: Number.isFinite(lat) ? lat : null, lon: Number.isFinite(lon) ? lon : null, shows: [] };
+      found.set(tid, cinema);
+    }
+    for (const es of entry?.experienceSessions ?? []) {
+      for (const s of es?.shows ?? []) {
+        if (![1, 2].includes(Number(s?.status))) continue;
+        const time = pvrTime(s?.showTime), date = String(s?.showDateStr ?? '');
+        const encrypted = String(s?.encrypted ?? '').trim(), theatre = String(s?.theatreId ?? tid).trim();
+        if (!time || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !encrypted || !/^\d{1,10}$/.test(theatre)) continue;
+        const id = pvrShowId(theatre, date, encrypted);
+        if (cinema.shows.some(s => s.id === id)) continue;
+        const format = unique([s?.filmFormat, s?.movieFormat, s?.soundFormat, s?.screenType, es?.experience]
+          .map(v => String(v ?? '').trim())).join(', ');
+        cinema.shows.push({ id, date, time, language: String(s?.language ?? '').trim() || null, format,
+          screen: String(s?.screenName ?? '').trim() || null, link: PVR_HOME, areas: [] });
+      }
+    }
+  }
+  const cinemas = [...found.values()].filter(c => c.name && c.shows.length);
+  for (const c of cinemas) c.shows.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+  return { cinemas, languages: unique(cinemas.flatMap(c => c.shows.map(s => s.language))) };
+}
+
+export function pvrSections(map) {
+  return map.sections.map((section, i) => {
+    const seats = section.rows.flatMap(row => row.seats);
+    return { code: `pvr${i}`, label: section.label, price: section.price,
+      left: seats.filter(s => s.status === 'free').length, total: seats.length, tax: section.tax, fee: section.fee };
+  });
+}
+
+export function pvrDays(data) {
+  const days = data?.output?.days;
+  if (!Array.isArray(days)) return [];
+  const seen = new Set(), out = [];
+  for (const d of days) {
+    const date = String(d?.dt ?? '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || d?.enable === false || seen.has(date)) continue;
+    seen.add(date);
+    out.push({ date, wd: String(d?.wd ?? '').trim() || null });
+  }
+  return out;
+}

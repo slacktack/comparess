@@ -4,6 +4,11 @@
   "movie": {
    "filmName": "AVENGERS: DOOMSDAY (3D MS - INFINITY VISION  ENGLISH WITH ENGLISH SUBTITLE)"
   },
+  "days": [
+   { "dt": "2026-12-23", "wd": "Today", "wdf": "Wednesday", "enable": true },
+   { "dt": "2026-12-24", "wd": "Tomorrow", "wdf": "Thursday", "enable": true },
+   { "dt": "2026-12-25", "wd": "Fri", "wdf": "Friday", "enable": true }
+  ],
   "movieCinemaSessions": [
    {
     "cinema": {

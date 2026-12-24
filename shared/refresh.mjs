@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const res = await fetch('https://download.geonames.org/export/zip/IN.zip', { headers: { 'user-agent': 'New-Compares/0.1 (local prototype)' } });
+const res = await fetch('https://download.geonames.org/export/zip/IN.zip', { headers: { 'user-agent': 'COMPARE/0.1 (local prototype)' } });
 if (!res.ok) throw new Error(`GeoNames answered ${res.status}`);
 const zip = join(mkdtempSync(join(tmpdir(), 'pins-')), 'IN.zip');
 writeFileSync(zip, Buffer.from(await res.arrayBuffer()));

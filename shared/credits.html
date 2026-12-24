@@ -2,8 +2,11 @@
 <html lang="en-IN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a2580">
-<title>Credits, New Compares</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1254d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081329" media="(prefers-color-scheme: dark)">
+<title>Credits, COMPARE</title>
+<link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared/ui.css">
 <header class="top"></header>
 <main>
@@ -19,10 +22,5 @@
   <p class="lede">Logos are trademarks of their owners and are here only to identify them. We are not connected with any of these companies. The files come from Wikimedia Commons, and some are resized.</p>
   <div class="scroll"><table class="grid"><thead><tr><th scope="col">Brand</th><th scope="col">Credit</th><th scope="col">Licence</th></tr></thead><tbody id="logos"></tbody></table></div>
 </main>
-<script type="module">
-  import { $, esc, link, logo } from '/shared/ui.js';
-  const list = Object.entries(await (await fetch('/shared/logos/index.json')).json());
-  const first = list.filter(([, l], i) => list.findIndex(([, x]) => x.file === l.file) === i);
-  $('#logos').innerHTML = first.map(([name, l]) => `<tr><th scope="row">${logo(name)}${esc(name)}</th><td>${link(l.source_url, l.credit)}</td><td>${esc(l.licence)}</td></tr>`).join('');
-</script>
+<script type="module" src="/shared/credits.js"></script>
 </html>

@@ -2,45 +2,13 @@
 <html lang="en-IN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a2580">
-<title>Insurance, New Compares</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1254d8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081329" media="(prefers-color-scheme: dark)">
+<title>Insurance, COMPARE</title>
+<link rel="icon" href="/shared/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/shared/ui.css">
-<style>
-  .find { display: block; max-width: 34rem; margin-top: .75rem; }
-  .find input { background: var(--sheet); }
-  .find input { width: 100%; }
-  .who { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
-  .who button { border-radius: 99px; min-height: 2.6rem; }
-  .who button:not([aria-pressed=true]) { background: var(--sheet); color: var(--ink); }
-  ul.kinds button[data-id] { color: var(--ink); }
-  [data-group] { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 1.5rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
-  [data-group][hidden] { display: none; }
-  [data-group] > h2 { margin: .6rem 0 0; font-size: 1.25rem; }
-  ul.kinds { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: .6rem; }
-  ul.kinds > li:not([hidden]) { display: grid; min-width: 0; }
-  ul.kinds > li:has(> [aria-expanded=true]) { grid-column: 1 / -1; }
-  ul.kinds button[data-id] { display: grid; align-content: space-between; gap: .35rem; width: 100%; min-height: 4.75rem; padding: .7rem .9rem; text-align: left; line-height: 1.25; background: var(--sheet); border: 0; border-radius: 16px; }
-  ul.kinds button[data-level=price] > small { width: max-content; padding: 0 .45rem; color: var(--ink); font-weight: 600; background: var(--marker); border-radius: 6px; }
-  ul.kinds button[data-id]:hover { box-shadow: 0 0 0 3px var(--marker); }
-  ul.kinds button small { display: block; font-weight: 400; color: var(--ink-soft); }
-  ul.kinds button[aria-expanded=true] { min-height: 0; color: #fff; background: var(--ink); }
-  ul.kinds button[aria-expanded=true] > small { color: #fff; background: none; padding: 0; }
-  @media (max-width: 45rem) { [data-group] { grid-template-columns: 1fr; gap: .6rem; } [data-group] { padding: .8rem 0; border: 0; } [data-group] > h2 { margin: 0; font-size: 1.125rem; } ul.kinds { gap: .5rem; } ul.kinds > li:not([hidden]):only-child { grid-column: 1 / -1; } ul.kinds button[data-id] { min-height: 4.1rem; padding: .65rem .8rem; font-size: 1rem; } ul.kinds { grid-template-columns: 1fr 1fr; } }
-  .panel h3 { margin: 1.5rem 0 .3rem; } .panel .option h3 { margin: 0; } .panel ul:not([class]) { list-style: disc; padding-left: 1.25rem; margin: .3rem 0; }
-  .panel { min-width: 0; padding: .5rem 0 1rem; border-bottom: 2px solid var(--rule); }
-  label.sort { display: block; max-width: 22rem; margin-top: 1.5rem; }
-  .flag { color: var(--alarm); font-weight: 600; }
-  table.grid th[scope=row] { min-width: 11rem; font-weight: 600; }
-  table.grid th[scope=row] small { font-weight: 400; }
-  dt { font-weight: 650; } dd { margin: 0 0 .5rem; max-width: 65ch; }
-  form.ask label small { font-weight: 400; }
-  #people { display: flex; flex-wrap: wrap; gap: .75rem; width: 100%; }
-  .person { display: flex; gap: .4rem; align-items: end; } .person label { width: 9rem; }
-  .picks { border-radius: 14px; background: var(--sheet); max-height: 14rem; overflow-y: auto; margin: .75rem 0; }
-  .picks label { display: block; font-weight: 400; padding: .2rem 0; }
-  table.compare td, table.compare thead th { min-width: 11rem; }
-  .option > div:last-child { grid-column: 1 / -1; }
-</style>
+<link rel="stylesheet" href="page.css">
 <header class="top"></header>
 <main>
   <h1>Insurance, plainly</h1>

@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { bill, percent, round } from './money.mjs';
 import { parsePoint, distanceKm, suggest } from './geo.mjs';
 import { createServer } from 'node:http';
 import { fetchText } from './http.mjs';
-import { server } from '../server.mjs';
+import { SECURITY_HEADERS, server } from '../server.mjs';
 
 test('money is exact to the paisa', () => {
   assert.equal(round(1.005), 1.01);
@@ -52,4 +53,24 @@ test('a site that refuses is asked once, a site that fails is asked again', asyn
   const base = `http://127.0.0.1:${site.address().port}`;
   for (const code of [403, 403, 500, 500]) await assert.rejects(fetchText(`${base}/${code}`), new RegExp(`answered ${code}`));
   assert.deepEqual(asked, { 403: 1, 500: 2 });
+});
+
+test('every response has the same security policy and pages carry no inline code', async t => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`;
+  for (const path of ['/', '/tickets/', '/api/tickets/offers', '/shared/ui.css', '/shared/maplibre/maplibre-gl.js', '/shared/fonts/anek-latin.woff2']) {
+    const res = await fetch(base + path);
+    assert.equal(res.status, 200, path);
+    for (const [name, value] of Object.entries(SECURITY_HEADERS)) assert.equal(res.headers.get(name), value, `${path} ${name}`);
+  }
+  for (const path of ['/', '/tickets/', '/broadband/', '/fuel/', '/insurance/', '/ott/', '/shared/credits.html']) {
+    const html = await (await fetch(base + path)).text();
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), `inline script on ${path}`);
+    assert.ok(!/<style\b/i.test(html), `inline style block on ${path}`);
+  }
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  const global = vercel.headers.find(h => h.source === '/(.*)');
+  const configured = Object.fromEntries(global.headers.map(({ key, value }) => [key.toLowerCase(), value]));
+  assert.deepEqual(configured, SECURITY_HEADERS);
 });

@@ -2,7 +2,7 @@ form.ask fieldset.grid { display: grid; grid-template-columns: repeat(auto-fit, 
 #vinfo { margin: 0; }
 .prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; padding: 0; margin: .9rem 0 .5rem; list-style: none; }
 .prices li { padding: .8rem 1rem; background: var(--sheet); border-radius: 16px; }
-.prices li.on { color: #fff; background: var(--ink); }
+.prices li.on { color: #fff; background: var(--solid); }
 .prices li.on :is(h3, small) { color: #fff; }
 .prices h3 { font-size: .9375rem; }
 .prices b { display: block; font-size: clamp(1.35rem, 5.6vw, 2.1rem); line-height: 1.1; font-weight: 750; font-stretch: 80%; font-variant-numeric: tabular-nums; }

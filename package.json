@@ -1,5 +1,5 @@
 {
-  "name": "new-compares",
+  "name": "compare",
   "private": true,
   "type": "module",
   "engines": { "node": "22.x" },

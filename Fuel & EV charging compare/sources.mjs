@@ -13,7 +13,7 @@ export const PPAC_PAGE = 'https://ppac.gov.in/retail-selling-price-rsp-of-petrol
 export const GUJGAS_PAGE = 'https://www.gujarat-energy.com/check-gas-price/';
 const GUJGAS_API = 'https://www.gujarat-energy.com/page-cng-png-price-data.php';
 const METROS = ['Delhi', 'Mumbai', 'Chennai', 'Kolkata'];
-const UA = { 'user-agent': 'New-Compares/0.1 (local prototype)' };
+const UA = { 'user-agent': 'COMPARE/0.1 (local prototype)' };
 export const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
 
 function inflate(chunk) {

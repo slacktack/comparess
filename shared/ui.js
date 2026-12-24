@@ -185,7 +185,7 @@ export function locationField(host) {
 
 const PAGES = { broadband: 'Broadband', tickets: 'Tickets', fuel: 'Fuel', insurance: 'Insurance', ott: 'Streaming' };
 const here = location.pathname.split('/')[1];
-$('header.top')?.insertAdjacentHTML('beforeend', `<a class="brand" href="/">New Compares</a><nav aria-label="Departments">${
+$('header.top')?.insertAdjacentHTML('beforeend', `<a class="brand" href="/">COMPARE</a><nav aria-label="Departments">${
   Object.entries(PAGES).map(([slug, name]) => `<a href="/${slug}/"${slug === here ? ' aria-current="page"' : ''}>${icon(slug)}${name}</a>`).join('')}</nav>`);
 document.querySelectorAll('[data-location]').forEach(locationField);
 $('main')?.insertAdjacentHTML('afterend', '<footer>Prices can change after we check them, so confirm on the seller’s page before you pay. <a href="/shared/credits.html">Data and logo credits</a></footer>');

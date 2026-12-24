@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 
 const CNG_PAGE = 'https://pngrb.gov.in/eng-web/png-cng-prices.html';
 const save = (name, value) => writeFileSync(new URL(`./data/${name}.json`, import.meta.url), JSON.stringify(value));
-const headers = { 'user-agent': 'New-Compares/0.1 (local prototype)' };
+const headers = { 'user-agent': 'COMPARE/0.1 (local prototype)' };
 const text = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 
 // The newest month's CNG table comes first on the page.

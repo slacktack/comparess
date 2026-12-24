@@ -1,5 +1,5 @@
 // Our own look for OpenStreetMap data: pale paper, ink labels, marker-yellow highways.
-const INK = '#1a2580';
+const INK = '#1254d8';
 const cls = (...names) => ['match', ['get', 'class'], names, true, false];
 const width = (a, b) => ['interpolate', ['exponential', 1.4], ['zoom'], 10, a, 18, b];
 const layer = (id, type, source, paint, rest = {}) => ({ id, type, source: 'osm', 'source-layer': source, paint, ...rest });

@@ -2,7 +2,7 @@
 
 ## What it does
 
-Pick a city, a movie, a show and seats or a seat section, and get the bill line by line: ticket price, GST, card offer and the booking fee from checkout or, for PVR INOX, from its published seat layout. Prices come from District for every cinema it lists, and also from Miraj's, MovieMax's and PVR INOX's own sites. Nothing is booked, locked or paid here. Its API also lists events (comedy, music, theatre and more) from District and HighApe, with the same event on both merged.
+Pick a city, a movie, a date, a show and seats or a seat section, and get the bill line by line: ticket price, GST, card offer and the booking fee from checkout or, for PVR INOX, from its published seat layout. Prices come from District for every cinema it lists, and also from Miraj's, MovieMax's and PVR INOX's own sites. When District refuses our server, as it does on Vercel, the movie list, bookable dates, showtimes, seat map and bill come straight from PVR INOX's own site. Nothing is booked, locked or paid here. Its API also lists events (comedy, music, theatre and more) from District and HighApe, with the same event on both merged.
 
 From the repository root (Node 22, no dependencies):
 
@@ -19,7 +19,7 @@ node Ticket-compare/check-partners.mjs         # one request per partner: is thi
 | `api.mjs` | Our routes, input checks, District to direct matching, caches |
 | `district.mjs` | Parsers for District's sitemap and pages; image host check; show links |
 | `direct.mjs` | Miraj and MovieMax: path allowlist, film, cinema and time matching, seat layout parser |
-| `pvrinox.mjs` | PVR INOX: path allowlist, city, film, cinema and show matching, seat layout parser |
+| `pvrinox.mjs` | PVR INOX: path allowlist, city, film, cinema and show matching, seat layout parser, direct movie and show list for the fallback |
 | `events.mjs` | District and HighApe events: URLs, parsers, kinds, merging, id check |
 | `PARTNER-CALLS.md` | Every partner call with curl, and moving to your own server |
 | `check-partners.mjs` | The partner check |
@@ -44,9 +44,13 @@ All are `GET /api/tickets/<name>`. A bad parameter gives HTTP 400 with `{"error"
 | `events` | `q` or `city`, optional `kind` | As in `movies`. `kind`: `comedy`, `music`, `theatre`, `festival`, `workshop`, `sport`, `nightlife`, `other` |
 | `event` | `id` | An id from `events`: `district~slug`, `highape~city~slug`, or both joined by a comma |
 | `movies` | `q`, `city` (at least one) | `q`: pincode, address or `lat, lon`, up to 200 characters. `city`: District slug. `city` wins over the city of `q` |
-| `shows` | `city`, `movie`, optional `lat`, `lon`, `from` | `movie`: 1 to 9 digits. `lat` 6 to 38, `lon` 68 to 98. `from`: slug of the located city |
+| `shows` | `city`, `movie`, optional `lat`, `lon`, `from`; optional `date` for a PVR INOX film | `movie`: 1 to 9 digits, or a PVR INOX id from `movies`. `lat` 6 to 38, `lon` 68 to 98. `from`: slug of the located city. `date`: `YYYY-MM-DD`, today or later |
 | `seats` | `city`, `movie`, `show` | `show`: `cid-sid`, as in `52080-48912` |
 | `price` | `city`, `movie`, `show`, then `seats` or `picks`; optional `cards`, `fee_district`, `fee_miraj`, `fee_moviemax`, `fee_pvrinox` | `seats`: 1 to 10 distinct `section-row-column` ids from the seat map. `picks`: `code:count` pairs, District section codes, 10 tickets in total. `cards`: ids from `offers`, comma separated. Fees: rupees, up to 4 digits and 2 decimals |
+
+When District's movie list fails, `movies` returns PVR INOX's own films with `via: "pvrinox"` and ids such as `pvr:36353`. `shows` takes that id with the city; its show ids are opaque strings that start `pvr:`. The same show id goes to `seats` and `price`. A direct PVR show has no `areas` until `seats` reads its seat layout; its sections then have codes `pvr0`, `pvr1` and so on for `picks`. The direct path covers PVR INOX only.
+
+For a direct PVR film, `shows` accepts `date` and returns `date` and `days: [{date, wd}]`: the bookable dates PVR lists for the film. The page offers those dates in a select and loads the chosen day's shows; `date` does nothing for a District film.
 
 ```
 GET /api/tickets/events?city=bengaluru
@@ -104,7 +108,7 @@ GET /api/tickets/price?city=bengaluru&movie=208857&show=52080-48912&seats=1-3-13
 
 ## Sources
 
-Requests are server side, without login or cookies, with `User-Agent: New-Compares/0.1 (local prototype)`, at least 1 s apart per host (`../shared/http.mjs`). No key is needed for any source in use. No source publishes a rate limit that we found. Not legal advice. All checked 2026-12-23 unless stated.
+Requests are server side, without login or cookies, with `User-Agent: COMPARE/0.1 (local prototype)`, at least 1 s apart per host (`../shared/http.mjs`). No key is needed for any source in use. No source publishes a rate limit that we found. Not legal advice. All checked 2026-12-23 unless stated.
 
 ### District: city list
 
@@ -223,7 +227,9 @@ Base: `https://api3.pvrcinemas.com/api/`. `pvrUrl()` builds only these four read
 Every call sends the same ordinary web-client headers: `content-type: application/json`, `chain: PVR`, `city` (the PVR city, or `India` for the city call), `appVersion: 1.0`, `platform: WEBSITE`, `country: INDIA`, `Authorization: Bearer`. The bearer value is empty; there is no login, cookie or copied app token. `cinemas` and `csessions` are not called.
 
 - `msessions` is the show list: `showDateStr`, 12-hour `showTime`, `screenName`, `movieFormat`, `soundFormat`, `screenType`, `language`, `status`, `encrypted`. Status `0` is lapsed, `3` is housefull; only `1` (available) and `2` (filling up fast) are matched. The same cinema and time can appear on several screens, so screen name, format words and language break ties; still ambiguous means no match.
+- The `dated` body field takes `NA` for today or a `YYYY-MM-DD` date. Only `NA` returns `output.days[]` (the bookable dates); a chosen date is used to fetch that day's shows and the fallback reads `days` from `NA` when needed.
 - `search` is grouped by film and language; `films[]` carries the base title and variants. `mid` for `msessions` is the group's `id`.
+- The fallback film card also reads `miv` (poster over https), `certificateLk` (`T.B.A` is treated as no certificate), `mlength`, `releaseDate`, `starring` and `grs`.
 - `seatlayout`: `priceList[priceCode]` has `description`, `price`, `totalGstPerTkt`, `convFee`, `cgst`, `sgst`. `rows[]` has `t: 'area'` headings such as `RECLINER (2000.00)` followed by `t: 'seats'` rows; cells carry `displaynumber`/`sn`, `pc`/`c`, `s`, `st`. `s` is `0` gap, `1` selectable, `2` sold; `st` is a seat kind, not availability. Rows keep their column positions, and the screen is above the rows.
 - PVR's own grand total adds `price + convFee + cgst + sgst` per ticket. `parsePvrLayout()` stores `fee = convFee + cgst + sgst` on each section; when all picked sections have it, the bill automatically includes a "Convenience fee, including GST" line and `final` is true. If `fee_pvrinox` is typed, it replaces that published fee. If any component is absent, no fee is assumed.
 - Matching: city from the cinema coordinates through `city` (`output.cc.name`), film by normalised base title and language in `search`, cinema by nearest coordinates within 1 km, show by date, start minute and status with screen/format/language tie-breaks, section by name after dropping prices, `rows` and `3D`.
@@ -330,6 +336,11 @@ Nothing about the user is stored on the server. The browser keeps ticked cards a
 | `Could not match this cinema and show time on PVR INOX’s site.` | Cinema over 1 km away, show lapsed/housefull, or ambiguous at the same minute | Read `msessions` for that film and city | `matchPvrShow()` |
 | `PVR INOX’s own site sent no seat positions...` | `seatlayout` shape changed | Read `seatlayout` for that encrypted show | `parsePvrLayout()` |
 | PVR convenience fee line is missing | `priceList` lacks `convFee`, `cgst` or `sgst` | Inspect `priceList` in the seat layout | `parsePvrLayout()`; the fee stays typed from checkout |
+| `PVR INOX’s film list changed shape.` | `search` moved its `output.ns[]` groups | Read `search` for a city | `pvrMovieList()` |
+| `PVR INOX’s show list changed shape.` | `msessions` moved `output.movieCinemaSessions[]` | Read `msessions` for a film | `pvrCinemas()` |
+| `Could not find this city on the map.` | The city name did not geocode, so PVR's city lookup has no point | Call `/api/geo/locate?q=<city name>` | `cityCentreFor()` in `api.mjs` |
+| `That show is no longer listed. Load the shows again.` | PVR dropped the show, or its encrypted id changed | Read `msessions` for that film and city | Reload the movie and pick the show again |
+| Date select missing, or it only offers today | `msessions` with `dated: "NA"` returned no `output.days` | Read that answer's `days[]` | `pvrDays()`; a dated answer does not carry the day list |
 | `District events page changed shape` or `...event page changed shape` | Page data moved | Look for `EventData` or JSON-LD `Event` | `districtList()`, `districtEvent()` |
 | `HighApe ... changed shape` | Page data moved | Look for `initialListing` | `highapeList()`, `highapeEvent()` |
 | One event shows twice | Names or venues differ between sites | Compare the two listings | `sameEvent()`; prefer a missed merge to a wrong one |
@@ -340,7 +351,11 @@ After a fix, add the case to `tickets.test.mjs`.
 
 ## When District refuses the server
 
-District answers 403 to data-centre addresses such as Vercel's, and 200 to a home connection. We do not go around that with proxies or changed headers. `tickets/movies` then returns no movies, and the page shows District's own city page in a frame (the visitor's browser loads it) beside a calculator. `tickets/cards?price=250&count=2&date=2026-12-26` returns what each card saves on that price. To get the full seat and price view on a public site, ask District for partner access or host the server on a connection it accepts.
+District answers 403 to data-centre addresses such as Vercel's, and 200 to a home connection. We do not go around that with proxies or changed headers.
+
+When the District movie list fails, `tickets/movies` asks PVR INOX's own `search` endpoint for the city instead. It returns the films with `via: "pvrinox"` and ids starting `pvr:`. `shows` uses PVR's `msessions` for such an id, and `seats` and `price` use its `seatlayout`, so the page still compares PVR INOX's cinemas, showtimes and seats, and adds the published convenience fee and card offers. The city point for PVR's city lookup comes from `../shared/geo.mjs` `locate()`, because the District city page that normally supplies it is unavailable. District is listed in `unavailable` with its 403.
+
+Miraj and MovieMax need a District show to match their own session, so those chains are not listed in this path. `tickets/cards?price=250&count=2&date=2026-12-26` remains available but the page no longer uses it.
 
 ## Card pictures
 
@@ -363,4 +378,5 @@ Each offer in `data/offers.json` has `image`: `url` (the bank's own file), `page
 13. **Section order in the section view is a guess** from the names, with the screen drawn at the top.
 14. **Event coverage is partial.** District category pages give only their first events; HighApe covers seven city areas; no comedy-only or concert-only specialist is read. Next: partner access.
 15. **Some events appear twice** when sites spell names differently (House of Bandana Ft. Khyber and Khybier).
+16. **The District-refused fallback covers PVR INOX only, and its show list has no price until the seat map opens.** District is listed in `unavailable`; Miraj, MovieMax, BookMyShow and Cinepolis have no direct city-to-show route. Next: add city listings for the direct chains and cache a show's seat-layout price for the show list.
 16. **Kinds are partly guessed from names**, so some events sit under `other` or `nightlife`.

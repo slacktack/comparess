@@ -14,7 +14,37 @@ export const DEPARTMENTS = {
   insurance: 'Insurance COmpare',
   ott: 'OTT-streaming-compare',
 };
-export const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+export const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' };
+
+export const SECURITY_HEADERS = {
+  'content-security-policy': [
+    "default-src 'self'",
+    "script-src 'self'",
+    "script-src-attr 'none'",
+    "style-src 'self' 'unsafe-inline'",
+    "style-src-elem 'self'",
+    "style-src-attr 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self'",
+    "connect-src 'self' https://tiles.openfreemap.org",
+    "worker-src 'self' blob:",
+    "frame-src https://www.youtube-nocookie.com https://www.district.in",
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "manifest-src 'self'",
+  ].join('; '),
+  'cross-origin-opener-policy': 'same-origin',
+  'cross-origin-resource-policy': 'same-origin',
+  'x-content-type-options': 'nosniff',
+  'x-frame-options': 'DENY',
+  'x-permitted-cross-domain-policies': 'none',
+  'x-dns-prefetch-control': 'off',
+  'referrer-policy': 'strict-origin-when-cross-origin',
+  'permissions-policy': 'camera=(), microphone=(), geolocation=(self), payment=(), usb=()',
+  'strict-transport-security': 'max-age=31536000; includeSubDomains',
+};
 
 const routes = { geo: { locate: ({ q }) => locate(q), suggest: ({ q }) => suggest(q), streets: ({ q }) => streets(q) } };
 for (const [slug, folder] of Object.entries(DEPARTMENTS)) {
@@ -26,7 +56,7 @@ for (const [slug, folder] of Object.entries(DEPARTMENTS)) {
 const SHARED = new Set(['tickets/events', 'tickets/event', 'tickets/movies', 'tickets/cities']);
 const exact = q => /-?\d+\.\d{2,}/.test(q ?? '');
 function send(res, status, body, type = 'application/json', keep = false) {
-  res.writeHead(status, { 'content-type': `${type}; charset=utf-8`, 'x-content-type-options': 'nosniff', 'cache-control': keep ? 'public, max-age=0, s-maxage=900, stale-while-revalidate=3600' : 'no-store' });
+  res.writeHead(status, { ...SECURITY_HEADERS, 'content-type': `${type}; charset=utf-8`, 'cache-control': keep ? 'public, max-age=0, s-maxage=900, stale-while-revalidate=3600' : 'no-store' });
   res.end(body);
 }
 
@@ -50,7 +80,7 @@ async function page(res, url) {
   let path = 'index.html';
   if (first === 'shared') path = rest.join('/');
   else if (Object.hasOwn(DEPARTMENTS, first)) {
-    if (!rest.length) return res.writeHead(302, { location: `/${first}/` }).end();
+    if (!rest.length) return res.writeHead(302, { ...SECURITY_HEADERS, location: `/${first}/` }).end();
     base = join(ROOT, DEPARTMENTS[first], 'public');
     path = rest.join('/') || 'index.html';
   } else if (first) return send(res, 404, 'Not found', 'text/plain');

@@ -5,7 +5,7 @@ import { createRoutes } from './api.mjs';
 import { pickEvents, range } from './public/when.js';
 import { citySlugs, cityCentre, cityName, matchCity, movieList, movieShows, safeImage, ShapeError } from './district.mjs';
 import { directUrl, findSection, matchFilms, matchTiming, chainOf, parseLayout, seatStatus } from './direct.mjs';
-import { PVR_HOME, PVR_NAME, matchPvrFilm, matchPvrShow, parsePvrLayout, pvrChainOf, pvrCity, pvrHeaders, pvrUrl } from './pvrinox.mjs';
+import { PVR_HOME, PVR_NAME, isPvrMovie, matchPvrFilm, matchPvrShow, parsePvrLayout, pvrChainOf, pvrCity, pvrDays, pvrHeaders, pvrMovieList, pvrSections, pvrShowKey, pvrUrl } from './pvrinox.mjs';
 import { bestSeats, describe, filterCinemas, filterOptions, fromScreen, sectionView, seatRows, time12 } from './public/seats.js';
 import { benefit, gstSplit, judge as judgeList, bestOffer as bestOfList, liveOffers, offerNames, quote as quoteItems } from './pricing.mjs';
 
@@ -345,6 +345,74 @@ test('whole PVR INOX chain offline: seats, section price, offer and fee', async 
   assert.ok(calls.length >= 4 && calls.every(x => x.opts.method === 'POST' && x.url.startsWith('https://api3.pvrcinemas.com/api/v1/booking/')));
   assert.ok(calls.every(x => !x.url.includes('?') && !/\/cinemas$|csessions|transaction/.test(x.url)));
   assert.ok(calls.some(x => x.opts.headers?.city === 'Bengaluru'));
+});
+
+test('PVR INOX direct fallback: movies, shows, seats and the bill without District', async () => {
+  const seen = [];
+  const refused = Object.assign(new Error('www.district.in answered 403'), { refused: true });
+  const fetchText = async (url, opts = {}) => {
+    seen.push({ url, opts });
+    if (url.includes('sitemap')) return xml;
+    if (url.includes('district.in')) throw refused;
+    if (url === pvrUrl('v1/booking/content/city')) return read('./samples/pvrinox_city.json');
+    if (url === pvrUrl('v1/booking/content/search')) return read('./samples/pvrinox_search.json');
+    if (url === pvrUrl('v1/booking/content/msessions')) return read('./samples/pvrinox_msessions.json');
+    if (url === pvrUrl('v1/booking/ticketing/seatlayout')) {
+      const body = JSON.parse(opts.body);
+      assert.deepEqual([body.dated, body.encrypted, body.onPage, body.layoutType], [TODAY, 'token-audi-02', false, 'NEW']);
+      return read('./samples/pvrinox_seat_layout.json');
+    }
+    throw new Error(`Unexpected call: ${url}`);
+  };
+  const routes = createRoutes({ fetchText, today: () => TODAY, locate: async () => ({ city: 'Bengaluru', lat: 12.97, lon: 77.59 }), now: () => Date.UTC(2026, 11, 23, 5) });
+
+  const found = await routes.movies({ city: 'bengaluru' });
+  assert.equal(found.via, 'pvrinox');
+  assert.equal(found.unavailable[0].name, 'District');
+  const search = json('./samples/pvrinox_search.json');
+  assert.equal(pvrMovieList(search).length, found.movies.length);
+  Object.assign(search.output.ns[0], { miv: 'https://cdn.pvrcinemas.com/poster.jpg', certificateLk: 'UA16+', mlength: '3h 18m',
+    releaseDate: 'Dec 24, 2026', starring: 'One Actor, Two Actors', grs: ['Action', 'Drama'] });
+  const rich = pvrMovieList(search)[0];
+  assert.deepEqual([rich.poster, rich.certificate, rich.minutes, rich.running_time, rich.release_date, rich.cast, rich.genres],
+    ['https://cdn.pvrcinemas.com/poster.jpg', 'UA16+', 198, '3h 18m', '2026-12-24', ['One Actor', 'Two Actors'], ['Action', 'Drama']]);
+  const film = found.movies.find(m => m.name === 'AVENGERS: DOOMSDAY');
+  assert.ok(film);
+  assert.equal(isPvrMovie(film.id), true);
+
+  const shows = await routes.shows({ city: 'bengaluru', movie: film.id, lat: '12.97', lon: '77.59', from: 'bengaluru' });
+  assert.equal(shows.via, 'pvrinox');
+  assert.equal(shows.origin.kind, 'you');
+  assert.equal(shows.date, TODAY);
+  assert.deepEqual(shows.days.map(d => [d.date, d.wd]), [[TODAY, 'Today'], ['2026-12-24', 'Tomorrow'], ['2026-12-25', 'Fri']]);
+  assert.deepEqual(pvrDays(json('./samples/pvrinox_msessions.json')), shows.days);
+  assert.equal(shows.cinemas.length, 1);
+  assert.equal(shows.cinemas[0].shows.length, 3);
+  assert.ok(shows.cinemas[0].shows.every(s => s.id.startsWith('pvr:') && s.areas.length === 0));
+  const show = shows.cinemas[0].shows.find(s => pvrShowKey(s.id).encrypted === 'token-audi-02');
+  assert.ok(show);
+  assert.equal(pvrShowKey(show.id).date, TODAY);
+  const nextDay = await routes.shows({ city: 'bengaluru', movie: film.id, lat: '12.97', lon: '77.59', from: 'bengaluru', date: '2026-12-24' });
+  assert.equal(nextDay.date, '2026-12-24');
+  assert.ok(seen.some(x => x.url === pvrUrl('v1/booking/content/msessions') && JSON.parse(x.opts.body).dated === '2026-12-24'));
+  await assert.rejects(routes.shows({ city: 'bengaluru', movie: film.id, date: '2026-12-22' }), /today onwards/);
+  await assert.rejects(routes.shows({ city: 'bengaluru', movie: film.id, date: '2026-02-30' }), /valid date/);
+
+  const seats = await routes.seats({ city: 'bengaluru', movie: film.id, show: show.id });
+  assert.equal(seats.map.platform, 'pvrinox');
+  assert.deepEqual([seats.sections[0].code, seats.sections[0].label, seats.sections[0].price], ['pvr0', 'RECLINER', 2000]);
+  assert.equal(seats.show.areas, seats.sections);
+  assert.deepEqual(pvrSections(seats.map), seats.sections);
+  assert.deepEqual(seats.unavailable, []);
+
+  const paid = await routes.price({ city: 'bengaluru', movie: film.id, show: show.id, seats: '0-0-2,0-0-3', cards: 'kotak-pvrinox-discount', fee_pvrinox: '69' });
+  assert.equal(paid.options.length, 1);
+  assert.deepEqual([paid.options[0].platform, paid.options[0].slip.total, paid.options[0].final, paid.options[0].cards['kotak-pvrinox-discount'].saving],
+    ['pvrinox', 3869, true, 200]);
+  const picked = await routes.price({ city: 'bengaluru', movie: film.id, show: show.id, picks: 'pvr0:2', cards: 'kotak-pvrinox-discount', fee_pvrinox: '69' });
+  assert.equal(picked.options[0].slip.total, 3869);
+  assert.ok(seen.filter(x => x.url.includes('pvrcinemas.com')).every(x => x.opts.method === 'POST'));
+  assert.ok(seen.filter(x => x.url.includes('district.in')).every(x => x.url.includes('sitemap') || /\/movies\//.test(x.url)));
 });
 
 test('a city away from the located point measures from the city centre', async () => {
