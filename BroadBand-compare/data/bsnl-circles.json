@@ -1,0 +1,158 @@
+{
+ "checked_on": "2026-12-24",
+ "source_url": "https://bsnl.co.in/api/bsnl-proxy/myBsnlApp/circles_gst.json",
+ "circles": [
+  {
+   "code": "AN",
+   "name": "Andaman & Nicobar"
+  },
+  {
+   "code": "AP",
+   "name": "Andhra Pradesh"
+  },
+  {
+   "code": "AR",
+   "name": "Arunachal Pradesh"
+  },
+  {
+   "code": "AS",
+   "name": "Assam"
+  },
+  {
+   "code": "BH",
+   "name": "Bihar"
+  },
+  {
+   "code": "CD",
+   "name": "Chandigarh"
+  },
+  {
+   "code": "CG",
+   "name": "Chattisgarh"
+  },
+  {
+   "code": "CH",
+   "name": "Chennai"
+  },
+  {
+   "code": "DN",
+   "name": "Dadar and Nager Haveli UT"
+  },
+  {
+   "code": "DD",
+   "name": "Daman and Diu UT"
+  },
+  {
+   "code": "GA",
+   "name": "Goa"
+  },
+  {
+   "code": "GJ",
+   "name": "Gujarat"
+  },
+  {
+   "code": "HR",
+   "name": "Haryana"
+  },
+  {
+   "code": "HP",
+   "name": "HimachalPradesh"
+  },
+  {
+   "code": "JK",
+   "name": "Jammu & Kashmir"
+  },
+  {
+   "code": "JH",
+   "name": "Jharkhand"
+  },
+  {
+   "code": "KA",
+   "name": "Karnataka"
+  },
+  {
+   "code": "KE",
+   "name": "Kerala"
+  },
+  {
+   "code": "KOL",
+   "name": "Kolkata"
+  },
+  {
+   "code": "LD",
+   "name": "Lakshdweep UT"
+  },
+  {
+   "code": "MP",
+   "name": "Madhya Pradesh"
+  },
+  {
+   "code": "MH",
+   "name": "Maharashtra"
+  },
+  {
+   "code": "MN",
+   "name": "Manipur"
+  },
+  {
+   "code": "ML",
+   "name": "Meghalaya"
+  },
+  {
+   "code": "MZ",
+   "name": "Mizoram"
+  },
+  {
+   "code": "NL",
+   "name": "Nagaland"
+  },
+  {
+   "code": "OR",
+   "name": "Orissa"
+  },
+  {
+   "code": "PY",
+   "name": "Puducherry UT"
+  },
+  {
+   "code": "PB",
+   "name": "Punjab"
+  },
+  {
+   "code": "RJ",
+   "name": "Rajasthan"
+  },
+  {
+   "code": "SK",
+   "name": "Sikkim"
+  },
+  {
+   "code": "TN",
+   "name": "Tamilnadu"
+  },
+  {
+   "code": "TS",
+   "name": "Telangana"
+  },
+  {
+   "code": "TR",
+   "name": "Tripura"
+  },
+  {
+   "code": "UE",
+   "name": "UP East"
+  },
+  {
+   "code": "UW",
+   "name": "UP West"
+  },
+  {
+   "code": "UL",
+   "name": "Uttaranchal"
+  },
+  {
+   "code": "WB",
+   "name": "West Bengal"
+  }
+ ]
+}

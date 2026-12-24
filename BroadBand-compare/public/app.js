@@ -105,10 +105,10 @@ function results(r) {
   const groups = new Map();
   for (const it of r.plans) groups.set(it.provider, [...(groups.get(it.provider) ?? []), it]);
   const at = [r.place.city, r.place.pincode].filter(Boolean).join(' ') || r.place.label;
-  const parts = [`<p>${r.plans.length} ${r.plans.length === 1 ? 'plan matches' : 'plans match'} near ${esc(at)}.</p>`, ...r.notes.map(n => notice(n, 'warn'))];
+  const parts = [`<p>${r.plans.length} ${r.plans.length === 1 ? 'plan is' : 'plans are'} priced for ${esc(at)}. These are provider tariffs: a state or national listing is not a check of your address.</p>`, ...r.notes.map(n => notice(n, 'warn'))];
   if (!r.plans.length) parts.push(notice(r.total ? 'No plan matches these choices. Raise the budget, lower the speed or clear a filter.' : 'We have no checked plan for this place. Try the providers below.', 'warn'));
   parts.push(compareTable(r.table));
-  if (r.plans.length) parts.push('<h2>All matching plans</h2><small>Monthly cost spreads installation over the first term. Deposits are only in cash today. GST is not added to installation fees. Offers are not deducted, so these are the prices after them.</small>', ...[...groups].map(group));
+  if (r.plans.length) parts.push('<h2>All listed plans</h2><small>Monthly cost spreads installation over the first term. Deposits are only in cash today. GST is not added to installation fees. Offers are not deducted, so these are the prices after them.</small>', ...[...groups].map(group));
   if (r.startingAt.length) parts.push('<details class="more"><summary>Monthly figures without a full bill</summary><ul>',
     ...r.startingAt.map(s => `<li>${esc(s.provider)}, ${esc(s.plan)}: ${esc(s.speed)} Mbps, ${rupees(s.price)} a month${s.withGst ? ` plus 18% GST, so ${rupees(s.withGst)}` : ', GST not stated'}. ${
       s.from ? `<strong>${esc(s.from)}.</strong> ` : ''}${s.note ? `${esc(s.note)} ` : ''}${source(s)}</li>`), '</ul></details>');

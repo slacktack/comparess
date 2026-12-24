@@ -8,6 +8,7 @@ Run from the repo root: `node server.mjs`, then open http://localhost:4100/fuel/
 ## Files
 - `api.mjs`: the routes.
 - `sources.mjs`: price sources, private-brand prices, brand and station tidying.
+- `iocl.mjs`: IndianOil's public station locator: page parser, paged lookup and merge with OSM pumps.
 - `calc.mjs`: fill, card, charging, running-cost and ranking sums.
 - `trip.mjs`: routing call, stations along the road, refuelling planner.
 - `refresh.mjs`: renews `data/stations.json` and `data/cng.json`, run by hand.

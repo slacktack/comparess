@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { data, price, coverage, search, filters, unlisted, handles, features, prosCons, ROWS, fullSpeedHours, ott } from './solver.mjs';
 import api, { parseExcitel, parseTimbl, parseHathway } from './api.mjs';
+import { bsnlCircleOf, parseBsnl } from './bsnl.mjs';
 import { clean, fromQuery, toQuery, speedFor } from './public/state.js';
 
 const sample = name => readFileSync(new URL(`./samples/${name}`, import.meta.url), 'utf8');
@@ -316,4 +317,22 @@ test('the table has one column a provider, cheapest first, labels only for firm 
   for (const c of table.columns) for (const [key] of ROWS) assert.ok(['yes', 'no', 'unknown', 'value'].includes(c.cells[key].state), `${c.provider} ${key}`);
   assert.ok(table.rows.find(r => r.key === 'symmetric').same);
   assert.ok(!table.rows.find(r => r.key === 'today').same);
+});
+
+test('BSNL live Punjab tariff: current 495 plan, periods and circle coverage', () => {
+  const rows = parseBsnl(JSON.parse(sample('bsnl_punjab.json')), 'PB', '2026-12-24');
+  assert.equal(rows.length, 97);
+  const plan = rows.find(r => r.plan === 'Fibre 495' && r.term.months === 1);
+  assert.deepEqual([plan.speed_mbps, plan.price_inr, plan.data_cap_gb, plan.post_fup_mbps, plan.basis, plan.circle],
+    [100, 495, 3300, 4, 'live', 'PB']);
+  assert.ok(rows.some(r => r.term.days === 97) && rows.some(r => r.term.months === 13));
+  assert.equal(bsnlCircleOf({ state: 'Punjab' }), 'PB');
+  assert.equal(bsnlCircleOf({ state: 'Tamil Nadu', city: 'Chennai' }), 'CH');
+  assert.equal(bsnlCircleOf({ state: 'Tamil Nadu', city: 'Coimbatore' }), 'TN');
+  assert.equal(bsnlCircleOf({ state: 'West Bengal', city: 'Kolkata' }), 'KOL');
+  assert.equal(bsnlCircleOf({ state: 'Uttarakhand' }), 'UL');
+  assert.ok(coverage(plan, { state: 'Punjab', city: 'Mukerian', district: 'Hoshiarpur' }));
+  assert.equal(coverage(plan, { state: 'Karnataka', city: 'Bengaluru', district: 'Bangalore' }), null);
+  assert.equal(search(rows, { state: 'Punjab', city: 'Mukerian', district: 'Hoshiarpur' }, filters({ speed: '100' })).plans
+    .some(p => p.provider === 'BSNL' && p.plan === 'Fibre 495'), true);
 });

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { bill, percent, round } from '../shared/money.mjs';
 import { UserError } from '../shared/http.mjs';
 import { norm } from '../shared/places.mjs';
+import { bsnlCircleOf } from './bsnl.mjs';
 
 const read = name => JSON.parse(readFileSync(new URL(`./data/${name}`, import.meta.url)));
 export const data = { plans: read('plans.json'), excitelPins: read('excitel_pincodes.json') };
@@ -62,6 +63,9 @@ export function coverage(row, place) {
   if (row.provider === 'RailWire') {
     const page = (row.states ?? [row.state]).find(s => railwireState(s, at));
     return page ? { label: STATE, url: `https://www.railwire.co.in/${page.replaceAll(' ', '_')}.php` } : null;
+  }
+  if (row.provider === 'BSNL' && row.circle) {
+    return bsnlCircleOf(place) === row.circle ? { label: 'BSNL circle listed by provider', url } : null;
   }
   if (STATE_ONLY[row.provider]) return STATE_ONLY[row.provider].some(s => norm(s) === at.state) ? { label: STATE, url } : null;
   if (row.cities) {

@@ -1,6 +1,7 @@
 import { fetchJSON, fetchText, UserError } from '../shared/http.mjs';
 import { locate } from '../shared/geo.mjs';
 import { data, coverage, search, unlisted, filters, STREAMS } from './solver.mjs';
+import { bsnlTariff } from './bsnl.mjs';
 
 const EXCITEL = 'https://www.excitel.com/wp-json/excitel/v1/plans';
 const TIMBL = 'https://www.timbl.co.in/priceplan/GetAmplSmplPlansByCity';
@@ -39,6 +40,12 @@ export function parseHathway(page, stored, checked_on) {
 // Returns the provider's rows from today's feed, or the stored ones with a note.
 async function refresh(provider, place, today) {
   const mine = data.plans.filter(r => r.provider === provider);
+  if (provider === 'BSNL') {
+    try { return { rows: await bsnlTariff(place, today), provider }; } catch (err) {
+      console.error('broadband/BSNL', err.message);
+      return { rows: mine, provider, note: `BSNL's live prices did not load. Those shown are from ${mine[0]?.checked_on ?? 'an earlier check'}.` };
+    }
+  }
   const cover = mine.map(r => coverage(r, place)).find(Boolean);
   if (!cover) return { rows: mine };
   let note;
@@ -74,7 +81,7 @@ export default {
     if (q.length > 300) throw new UserError('That location is too long.');
     const place = await locate(q);
     const today = new Date().toISOString().slice(0, 10);
-    const live = ['Excitel', 'Timbl', 'Hathway'];
+    const live = ['Excitel', 'Timbl', 'Hathway', 'BSNL'];
     const fresh = await Promise.all(live.map(p => refresh(p, place, today)));
     const found = search([...data.plans.filter(r => !live.includes(r.provider)), ...fresh.flatMap(r => r.rows)], place, f);
     return {

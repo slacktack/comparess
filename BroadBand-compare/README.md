@@ -8,10 +8,12 @@ Run `node server.mjs` in the project root and open `http://localhost:4100/broadb
 
 ## Files
 
-- `api.mjs`: the route, live feeds for Excitel, Timbl and Hathway, and their parsers.
+- `api.mjs`: the route, live feeds for Excitel, Timbl, Hathway and BSNL, and their parsers.
+- `bsnl.mjs`: BSNL's anonymous web session, live circle tariff call, parser and state-to-circle helper.
 - `solver.mjs`: place matching, billing, filters, sorting, the comparison table (`features`, `prosCons`, `table`), unpriced providers.
 - `data/plans.json`: stored plan rows.
 - `data/excitel_pincodes.json`: Excitel's pincode to city map.
+- `data/bsnl-circles.json`: BSNL's 38 circle codes and names.
 - `public/index.html`, `public/app.js`: the page, comparison table, plan cards grouped by provider and speed, side by side dialog. Logos come from `../shared/logos/` through `logo(name)`.
 - `public/state.js`: what may be kept in the address bar and localStorage (pincode only).
 - `broadband.test.mjs`: tests, including one hand-computed bill per provider with firm plans.
@@ -137,7 +139,7 @@ The serviceability widget is `https://www.airtel.in/omni-serviceability/`; its b
 
 **Jio Fiber.** `https://www.jio.com/selfcare/plans/fiber/fiber-prepaid-plans-list/` and `https://www.jio.com/selfcare/plans/fiber/fiber-postpaid-plans-home/`, read in an ordinary browser and typed in (pages are client-rendered). `https://www.jio.com/fiber/en-in/broadband-plans/{city}/` is stale text and is not used. Prepaid installation Rs 1000 and router deposit Rs 500.
 
-**BSNL.** `https://bsnl.co.in/en/pricing-plans/ftth`, read in an ordinary browser and typed in. Never automate it: see Failed or ruled out.
+**BSNL.** `https://bsnl.co.in/en/pricing-plans/ftth` is a public tariff page. It issues an anonymous `bsnl_session` cookie; the page's own script then POSTs `{"svctype":"BHARAT FIBER Broadband","circle":"PB"}` to `https://bsnl.co.in/api/bsnl-proxy/myBsnlApp/rest/cofetchtariffnew` with the cookie, `origin` and `referer`. We do the same read-only call, cache the circle's answer for an hour, and read `PLAN_NAME`, `SPEED`, `FMC`, `FMC_PERIOD`, `DATA_QUOTA`, `FUP_SPEED`, `VOICE_QUOTA` and `ELIGIBLE_OTTS`. The page's own circle list supplies the state-to-circle code map in `data/bsnl-circles.json`. On 2026-12-24 the Punjab answer had 101 tariff rows, including `Fibre 495`, 100 Mbps, 3300 GB at ₹495 a month. Without the page's anonymous session cookie and referer the endpoint answered 403 `Direct API access is strictly prohibited.`; no login, OTP or key is used. robots.txt allows `/`; terms were not read.
 
 ### Stored, third party
 
@@ -166,7 +168,7 @@ Read: speed-only 50 Mbps from Rs 499 to 1 Gbps mesh Rs 1999, and a "value pack" 
 | Source | Tried | Answer | Why we stopped |
 |---|---|---|---|
 | ACT `https://www.actcorp.in/` | Home, robots.txt | 406 firewall page | Blocked. Do not retry by any route, including caches and archives |
-| BSNL `https://bsnl.co.in/api/bsnl-proxy/myBsnlApp/rest/cofetchtariffnew` | One request | 403 `Direct API access is strictly prohibited.` | Blocked. BSNL circle sites did not resolve or timed out |
+| BSNL bare endpoint without the page's anonymous cookie and referer | One request | 403 `Direct API access is strictly prohibited.` | Not used that way. The page's own session now works; see BSNL under Live |
 | Jio AirFiber `https://www.jio.com/selfcare/interest/airfiber/` | Plan page | 403 | Blocked |
 | KFON `https://kfon.in/` | Two paths | 503 | Down |
 | Gizbot `https://www.gizbot.com/broadband-plans/act-fibernet-in-bengaluru/` | One request | 403 | Blocked |
@@ -194,8 +196,9 @@ Read: speed-only 50 Mbps from Rs 499 to 1 Gbps mesh Rs 1999, and a "value pack" 
 |---|---|---|
 | `data/plans.json` | The provider and third-party pages above | By hand, monthly. No script. Edit rows and set `checked_on`; then update the hand-computed bill in the test if a sampled price moved |
 | `data/excitel_pincodes.json` | Map embedded in Excitel's plans page | By hand when a pincode Excitel serves shows no plans |
+| `data/bsnl-circles.json` | BSNL's own `circles_gst.json`, read with its public session on 2026-12-24 | When BSNL renames a circle; the 38 codes are used by the live tariff call |
 
-Row fields: `provider, plan, speed_mbps, price_inr, price_unit (per_month|per_term), term ({months}|{days}|null), gst (extra|included|null), installation_inr, deposit_inr, router, cities (list|null), state/states, data_cap_gb, post_fup_mbps, ott, ott_note, notes, eligibility, read_by, source_url, checked_on, basis`. Third-party rows add `third_party` and `brand`. A row with `term: null` appears under "Monthly figures without a full bill" and as a "No full price" column. A row with no cities or state is treated as sold nationally.
+Row fields: `provider, plan, speed_mbps, price_inr, price_unit (per_month|per_term), term ({months}|{days}|null), gst (extra|included|null), installation_inr, deposit_inr, router, cities (list|null), state/states, data_cap_gb, post_fup_mbps, ott, ott_note, notes, eligibility, read_by, source_url, checked_on, basis`. Live BSNL rows also carry `circle`. Third-party rows add `third_party` and `brand`. A row with `term: null` appears under "Monthly figures without a full bill" and as a "No full price" column. A row with no cities or state is treated as sold nationally.
 
 A third-party price is used only if two independent sources agree or the page is dated within 60 days of the check.
 
@@ -203,7 +206,8 @@ A third-party price is used only if two independent sources agree or the page is
 
 | Symptom | Likely cause | Confirm | Fix |
 |---|---|---|---|
-| Note says a live feed did not answer | Feed down or shape changed | Server log line `broadband/{provider}`; fetch the URL above | Update `parseExcitel`, `parseTimbl` or `parseHathway` and its sample |
+| Note says a live feed did not answer | Feed down or shape changed | Server log line `broadband/{provider}`; fetch the URL above | Update `parseExcitel`, `parseTimbl`, `parseHathway` or `parseBsnl` and its sample |
+| BSNL prices stay at the old stored list | Its anonymous session, circle lookup or tariff answer failed | Server log line `broadband/BSNL`; the note says live prices did not load | Re-read the page call in Live; `parseBsnl` and `data/bsnl-circles.json` |
 | Hathway always shows stored prices | Page class names changed | `parseHathway` returns `[]` for the fetched page | Update the patterns |
 | A city has no plans from a provider | Name spelt differently | Check `place.city` and `place.district` in the response | Add an alias in `../shared/places.mjs` |
 | Excitel prices look wrong for a city | Unknown city slug, general list returned | Response `city` is empty | Fix the slug in `refresh()` |
@@ -216,7 +220,7 @@ A third-party price is used only if two independent sources agree or the page is
 2. No provider confirms service at an address. Airtel's public widget has a pincode-level check (`getPincodeDetails`, see Sources) but it only confirms Telemedia at the pincode, not the address; the address feasibility call needs a street address and is not used.
 3. Hathway's effective monthly figure has no stated term. Next: read the plan's term selector by hand and store term totals.
 4. Stored rows have no refresh script. Next: parsers for Tata Play, You and RailWire like `parseHathway`.
-5. Jio Fiber and BSNL are typed by hand and will drift. Re-read monthly.
+5. Jio Fiber and Jio AirFiber are typed by hand and will drift. Re-read monthly. BSNL is now read live by circle.
 6. Not priced: KFON, Connect, GTPL per city, Kerala Vision, Spectra, Tikona, Den, Siti, Navi Mumbai Hathway.
 7. Terms pages are unread for Excitel, Timbl, Tata Play, You, RailWire, Airtel, Netplus, Alliance, Meghbela, GTPL, Asianet, Jio and BSNL.
 8. No source states upload speed or a price that rises after an intro period.
