@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import api, { widen, nearbyDistricts } from './api.mjs';
 import { parseCng } from './refresh.mjs';
+import { ioclNear, mergeIocl, parseIocl } from './iocl.mjs';
 import { parsePpac, ppacLink, parseGujaratGas, gujGasApplies, metroOf, prices, fromCore, cngFor, stations, parseStations, mergeOcm, nearby, brandOf } from './sources.mjs';
 import { fillQuantity, applyCard, compareCards, slabCost, marginalCost, kwhFor, chargeEnergy, runningCosts } from './calc.mjs';
 import { filterStations, orderStations, verdict, readSaved } from './public/pick.js';
@@ -254,6 +255,26 @@ test('stations, filters and Open Charge Map merge', () => {
   assert.equal(merged.length, 2);
   assert.equal(merged[0].power, '30 kW');
   assert.deepEqual(nearby(merged, { lat: 28.6, lon: 77.2 }, 0.5).map(s => s.name), ['BPCL pump charger']);
+});
+
+test('IndianOil locator adds the missing pumps around Mukerian', async () => {
+  const one = parseIocl(read('./samples/iocl_mukerian.html'));
+  assert.equal(one.length, 2);
+  assert.deepEqual([one[0].name, one[0].brand, one[0].district, one[0].state, one[0].pincode],
+    ['Surjit Filling Station 291', 'IndianOil', 'Hoshiarpur', 'Punjab', '144211']);
+  const calls = [];
+  const get = async url => {
+    calls.push(url);
+    return read(url.includes('page=2') ? './samples/iocl_mukerian_page2.html' : './samples/iocl_mukerian.html');
+  };
+  const got = await ioclNear({ lat: 31.9504242, lon: 75.6205201 }, { get });
+  assert.equal(got.length, 4);
+  assert.equal(calls.length, 2);
+  const merged = mergeIocl([{ id: 'node-x', kind: 'fuel', lat: got[0].lat, lon: got[0].lon, name: 'Fuel pump',
+    brand: 'Not listed', from: 'OpenStreetMap', district: 'Hoshiarpur', state: 'Punjab' }], [got[0]]);
+  assert.equal(merged.length, 1);
+  assert.deepEqual([merged[0].id, merged[0].brand, merged[0].name, merged[0].from],
+    ['node-x', 'IndianOil', 'Surjit Filling Station 291', 'OpenStreetMap and IndianOil locator']);
 });
 
 test('saved choices', () => {

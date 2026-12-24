@@ -20,6 +20,8 @@ const ICONS = {
   pin: '<path d="M12 21c4-4.3 6.5-7.5 6.5-11a6.5 6.5 0 0 0-13 0c0 3.5 2.5 6.7 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
   here: '<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 2.8V6M12 18v3.2M2.8 12H6M18 12h3.2"/>',
   map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2zM9 4.5v13M15 6.5v13"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  moon: '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.5 8.5 0 1 0 11.7 11.7z"/>',
 };
 export const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] ?? ''}</svg>`;
 
@@ -185,7 +187,19 @@ export function locationField(host) {
 
 const PAGES = { broadband: 'Broadband', tickets: 'Tickets', fuel: 'Fuel', insurance: 'Insurance', ott: 'Streaming' };
 const here = location.pathname.split('/')[1];
-$('header.top')?.insertAdjacentHTML('beforeend', `<a class="brand" href="/">COMPARE</a><nav aria-label="Departments">${
+$('header.top')?.insertAdjacentHTML('beforeend', `<a class="brand" href="/">COMPARE</a><button type="button" class="theme-toggle"></button><nav aria-label="Departments">${
   Object.entries(PAGES).map(([slug, name]) => `<a href="/${slug}/"${slug === here ? ' aria-current="page"' : ''}>${icon(slug)}${name}</a>`).join('')}</nav>`);
+const themeButton = $('.theme-toggle');
+const drawTheme = () => {
+  if (!themeButton) return;
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  themeButton.innerHTML = `${icon(dark ? 'sun' : 'moon')}<span>${dark ? 'Light' : 'Dark'}</span>`;
+  themeButton.setAttribute('aria-label', label);
+  themeButton.title = label;
+};
+themeButton?.addEventListener('click', () => { window.compareTheme?.toggle(); drawTheme(); });
+document.addEventListener('themechange', drawTheme);
+drawTheme();
 document.querySelectorAll('[data-location]').forEach(locationField);
 $('main')?.insertAdjacentHTML('afterend', '<footer>Prices can change after we check them, so confirm on the seller’s page before you pay. <a href="/shared/credits.html">Data and logo credits</a></footer>');

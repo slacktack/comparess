@@ -104,13 +104,13 @@ body:has(#bar:not([hidden])) main { padding-bottom: 7rem; }
 .times button .nearly, .strip button .nearly { color: var(--ink); }
 .house { display: grid; justify-items: center; gap: .5rem; padding: .75rem 0; background: var(--sheet); }
 .tier { width: var(--w); min-height: var(--h); display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 0 1rem; padding: .5rem clamp(1rem, 6%, 3rem) .9rem; text-align: left; color: var(--ink); border-radius: 12px 12px 50% 50% / 12px 12px 1.25rem 1.25rem;
-  background: radial-gradient(circle at 50% 50%, rgb(18 84 216 / .16) 0 3px, transparent 3.5px) 0 0 / 14px 14px, linear-gradient(90deg, #c4d6f6 var(--sold), var(--desk) var(--sold)); }
+  background: radial-gradient(circle at 50% 50%, var(--tier-dot) 0 3px, transparent 3.5px) 0 0 / 14px 14px, linear-gradient(90deg, var(--tier-sold) var(--sold), var(--desk) var(--sold)); }
 .tier:hover { background-color: var(--desk); box-shadow: 0 0 0 3px var(--marker); }
 .tier[aria-pressed="true"] { background: var(--marker); box-shadow: 0 0 0 3px var(--ink); }
 .tier span { font-size: 1.5rem; font-weight: 700; grid-row: span 2; align-self: center; }
 .tier small { color: inherit; font-weight: 500; }
 .tier:disabled { opacity: .6; cursor: default; }
-.live iframe { width: 100%; height: min(46rem, 78dvh); border: 0; border-radius: var(--big); background: #fff; }
+.live iframe { width: 100%; height: min(46rem, 78dvh); border: 0; border-radius: var(--big); background: var(--sheet); }
 .count { display: flex; align-items: center; gap: .75rem; }
 .count b { margin-right: auto; }
 .count button { width: 2.75rem; padding: 0; font-size: 1.4rem; line-height: 1; border-radius: 50%; }
@@ -166,8 +166,3 @@ body:has(#bar:not([hidden])) main { padding-bottom: 7rem; }
 
 .gapbox { margin: 1rem 0; padding: 1rem; background: var(--sheet); border-radius: 20px; }
 .gapbox p { margin: 0 0 .8rem; }
-
-@media (prefers-color-scheme: dark) {
-  .tier { background: radial-gradient(circle at 50% 50%, rgb(141 189 255 / .22) 0 3px, transparent 3.5px) 0 0 / 14px 14px, linear-gradient(90deg, #304a78 var(--sold), var(--desk) var(--sold)); }
-  .live iframe { background: var(--sheet); }
-}

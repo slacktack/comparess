@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { UserError } from '../shared/http.mjs';
 import { locate } from '../shared/geo.mjs';
 import { bill, percent, round } from '../shared/money.mjs';
-import { stations, prices, priceBook, stationPrice, areaPrice, allStations, sells, today, PRIVATE } from './sources.mjs';
+import { stations, prices, priceBook, stationPrice, areaPrice, allStations, sells, today, PRIVATE, nearby } from './sources.mjs';
+import { IOCL_PAGE, ioclNear, mergeIocl } from './iocl.mjs';
 import { distanceKm } from '../shared/geo.mjs';
 import { route, resample, corridor, thin, plan, bestTopUp, ROUTE_SOURCE } from './trip.mjs';
 import { fillQuantity, compareCards, marginalCost, kwhFor, chargeEnergy, runningCosts, rankStations, brandCards } from './calc.mjs';
@@ -243,14 +244,20 @@ async function near(p) {
   const asked = num(p, 'radius', 'a radius in km', { min: 1, max: 20, fallback: 5 });
   const place = await locate(p.q);
   const fuel = fuelOf(p).fuel;
-  const [w, c, d] = await Promise.allSettled([widen(asked, fuel, r => stations(place, r)), prices(place), nearbyDistricts(place, fuel)]);
+  const iocl = fuel === 'electric' ? { stations: [] } : await ioclNear(place).then(stations => ({ stations }), error => ({ error }));
+  const look = async r => {
+    const found = await stations(place, r);
+    return { ...found, stations: nearby(mergeIocl(found.stations, iocl.stations ?? []), place, r) };
+  };
+  const [w, c, d] = await Promise.allSettled([widen(asked, fuel, look), prices(place), nearbyDistricts(place, fuel)]);
   const radius = w.value?.radius ?? asked, s = w.status === 'fulfilled' ? { status: w.status, value: w.value.found } : w;
   if (s.status === 'rejected' && s.reason instanceof UserError && c.status === 'rejected') throw s.reason;
   const found = s.status === 'fulfilled' ? s.value : { stations: [], unavailable: [{ name: 'Station search', reason: s.reason.message, url: 'https://www.openstreetmap.org' }], ocm: false };
   const priced = c.status === 'fulfilled' ? c.value : { prices: {}, unavailable: [{ name: 'Fuel prices', reason: c.reason.message, url: null }] };
   const ranked = await priceStations(found.stations, p, place);
-  const notes = [`Distances are straight lines, not road distances. Stations are from OpenStreetMap${found.asOf ? `, copied ${found.asOf}` : ''}, so a new one may be missing.`, ...ranked.notes];
-  const unavailable = [...found.unavailable, ...priced.unavailable, ...ranked.unavailable.filter(u => !priced.unavailable.some(x => x.name === u.name))];
+  const extra = iocl.error ? [{ name: 'IndianOil station locator', reason: iocl.error.message, url: IOCL_PAGE }] : [];
+  const notes = [`Distances are straight lines, not road distances. Stations are from OpenStreetMap${found.asOf ? `, copied ${found.asOf}` : ''}${iocl.stations?.length ? " and IndianOil's locator" : ''}, so a new one may be missing.`, ...ranked.notes];
+  const unavailable = [...found.unavailable, ...extra, ...priced.unavailable, ...ranked.unavailable.filter(u => !priced.unavailable.some(x => x.name === u.name))];
   return { place, radius, asked, districts: d.value ?? [], stations: ranked.stations, fuel: ranked.fuel, cheapest: ranked.cheapest, close: ranked.close, eff: ranked.eff, brandCards: ranked.brandCards ?? [], elsewhere: ranked.elsewhere ?? null, prices: priced.prices, region: priced.region ?? null, unavailable, notes, checked_on: today() };
 }
 

@@ -59,7 +59,7 @@ test('every response has the same security policy and pages carry no inline code
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   t.after(() => server.close());
   const base = `http://127.0.0.1:${server.address().port}`;
-  for (const path of ['/', '/tickets/', '/api/tickets/offers', '/shared/ui.css', '/shared/maplibre/maplibre-gl.js', '/shared/fonts/anek-latin.woff2']) {
+  for (const path of ['/', '/tickets/', '/api/tickets/offers', '/shared/ui.css', '/shared/theme.js', '/shared/maplibre/maplibre-gl.js', '/shared/fonts/anek-latin.woff2']) {
     const res = await fetch(base + path);
     assert.equal(res.status, 200, path);
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) assert.equal(res.headers.get(name), value, `${path} ${name}`);
@@ -68,6 +68,7 @@ test('every response has the same security policy and pages carry no inline code
     const html = await (await fetch(base + path)).text();
     assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/i.test(html), `inline script on ${path}`);
     assert.ok(!/<style\b/i.test(html), `inline style block on ${path}`);
+    assert.ok(html.includes('<script src="/shared/theme.js"></script>'), `theme script on ${path}`);
   }
   const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
   const global = vercel.headers.find(h => h.source === '/(.*)');

@@ -81,6 +81,12 @@ All checked 2026-12-23 with `compare-research/0.1` or the app's `COMPARE/0.1 (lo
 - `{"fetchedAt":"2026-12-23T...","states":{"..":{"name":"Karnataka","petrol":..,"diesel":..}},"allCities":[{"name":"Mysore","state":"Karnataka","petrol":110.44,"diesel":..}]}`
 - Its robots.txt disallows `/api/` to crawlers, but its llms.txt lists the endpoint as a free public API, says API access for AI agents is allowed with a cache of 60 seconds or more, and licenses the dataset CC BY 4.0 with credit. It says it takes its figures from Goodreturns. We cache for an hour and credit it. It is an aggregator, not an official source.
 
+**IndianOil station locator** (pumps missing from OpenStreetMap, live per search)
+- `GET https://locator.iocl.com/?lat=<lat>&long=<lon>&shared=&page=<n>`, pages 1 to 4, 1 s apart, cache 1 hour.
+- Read an outlet card's `outlet-latitude`, `outlet-longitude`, alternate business name, address (pincode gives district and state) and state attribute. It is used only by `near`, merged with stored OSM pumps within 80 m so the same pump is not listed twice. A failure is listed in `unavailable`; the OSM list still shows.
+- On 2026-12-24 a Mukerian search returned 15 IndianOil outlets within 10 km (10 within 5 km) against 2 in OSM alone.
+- robots.txt allows `/` except its own disallowed paths; the terms were not reviewed. No key. No rate limit published.
+
 **Gujarat Gas** (CNG in its Gujarat areas, not Ahmedabad or Vadodara)
 - `POST https://www.gujarat-energy.com/page-cng-png-price-data.php`, form fields `segment=cng`, then `location`, then `district`, `content-type: application/x-www-form-urlencoded`.
 - `{"status":"success","data":{"price":"93.76","wef":"16-11-2026"}}`
@@ -153,6 +159,7 @@ Card rules link from each entry in `data/cards.json`; EV tariffs (BPCL eDrive, J
 | Gujarat CNG shows the filed price | Gujarat Gas form changed | POST `segment=cng` | fix `gujGas` |
 | Trip: "routing server did not give a road route" | FOSSGIS down or withdrawn | curl the OSRM URL | set `OSRM_URL` to another OSRM server |
 | Pump missing | not in OpenStreetMap, or copy is old | search openstreetmap.org | run `refresh.mjs` |
+| A town has far fewer pumps than it should | OSM lacks the outlets, or the IndianOil locator changed shape or failed | `near.unavailable`; curl the locator URL for that point | fix `parseIocl()` in `iocl.mjs`; the OSM list still works |
 | District price missing | boundary spelling differs from The Core | compare the station's `district` with `allCities` | add an alias in `../shared/places.mjs` (orchestrator) |
 | Private price looks wrong | stale report | open its `source_url` | update `brand-prices.json` |
 | `refresh.mjs` stops | Overpass busy, or a count check | read the message | retry later; old files are kept |
@@ -170,3 +177,4 @@ Card rules link from each entry in `data/cards.json`; EV tariffs (BPCL eDrive, J
 10. CNG planning and listing use only pumps OpenStreetMap marks as selling CNG.
 11. The Core's figures are labelled "live" though it is an aggregator; "published" may be fairer.
 12. Premium fuels (XP95, Power, Speed) have no price source.
+13. **IndianOil's locator is the only live pump list; the trip planner still uses stored OSM only.** It returns IndianOil outlets for the searched point and does not cover HPCL, BPCL, Shell, Nayara or Jio-bp. Next: a documented locator for another brand and a road-corridor list for trips.

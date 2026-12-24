@@ -411,6 +411,10 @@ test('PVR INOX direct fallback: movies, shows, seats and the bill without Distri
     ['pvrinox', 3869, true, 200]);
   const picked = await routes.price({ city: 'bengaluru', movie: film.id, show: show.id, picks: 'pvr0:2', cards: 'kotak-pvrinox-discount', fee_pvrinox: '69' });
   assert.equal(picked.options[0].slip.total, 3869);
+  const afterClose = createRoutes({ fetchText, today: () => TODAY, locate: async () => ({ city: 'Bengaluru', lat: 12.97, lon: 77.59 }), now: () => Date.UTC(2026, 11, 23, 18) });
+  const closed = await afterClose.shows({ city: 'bengaluru', movie: film.id });
+  assert.equal(closed.cinemas.length, 0);
+  await assert.rejects(afterClose.seats({ city: 'bengaluru', movie: film.id, show: show.id }), /already started/);
   assert.ok(seen.filter(x => x.url.includes('pvrcinemas.com')).every(x => x.opts.method === 'POST'));
   assert.ok(seen.filter(x => x.url.includes('district.in')).every(x => x.url.includes('sitemap') || /\/movies\//.test(x.url)));
 });

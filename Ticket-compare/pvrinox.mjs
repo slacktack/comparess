@@ -193,7 +193,7 @@ export function pvrShowKey(value) {
   return encrypted ? { theatreId: m[1], date: m[2], encrypted } : null;
 }
 
-export function pvrCinemas(data) {
+export function pvrCinemas(data, after = 0) {
   const entries = data?.output?.movieCinemaSessions;
   if (!Array.isArray(entries)) throw new Error('PVR INOX’s show list changed shape.');
   const found = new Map();
@@ -213,12 +213,15 @@ export function pvrCinemas(data) {
         const time = pvrTime(s?.showTime), date = String(s?.showDateStr ?? '');
         const encrypted = String(s?.encrypted ?? '').trim(), theatre = String(s?.theatreId ?? tid).trim();
         if (!time || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !encrypted || !/^\d{1,10}$/.test(theatre)) continue;
+        const clock = Number(s?.showTimeStamp);
+        const starts = Number.isFinite(clock) && clock > 0 ? clock : Date.parse(`${date}T${time}:00+05:30`);
+        if (after && Number.isFinite(starts) && starts <= after) continue;
         const id = pvrShowId(theatre, date, encrypted);
         if (cinema.shows.some(s => s.id === id)) continue;
         const format = unique([s?.filmFormat, s?.movieFormat, s?.soundFormat, s?.screenType, es?.experience]
           .map(v => String(v ?? '').trim())).join(', ');
         cinema.shows.push({ id, date, time, language: String(s?.language ?? '').trim() || null, format,
-          screen: String(s?.screenName ?? '').trim() || null, link: PVR_HOME, areas: [] });
+          screen: String(s?.screenName ?? '').trim() || null, link: PVR_HOME, areas: [], starts: Number.isFinite(starts) ? starts : null });
       }
     }
   }

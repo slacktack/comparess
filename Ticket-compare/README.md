@@ -335,6 +335,7 @@ Nothing about the user is stored on the server. The browser keeps ticked cards a
 | `Could not match this film on PVR INOX’s site.` | Title or language differs in `search` | Compare `output.ns[].filmName`, `films[].language` | `matchPvrFilm()` |
 | `Could not match this cinema and show time on PVR INOX’s site.` | Cinema over 1 km away, show lapsed/housefull, or ambiguous at the same minute | Read `msessions` for that film and city | `matchPvrShow()` |
 | `PVR INOX’s own site sent no seat positions...` | `seatlayout` shape changed | Read `seatlayout` for that encrypted show | `parsePvrLayout()` |
+| A show is listed at a time that has passed; its seat map says it is closed | `msessions` still marks it available after the start time | Compare `showTimeStamp` with the current time; `seatlayout` answers code 12002 | `pvrCinemas()` drops shows at or before `now()`; `pvrLayout()` shows the closed message if this is hit in a race |
 | PVR convenience fee line is missing | `priceList` lacks `convFee`, `cgst` or `sgst` | Inspect `priceList` in the seat layout | `parsePvrLayout()`; the fee stays typed from checkout |
 | `PVR INOX’s film list changed shape.` | `search` moved its `output.ns[]` groups | Read `search` for a city | `pvrMovieList()` |
 | `PVR INOX’s show list changed shape.` | `msessions` moved `output.movieCinemaSessions[]` | Read `msessions` for a film | `pvrCinemas()` |

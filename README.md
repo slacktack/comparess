@@ -41,7 +41,7 @@ Each folder has an `api.mjs` (its routes), a `public/` folder (its page), `data/
 | `ui.js`, `ui.css` | Location picker, bill slips, notices, logos, icons, the phone menu and the look |
 | `map.js`, `map-style.js` | Maps, pins, routes and the pin picker |
 | `maplibre/`, `fonts/` | Local MapLibre GL 5.6.0 and Anek Latin files, with their licences. No third-party script or font host |
-| `home.js`, `home.css`, `credits.js` | Scripts and page styles kept out of the HTML, so the CSP can refuse inline scripts |
+| `home.js`, `home.css`, `credits.js`, `theme.js` | Scripts and page styles kept out of the HTML, so the CSP can refuse inline scripts. `theme.js` applies the saved light/dark choice (or the system preference) before first paint |
 
 ### Shared outside sources
 
@@ -70,6 +70,8 @@ The production deployment at https://comparess.vercel.app was checked on 2026-12
 ## Security
 
 `server.mjs` gives every response the same policy that `vercel.json` gives the static files; `shared/shared.test.mjs` asserts the two lists match. The policy allows scripts, styles, fonts and API calls from this site only; it allows map tiles from OpenFreeMap, pictures over https, the YouTube trailer frame and the District live-seat frame. It refuses `object`, inline scripts, inline event handlers, framing this site, and form posts elsewhere. `style-src 'unsafe-inline'` is still needed for inline style attributes (bars, seat columns), but style elements are external files.
+
+The header's theme button switches between light and dark and saves the choice in `localStorage` under `compare-theme`. With no saved choice, the system preference wins and follows changes to it.
 
 The pages no longer hold inline scripts or `<style>` blocks. MapLibre, its stylesheet and the Anek Latin font are served locally, with their licences in the repository. All API routes are read-only GET routes, inputs are checked in `api.mjs`, and served filenames must stay inside their own `public` or `shared` folder.
 

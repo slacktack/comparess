@@ -92,6 +92,11 @@ export function suggest(text) {
   return [...out.slice(0, 2), ...found.slice(0, 6).map(({ name, row }) => ({ text: placeText(name, row), main: name, sub: `${row.district}, ${row.state} ${row.pin}` }))];
 }
 
+export function pincodeInfo(pin) {
+  const row = list().pins.get(String(pin ?? '').trim());
+  return row ? { district: row.district, state: row.state } : null;
+}
+
 // Points for labels offered by streets(), so a picked one resolves exactly.
 const offered = new Map();
 

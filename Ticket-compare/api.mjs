@@ -130,6 +130,8 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     if (hit && hit.until > now()) return hit.map;
     const source_url = pvrUrl('v1/booking/ticketing/seatlayout');
     const raw = JSON.parse(await pvrPost('v1/booking/ticketing/seatlayout', { dated: date, encrypted, onPage: false, layoutType: 'NEW' }, city, 0));
+    const why = String(raw?.msg ?? raw?.message ?? '').trim();
+    if (raw?.code === 12002 || /closed for booking/i.test(why)) throw new Error('PVR INOX says this show is closed for booking. Pick a later show.');
     const layout = parsePvrLayout(raw);
     if (!layout) throw new Error('PVR INOX’s own site sent no seat positions for this show.');
     const map = { ...layout, platform: 'pvrinox', name: PVR_NAME, url: PVR_HOME, source_url, read_at: new Date(now()).toISOString() };
@@ -163,7 +165,7 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     const picked = pvrMovieList(JSON.parse(await pvrSearch(city))).find(m => m.id === movie);
     if (!picked) throw new UserError('That movie is not in the list for this city any more. Search the city again.');
     const sessions = await pvrSessions(city, movie, date);
-    const { cinemas, languages } = pvrCinemas(sessions);
+    const { cinemas, languages } = pvrCinemas(sessions, now());
     let days = pvrDays(sessions);
     if (!days.length) days = pvrDays(await pvrSessions(city, movie));
     const placed = cinemas.filter(c => c.lat != null && c.lon != null);
@@ -181,13 +183,17 @@ export function createRoutes({ fetchText = sharedFetch, locate = sharedLocate, t
     if (!key) throw new UserError('Pick a show.');
     const { city } = await pvrAt(slug);
     const sessions = await pvrSessions(city, movie, key.date);
-    const { cinemas } = pvrCinemas(sessions);
+    const { cinemas } = pvrCinemas(sessions, now());
     let found = null;
     for (const c of cinemas) {
       const show = c.shows.find(s => s.id === showId);
       if (show) { found = { cinema: c.name, show }; break; }
     }
-    if (!found) throw new UserError('That show is no longer listed. Load the shows again.');
+    if (!found) {
+      const old = pvrCinemas(sessions).cinemas.flatMap(c => c.shows).find(s => s.id === showId);
+      if (old?.starts && old.starts <= now()) throw new UserError('That show has already started. Pick a later show.');
+      throw new UserError('That show is no longer listed. Load the shows again.');
+    }
     const map = await pvrLayout(city.name, key.date, key.encrypted);
     const sections = pvrSections(map);
     const name = String(sessions?.output?.movie?.filmName ?? '').trim();
